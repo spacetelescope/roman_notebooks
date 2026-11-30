@@ -18,7 +18,7 @@ This science workflow guides users through the discovery and access of data whil
 
 4. **Data Visualization**
 
-   Visualize Roman WFI data products using Matplotlib or Imviz, Jdaviz's image-visualization tool. This step focuses on inspecting image quality and exploring basic features of the data. For additional background information, consult the [Imviz documentation on ReadTheDocs](https://jdaviz.readthedocs.io/en/latest/imviz/index.html).
+   Visualize Roman WFI data products using Matplotlib or Jdaviz image-visualization tool. This step focuses on inspecting image quality and exploring basic features of the data. For additional background information, consult the [Jdaviz documentation on ReadTheDocs](https://jdaviz.readthedocs.io/en/stable/index.html).
 
     - [**Using Matplotlib**](../../notebooks/data_visualization/data_visualization.ipynb)
     - [**Using Jdaviz**](../../notebooks/data_visualization/jdaviz_data_visualization.ipynb)

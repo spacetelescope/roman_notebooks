@@ -20,7 +20,7 @@ Explore Roman WFI data products stored in [ASDF](https://roman-docs.stsci.edu/da
 
 4. **Data Visualization**
 
-   Visualize Roman WFI exposure-level products using Matplotlib or Imviz, Jdaviz's image-visualization tool. This step focuses on quick-look inspection and basic analysis of calibrated L2 images. For additional background information, consult the [Imviz documentation on ReadTheDocs](https://jdaviz.readthedocs.io/en/latest/imviz/index.html).
+   Visualize Roman WFI exposure-level products using Matplotlib or Jdaviz image-visualization tool. This step focuses on quick-look inspection and basic analysis of calibrated L2 images. For additional background information, consult the [Jdaviz documentation on ReadTheDocs](https://jdaviz.readthedocs.io/en/stable/index.html).
 
     - [Using Matplotlib](../../notebooks/data_visualization/data_visualization.ipynb)
     - [Using Jdaviz](../../notebooks/data_visualization/jdaviz_data_visualization.ipynb)
