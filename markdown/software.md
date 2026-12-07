@@ -21,6 +21,21 @@ conda list numpy
 
 If you believe a package should be included by default, you can submit a request to the [Roman Help Desk](https://stsci.service-now.com/roman).
 
+## Calibration Reference Files (CRDS)
+
+On the Roman Research Nexus the CRDS reference-file cache is provided as a read-only S3 mount at `$HOME/crds_cache`. The cache is kept up to date automatically and contains the five most recent CRDS contexts.
+
+- You do **not** need to set `CRDS_PATH` or `CRDS_SERVER_URL` for normal use; the environment is already configured.
+- The mounted cache is read-only. If you need to use your own reference files or a private cache, point `CRDS_PATH` at a writable directory under your home directory, for example:
+
+  ```bash
+  export CRDS_PATH=${HOME}/
+  ```
+  
+  Create the directory first if it does not exist. After changing the variable, restart the kernel so the new setting is picked up.
+
+  For local (non-Nexus) installations see the [local-run](./local-run.md) instructions.
+
 ## How do I install and manage my own software?
 When working in the Nexus, it is essential to create dedicated software environments. Packages installed in the default environment with
 
