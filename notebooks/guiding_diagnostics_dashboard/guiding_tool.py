@@ -100,7 +100,9 @@ def get_data(
         mission.login(token=os.getenv("MAST_API_TOKEN"))
 
     file_set = "_".join(science_filename.split("_")[:-1])
-    search = mission.query_criteria(fileSetName=file_set)
+    search = mission.query_criteria(fileSetName=file_set, 
+                                    program_category=['COM', 'CAL', 'CCS', 
+                                                      'GI', 'NASA', 'ENG'])
     products = mission.get_product_list(search)
     filenames = set(products["filename"])
 
@@ -1886,6 +1888,7 @@ class GWProvider:
                 page = mission.query_criteria(
                     visit_id=self.visit_id, limit=limit, offset=offset,
                     select_cols=["detector", "exposure_start_time", "guide_star_id"],
+                    program_category=['COM', 'CAL', 'CCS', 'GI', 'NASA', 'ENG']
                 )
                 if len(page):
                     pages.append(page)
@@ -1954,7 +1957,9 @@ class GWProvider:
             # Same lookup as get_data: products of the file set ending in _gw.asdf.
             mission = self._mast()
             with _MAST_LOCK:
-                search = mission.query_criteria(fileSetName=file_set)
+                search = mission.query_criteria(fileSetName=file_set, 
+                                                program_category=['COM', 'CAL', 'CCS', 
+                                                                  'GI', 'NASA', 'ENG'])
                 products = mission.get_product_list(search)
             matches = sorted(
                 name for name in set(products["filename"]) if name.endswith("_gw.asdf")
@@ -2095,7 +2100,9 @@ class GWProvider:
             }
             for file_set in sorted(name for name in file_sets if name):
                 with _MAST_LOCK:
-                    search = mission.query_criteria(fileSetName=file_set)
+                    search = mission.query_criteria(fileSetName=file_set, 
+                                                    program_category=['COM', 'CAL', 'CCS', 
+                                                                      'GI', 'NASA', 'ENG'])
                     listing = mission.get_product_list(search)
                 face_names.update(
                     str(name) for name in listing["filename"]
