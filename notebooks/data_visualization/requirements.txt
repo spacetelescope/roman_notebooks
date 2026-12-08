@@ -4,6 +4,7 @@ astropy>=8.0.2,<9
 asdf-astropy>=0.11.0
 gwcs>=1.0.3,<2
 s3fs>=2026.4.0
+astroquery@git+https://github.com/snbianco/astroquery.git@2026.3
 jdaviz[roman]>=5.1
 matplotlib>=3.9
 numpy>=2.5.4
