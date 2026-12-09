@@ -1885,7 +1885,8 @@ class GWProvider:
             while True:
                 page = mission.query_criteria(
                     visit_id=self.visit_id, limit=limit, offset=offset,
-                    select_cols=["detector", "exposure_start_time", "guide_star_id"])
+                    select_cols=["detector", "exposure_start_time", "guide_star_id"],
+                    )
                 if len(page):
                     pages.append(page)
                 if len(page) < limit:
