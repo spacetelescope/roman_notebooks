@@ -69,9 +69,9 @@ abstract: "Jupyter Notebook tutorials and workflows that demonstrate how to simu
 repository-code: "https://github.com/spacetelescope/roman_notebooks"
 
 title: "Roman Notebooks"
-version: 2026.3.2
-# doi: https://doi.org/...  # TODO: update after next release
+version: 2026.3.3
+https://doi.org/10.5281/zenodo.24538817
 license: BSD-3-Clause
-date-released: 2026-12-08
+date-released: 2026-12-09
 type: software
 url: "https://github.com/spacetelescope/roman_notebooks"
