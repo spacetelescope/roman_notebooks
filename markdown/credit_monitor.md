@@ -12,7 +12,7 @@ You can launch the dashboard from the **JupyterLab Launcher**.
 
 *Open the Launcher from the JupyterLab menu using **File → New Launcher**.*
 
-<img src="https://raw.githubusercontent.com/spacetelescope/roman\_notebooks/refs/heads/main/images/Launcher.png" alt="JupyterLab Launcher showing the Credits Dashboard under Jupyter App" width="400" />
+<img src="https://raw.githubusercontent.com/spacetelescope/roman_notebooks/refs/heads/main/images/Launcher.png" alt="JupyterLab Launcher showing the Credits Dashboard under Jupyter App" width="400" />
 
 The dashboard allows you to:
 - View daily aggregated credit usage

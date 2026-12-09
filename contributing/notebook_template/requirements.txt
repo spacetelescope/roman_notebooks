@@ -1,4 +1,4 @@
-astropy >= 5.1
-astroquery >= 0.4
-matplotlib >= 3.5
-numpy >= 1.21.2
+astropy>=8.0.2,<9 
+astroquery>=0.4
+matplotlib>=3.9
+numpy>=2.5.4
