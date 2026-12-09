@@ -5,4 +5,5 @@ astropy>=8.0.2,<9
 astroquery@git+https://github.com/snbianco/astroquery.git@2026.3
 boto3>=1.43.0
 s3fs>=2026.4.0
+pandas>=3.0.3
 
