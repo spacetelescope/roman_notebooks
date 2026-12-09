@@ -5,7 +5,6 @@ chapters:
 - file: notebooks/background_visualization_tool/RBVT.ipynb
 - file: notebooks/catalog_database_access/catalog_database_access.ipynb
 - file: notebooks/ccs_simulations/ccs_simulations.ipynb
-- file: notebooks/ccs_simulations/ccs_simulations_test.ipynb
 - file: notebooks/crds_reference_files/area_reffile.ipynb
 - file: notebooks/crds_reference_files/bad_pixels_mask_reffile.ipynb
 - file: notebooks/crds_reference_files/crds_reference_files.ipynb
