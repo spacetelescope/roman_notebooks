@@ -501,11 +501,7 @@
 <p>If you are working on the Nexus, then the ancillary reference data are pre-installed and this cell will execute instantly.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">notebook_data_dependencies</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ndd</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">notebook_data_dependencies</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ndd</span>
 
 <span class="c1"># Download reference data (if necessary)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">ndd</span><span class="o">.</span><span class="n">install_files</span><span class="p">(</span><span class="n">packages</span><span class="o">=</span><span class="p">[</span><span class="s1">'stpsf'</span><span class="p">])</span>
@@ -559,7 +555,7 @@ Reference data paths set to:
 <span class="kn">import</span><span class="w"> </span><span class="nn">asdf</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">astropy.units</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">u</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">SigmaClip</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">astropy.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span><span class="p">,</span> <span class="n">vstack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astropy.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.time</span><span class="w"> </span><span class="kn">import</span> <span class="n">Time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">simple_norm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span> <span class="k">as</span> <span class="n">NotebookImage</span><span class="p">,</span> <span class="n">display</span>
@@ -712,7 +708,9 @@ Reference data paths set to:
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>No files matching 'roman_sn1a_*_*.asdf' were found in /home/runner/work/roman_notebooks/roman_notebooks/notebooks/time_domain_analysis. Creating lightweight demo cutouts instead.
-Downloading https://sncosmo.github.io/data/models/salt3-nir/salt3nir-p22.tar.gz
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Downloading https://sncosmo.github.io/data/models/salt3-nir/salt3nir-p22.tar.gz
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> [Done]
@@ -825,7 +823,7 @@ Refined cutout source position: (150.47, 149.57)
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table125170466774768" class="table-striped table-bordered table-condensed">
+<table id="table134034118837424" class="table-striped table-bordered table-condensed">
 <thead><tr><th>file</th><th>mjd</th><th>filter</th></tr></thead>
 <thead><tr><th>str26</th><th>float64</th><th>str4</th></tr></thead>
 <tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td></tr>
@@ -885,6 +883,7 @@ Refined cutout source position: (150.47, 149.57)
     <span class="n">ee_func</span> <span class="o">=</span> <span class="n">stpsf</span><span class="o">.</span><span class="n">measure_ee</span><span class="p">(</span><span class="n">psf</span><span class="p">)</span>
     <span class="n">radius_arcsec</span> <span class="o">=</span> <span class="p">(</span><span class="n">radius_pix</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">pixel</span> <span class="o">*</span> <span class="n">pixel_scale</span><span class="p">)</span><span class="o">.</span><span class="n">to_value</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">arcsec</span><span class="p">)</span>
     <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">ee_func</span><span class="p">(</span><span class="n">radius_arcsec</span><span class="p">)</span>
+
 
 <span class="k">def</span><span class="w"> </span><span class="nf">measure_aperture_flux</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">inner_radius</span><span class="p">,</span> <span class="n">outer_radius</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Measure local-background-subtracted aperture flux for one image."""</span>
@@ -973,14 +972,14 @@ Refined cutout source position: (150.47, 149.57)
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table125170345019024" class="table-striped table-bordered table-condensed">
+<table id="table134034162813360" class="table-striped table-bordered table-condensed">
 <thead><tr><th>file</th><th>mjd</th><th>filter</th><th>raw_flux</th><th>background_per_pixel</th><th>background_total</th><th>aperture_flux</th><th>aperture_flux_err</th></tr></thead>
 <thead><tr><th>str26</th><th>float64</th><th>str4</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>65.4096769116408</td><td>1.1445989608764648</td><td>32.362773181164115</td><td>40.99498390243263</td><td>1.9055519813021082</td></tr>
-<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>100.6327829564418</td><td>1.1394889950752258</td><td>32.21829230197271</td><td>84.86879636129325</td><td>1.9169788042250377</td></tr>
-<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>155.06791300509246</td><td>1.1276179552078247</td><td>31.88264655723162</td><td>152.8124406520334</td><td>1.908216280718182</td></tr>
-<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>222.10938567676405</td><td>1.1375049352645874</td><td>32.16219433244425</td><td>235.63121419727509</td><td>1.932387025711305</td></tr>
-<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>296.90621453411234</td><td>1.1380136013031006</td><td>32.176576525851765</td><td>328.39951776289803</td><td>1.9343293225662956</td></tr>
+<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>65.4096769116408</td><td>1.1445989608764648</td><td>32.362773181164115</td><td>40.99498390243264</td><td>1.9055519813021085</td></tr>
+<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>100.6327829564418</td><td>1.1394889950752258</td><td>32.21829230197271</td><td>84.86879636129326</td><td>1.9169788042250382</td></tr>
+<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>155.06791300509246</td><td>1.1276179552078247</td><td>31.88264655723162</td><td>152.81244065203342</td><td>1.9082162807181822</td></tr>
+<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>222.10938567676405</td><td>1.1375049352645874</td><td>32.16219433244425</td><td>235.63121419727514</td><td>1.9323870257113052</td></tr>
+<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>296.90621453411234</td><td>1.1380136013031006</td><td>32.176576525851765</td><td>328.3995177628981</td><td>1.9343293225662959</td></tr>
 </table></div></div></div>
 </div>
 </section>
@@ -1141,14 +1140,14 @@ $$</p>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (0, 0) which is outside the range of the reference data; approximating to nearest input grid point
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 1/9 centroid: (np.float64(201.9712976762907), np.float64(201.45479549333763))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 1/9 centroid: (np.float64(201.97129767629056), np.float64(201.4547954933377))
     Position 2/9: (0, 2048) pixels
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (0, 4095) which is outside the range of the reference data; approximating to nearest input grid point
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 2/9 centroid: (np.float64(202.03210025346633), np.float64(201.448370482307))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 2/9 centroid: (np.float64(202.03210025346624), np.float64(201.4483704823069))
     Position 3/9: (0, 4095) pixels
 </pre></div>
 </div>
@@ -1182,7 +1181,7 @@ $$</p>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (2048, 0) which is outside the range of the reference data; approximating to nearest interpolated point (np.float64(2047.9997807826962), np.float64(17.4786934794725))
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 3/9 centroid: (np.float64(202.03207539996808), np.float64(201.44598210666788))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 3/9 centroid: (np.float64(202.032075399968), np.float64(201.44598210666774))
     Position 4/9: (2048, 0) pixels
 </pre></div>
 </div>
@@ -1213,14 +1212,14 @@ $$</p>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (2048, 0) which is outside the range of the reference data; approximating to nearest interpolated point (np.float64(2047.9997807826962), np.float64(17.4786934794725))
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 4/9 centroid: (np.float64(201.97428284965224), np.float64(201.37323095554257))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 4/9 centroid: (np.float64(201.9742828496525), np.float64(201.37323095554268))
     Position 5/9: (2048, 2048) pixels
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (2048, 4095) which is outside the range of the reference data; approximating to nearest interpolated point (np.float64(2048.001903254884), np.float64(4068.7573836664606))
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 5/9 centroid: (np.float64(202.0021384308768), np.float64(201.35140819106593))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 5/9 centroid: (np.float64(202.00213843087693), np.float64(201.35140819106581))
     Position 6/9: (2048, 4095) pixels
 </pre></div>
 </div>
@@ -1254,7 +1253,7 @@ $$</p>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (4095, 0) which is outside the range of the reference data; approximating to nearest input grid point
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 6/9 centroid: (np.float64(201.9792014302994), np.float64(201.30061243256324))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 6/9 centroid: (np.float64(201.9792014302992), np.float64(201.30061243256336))
     Position 7/9: (4095, 0) pixels
 </pre></div>
 </div>
@@ -1288,7 +1287,7 @@ $$</p>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (4095, 2048) which is outside the range of the reference data; approximating to nearest interpolated point (np.float64(4068.39115690253), np.float64(2047.9135201378836))
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 7/9 centroid: (np.float64(201.96043085427212), np.float64(201.25927379632162))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 7/9 centroid: (np.float64(201.96043085427223), np.float64(201.25927379632162))
     Position 8/9: (4095, 2048) pixels
 </pre></div>
 </div>
@@ -1322,7 +1321,7 @@ $$</p>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (4095, 4095) which is outside the range of the reference data; approximating to nearest input grid point
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 8/9 centroid: (np.float64(201.9154668645271), np.float64(201.2085070077647))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 8/9 centroid: (np.float64(201.91546686452696), np.float64(201.20850700776467))
     Position 9/9: (4095, 4095) pixels
 </pre></div>
 </div>
@@ -1353,7 +1352,7 @@ $$</p>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Attempted to get aberrations at field point (4095, 4095) which is outside the range of the reference data; approximating to nearest input grid point
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 9/9 centroid: (np.float64(201.96520231540666), np.float64(201.14693027117653))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Position 9/9 centroid: (np.float64(201.96520231540686), np.float64(201.14693027117676))
 </pre></div>
 </div>
 </div>
@@ -1394,14 +1393,14 @@ $$</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table125170345021424" class="table-striped table-bordered table-condensed">
+<table id="table134034162497040" class="table-striped table-bordered table-condensed">
 <thead><tr><th>file</th><th>mjd</th><th>filter</th><th>psf_flux</th><th>psf_flux_err</th><th>psf_background</th><th>psf_background_x_slope</th><th>psf_background_y_slope</th><th>psf_x</th><th>psf_y</th><th>psf_residual_rms</th><th>psf_max_abs_residual_fraction</th></tr></thead>
 <thead><tr><th>str26</th><th>float64</th><th>str4</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>16.221027118714478</td><td>1.277320638128802</td><td>1.2136546845761529</td><td>0.013627831584261348</td><td>-0.01853453259282073</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.3599447372173375</td><td>0.38869787522197574</td></tr>
-<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>41.626799947710275</td><td>1.528841193831594</td><td>1.2271769573890234</td><td>0.013254847427792107</td><td>-0.018452921027754282</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.43082239911734893</td><td>0.4852897748348663</td></tr>
-<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>80.75782800883911</td><td>2.1369228375347977</td><td>1.2462644615652512</td><td>0.013395230012613286</td><td>-0.018044745380925403</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.602177798001435</td><td>0.5395574440720514</td></tr>
-<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>129.41186203035988</td><td>3.033657787866136</td><td>1.2709374673394978</td><td>0.012901126515735092</td><td>-0.018279984271064392</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.8548747453579436</td><td>0.5542537237054382</td></tr>
-<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>183.25903050397</td><td>4.109992431774407</td><td>1.2997236040596978</td><td>0.01257004282513368</td><td>-0.017784198315262706</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.1581822932004553</td><td>0.5625198367417626</td></tr>
+<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>16.22102711871447</td><td>1.277320638128829</td><td>1.2136546845761542</td><td>0.013627831584261313</td><td>-0.01853453259282066</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.35994473721733744</td><td>0.38869787522197524</td></tr>
+<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>41.626799947710325</td><td>1.528841193831626</td><td>1.2271769573890254</td><td>0.013254847427792081</td><td>-0.01845292102775435</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.4308223991173488</td><td>0.485289774834866</td></tr>
+<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>80.75782800883918</td><td>2.1369228375348426</td><td>1.2462644615652516</td><td>0.013395230012613274</td><td>-0.01804474538092541</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.6021777980014349</td><td>0.5395574440720514</td></tr>
+<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>129.41186203036</td><td>3.0336577878661997</td><td>1.2709374673394989</td><td>0.01290112651573504</td><td>-0.018279984271064368</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.8548747453579434</td><td>0.5542537237054381</td></tr>
+<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>183.2590305039702</td><td>4.109992431774493</td><td>1.299723604059699</td><td>0.012570042825133663</td><td>-0.017784198315262702</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.1581822932004548</td><td>0.5625198367417626</td></tr>
 </table></div></div></div>
 </div>
 <section id="inspect-the-psf-fit">
@@ -1510,6 +1509,7 @@ Max absolute residual / max data value: 0.571
         <span class="n">where</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">denominator</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">denominator</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">),</span>
     <span class="p">)</span>
 
+
 <span class="c1"># Extract the information from the psf_table</span>
 <span class="n">photometry</span> <span class="o">=</span> <span class="n">aperture_table</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">photometry</span><span class="p">[</span><span class="s1">'psf_flux'</span><span class="p">]</span> <span class="o">=</span> <span class="n">psf_table</span><span class="p">[</span><span class="s1">'psf_flux'</span><span class="p">]</span>
@@ -1543,14 +1543,14 @@ Max absolute residual / max data value: 0.571
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table125170347090608" class="table-striped table-bordered table-condensed">
+<table id="table134034009292016" class="table-striped table-bordered table-condensed">
 <thead><tr><th>file</th><th>mjd</th><th>filter</th><th>raw_flux</th><th>background_per_pixel</th><th>background_total</th><th>aperture_flux</th><th>aperture_flux_err</th><th>psf_flux</th><th>psf_flux_err</th><th>psf_background</th><th>psf_background_x_slope</th><th>psf_background_y_slope</th><th>psf_x</th><th>psf_y</th><th>psf_residual_rms</th><th>psf_max_abs_residual_fraction</th><th>flux_difference</th><th>flux_ratio</th><th>aperture_snr</th><th>psf_snr</th><th>aperture_background_fraction</th><th>aperture_flux_normalized</th><th>psf_flux_normalized</th></tr></thead>
 <thead><tr><th>str26</th><th>float64</th><th>str4</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>65.4096769116408</td><td>1.1445989608764648</td><td>32.362773181164115</td><td>40.99498390243263</td><td>1.9055519813021082</td><td>16.221027118714478</td><td>1.277320638128802</td><td>1.2136546845761529</td><td>0.013627831584261348</td><td>-0.01853453259282073</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.3599447372173375</td><td>0.38869787522197574</td><td>24.773956783718152</td><td>2.5272742350042687</td><td>21.51344298381186</td><td>12.699260181435186</td><td>0.49477041791357007</td><td>0.07450585156621907</td><td>0.05192200567663273</td></tr>
-<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>100.6327829564418</td><td>1.1394889950752258</td><td>32.21829230197271</td><td>84.86879636129325</td><td>1.9169788042250377</td><td>41.626799947710275</td><td>1.528841193831594</td><td>1.2271769573890234</td><td>0.013254847427792107</td><td>-0.018452921027754282</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.43082239911734893</td><td>0.4852897748348663</td><td>43.241996413582974</td><td>2.0388018408309465</td><td>44.27216209915399</td><td>27.227680753018472</td><td>0.3201570239383936</td><td>0.15424379624949602</td><td>0.13324353182860318</td></tr>
-<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>155.06791300509246</td><td>1.1276179552078247</td><td>31.88264655723162</td><td>152.8124406520334</td><td>1.908216280718182</td><td>80.75782800883911</td><td>2.1369228375347977</td><td>1.2462644615652512</td><td>0.013395230012613286</td><td>-0.018044745380925403</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.602177798001435</td><td>0.5395574440720514</td><td>72.05461264319428</td><td>1.8922306904453614</td><td>80.08130011055164</td><td>37.79164441052217</td><td>0.2056044086708292</td><td>0.27772717383641793</td><td>0.25849832896646924</td></tr>
-<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>222.10938567676405</td><td>1.1375049352645874</td><td>32.16219433244425</td><td>235.63121419727509</td><td>1.932387025711305</td><td>129.41186203035988</td><td>3.033657787866136</td><td>1.2709374673394978</td><td>0.012901126515735092</td><td>-0.018279984271064392</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.8548747453579436</td><td>0.5542537237054382</td><td>106.2193521669152</td><td>1.8207852858341242</td><td>121.93789911756423</td><td>42.658688316122735</td><td>0.14480340051568066</td><td>0.42824518021846053</td><td>0.4142353863160588</td></tr>
-<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>296.90621453411234</td><td>1.1380136013031006</td><td>32.176576525851765</td><td>328.39951776289803</td><td>1.9343293225662956</td><td>183.25903050397</td><td>4.109992431774407</td><td>1.2997236040596978</td><td>0.01257004282513368</td><td>-0.017784198315262706</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.1581822932004553</td><td>0.5625198367417626</td><td>145.14048725892803</td><td>1.7919963718010818</td><td>169.7743574125252</td><td>44.58865400510034</td><td>0.10837286304815595</td><td>0.5968458429717423</td><td>0.5865951861422831</td></tr>
+<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>65.4096769116408</td><td>1.1445989608764648</td><td>32.362773181164115</td><td>40.99498390243264</td><td>1.9055519813021085</td><td>16.22102711871447</td><td>1.277320638128829</td><td>1.2136546845761542</td><td>0.013627831584261313</td><td>-0.01853453259282066</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.35994473721733744</td><td>0.38869787522197524</td><td>24.773956783718166</td><td>2.5272742350042705</td><td>21.51344298381186</td><td>12.699260181434912</td><td>0.49477041791357007</td><td>0.07450585156621907</td><td>0.05192200567663266</td></tr>
+<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>100.6327829564418</td><td>1.1394889950752258</td><td>32.21829230197271</td><td>84.86879636129326</td><td>1.9169788042250382</td><td>41.626799947710325</td><td>1.528841193831626</td><td>1.2271769573890254</td><td>0.013254847427792081</td><td>-0.01845292102775435</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.4308223991173488</td><td>0.485289774834866</td><td>43.24199641358294</td><td>2.0388018408309443</td><td>44.27216209915399</td><td>27.227680753017935</td><td>0.3201570239383936</td><td>0.15424379624949602</td><td>0.1332435318286032</td></tr>
+<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>155.06791300509246</td><td>1.1276179552078247</td><td>31.88264655723162</td><td>152.81244065203342</td><td>1.9082162807181822</td><td>80.75782800883918</td><td>2.1369228375348426</td><td>1.2462644615652516</td><td>0.013395230012613274</td><td>-0.01804474538092541</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.6021777980014349</td><td>0.5395574440720514</td><td>72.05461264319423</td><td>1.8922306904453603</td><td>80.08130011055165</td><td>37.79164441052141</td><td>0.2056044086708292</td><td>0.27772717383641793</td><td>0.25849832896646924</td></tr>
+<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>222.10938567676405</td><td>1.1375049352645874</td><td>32.16219433244425</td><td>235.63121419727514</td><td>1.9323870257113052</td><td>129.41186203036</td><td>3.0336577878661997</td><td>1.2709374673394989</td><td>0.01290112651573504</td><td>-0.018279984271064368</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.8548747453579434</td><td>0.5542537237054381</td><td>106.21935216691514</td><td>1.8207852858341231</td><td>121.93789911756424</td><td>42.65868831612188</td><td>0.14480340051568066</td><td>0.4282451802184606</td><td>0.4142353863160588</td></tr>
+<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>296.90621453411234</td><td>1.1380136013031006</td><td>32.176576525851765</td><td>328.3995177628981</td><td>1.9343293225662959</td><td>183.2590305039702</td><td>4.109992431774493</td><td>1.299723604059699</td><td>0.012570042825133663</td><td>-0.017784198315262702</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.1581822932004548</td><td>0.5625198367417626</td><td>145.1404872589279</td><td>1.7919963718010803</td><td>169.7743574125252</td><td>44.58865400509946</td><td>0.10837286304815595</td><td>0.5968458429717421</td><td>0.5865951861422832</td></tr>
 </table></div></div></div>
 </div>
 <section id="signal-to-noise-ratio">
@@ -1574,7 +1574,7 @@ Max absolute residual / max data value: 0.571
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x71d78521e660&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x79e739d66a50&gt;
 </pre></div>
 </div>
 <img alt="../../_images/7a249ca02b4d4d89d1ab80c64f65367df02eef4d295b8a074dd062466e610121.png" src="../../_images/7a249ca02b4d4d89d1ab80c64f65367df02eef4d295b8a074dd062466e610121.png" />
@@ -1651,7 +1651,7 @@ Max absolute residual / max data value: 0.571
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x71d77dfb79d0&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x79e739a82350&gt;
 </pre></div>
 </div>
 <img alt="../../_images/f3f86c030c8a15f678c672e49b299e650141baa82053c0687cbd9cefb386765f.png" src="../../_images/f3f86c030c8a15f678c672e49b299e650141baa82053c0687cbd9cefb386765f.png" />
@@ -1672,6 +1672,7 @@ $$</p>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a sncosmo model for a Type Ia supernova using the built-in "salt3-nir" source.</span>
 <span class="n">sncosmo_model</span> <span class="o">=</span> <span class="n">sncosmo</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">'salt3-nir'</span><span class="p">)</span>
+
 
 <span class="k">def</span><span class="w"> </span><span class="nf">sncosmo_maggies_for_filter</span><span class="p">(</span><span class="n">filter_name</span><span class="p">,</span> <span class="n">mjd</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">sncosmo_model</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Evaluate the sncosmo model in one WFI filter and return maggies."""</span>
@@ -1810,11 +1811,11 @@ $$</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=2</i>
-<table id="table125170345670960" class="table-striped table-bordered table-condensed">
+<table id="table134034008362032" class="table-striped table-bordered table-condensed">
 <thead><tr><th>method</th><th>scale</th><th>offset</th><th>reduced_chi2</th><th>measured_peak_mjd</th><th>model_peak_mjd</th><th>peak_offset_days</th></tr></thead>
 <thead><tr><th>str8</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>Aperture</td><td>18585351385.6329</td><td>27.197379364027558</td><td>0.01826602702518599</td><td>61565.0</td><td>61567.48120300752</td><td>-2.4812030075190705</td></tr>
-<tr><td>PSF</td><td>10815485104.632648</td><td>8.022366193620204</td><td>0.0016472512095252528</td><td>61565.0</td><td>61567.48120300752</td><td>-2.4812030075190705</td></tr>
+<tr><td>Aperture</td><td>18585351385.6329</td><td>27.19737936402756</td><td>0.018266027025179203</td><td>61565.0</td><td>61567.48120300752</td><td>-2.4812030075190705</td></tr>
+<tr><td>PSF</td><td>10815485104.632656</td><td>8.022366193620183</td><td>0.0016472512095254358</td><td>61565.0</td><td>61567.48120300752</td><td>-2.4812030075190705</td></tr>
 </table></div></div></div>
 </div>
 <section id="model-calibrated-magnitudes">
@@ -1971,22 +1972,22 @@ $$</p>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/sncosmo/models.py:189: RuntimeWarning: divide by zero encountered in log10
   result[i] = -2.5 * np.log10(f / zpf)
-/tmp/ipykernel_3330/1817952548.py:31: RuntimeWarning: invalid value encountered in subtract
+/tmp/ipykernel_3262/1817952548.py:31: RuntimeWarning: invalid value encountered in subtract
   offsets = np.asarray(abmag, dtype=float) - np.asarray(vegamag, dtype=float)
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=8</i>
-<table id="table125170364416400" class="table-striped table-bordered table-condensed">
+<table id="table134034008360432" class="table-striped table-bordered table-condensed">
 <thead><tr><th>mjd</th><th>filter</th><th>aperture_abmag</th><th>aperture_abmag_err</th><th>aperture_vega_mag</th><th>psf_abmag</th><th>psf_abmag_err</th><th>psf_vega_mag</th><th>sncosmo_model_abmag</th><th>sncosmo_model_vega_mag</th></tr></thead>
 <thead><tr><th>float64</th><th>str4</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>61525.0</td><td>F129</td><td>22.823417708321525</td><td>0.14994825880025126</td><td>21.866113959932655</td><td>22.800757695038023</td><td>0.1691536306442934</td><td>21.843453946649152</td><td>22.815232702251524</td><td>21.857928953862654</td></tr>
-<tr><td>61530.0</td><td>F129</td><td>21.270525385751377</td><td>0.03608951192580805</td><td>20.313221637362506</td><td>21.269123554343775</td><td>0.04939581031525551</td><td>20.311819805954904</td><td>21.266688245768464</td><td>20.309384497379593</td></tr>
-<tr><td>61535.0</td><td>F129</td><td>20.4253226549003</td><td>0.01649340040311278</td><td>19.46801890651143</td><td>20.430749507268608</td><td>0.03189825751543585</td><td>19.473445758879738</td><td>20.430013374345684</td><td>19.472709625956814</td></tr>
-<tr><td>61540.0</td><td>F129</td><td>19.87550639411432</td><td>0.010065844430191224</td><td>18.91820264572545</td><td>19.874662239617198</td><td>0.027133748850580824</td><td>18.917358491228327</td><td>19.87490019268315</td><td>18.91759644429428</td></tr>
-<tr><td>61545.0</td><td>F129</td><td>19.47578181425881</td><td>0.006972631033098167</td><td>18.51847806586994</td><td>19.476052564719733</td><td>0.02546480556464133</td><td>18.518748816330863</td><td>19.475182084403023</td><td>18.517878336014153</td></tr>
-<tr><td>61550.0</td><td>F129</td><td>19.178889316894946</td><td>0.005244486811307878</td><td>18.221585568506075</td><td>19.179062348886895</td><td>0.024661877462743904</td><td>18.221758600498024</td><td>19.17922786538444</td><td>18.22192411699557</td></tr>
-<tr><td>61555.0</td><td>F129</td><td>18.998041243895855</td><td>0.004447966527931878</td><td>18.040737495506985</td><td>18.997844543459152</td><td>0.02433314616337679</td><td>18.04054079507028</td><td>18.997456425793875</td><td>18.040152677405004</td></tr>
-<tr><td>61560.0</td><td>F129</td><td>18.921579137276257</td><td>0.004120667544817389</td><td>17.964275388887387</td><td>18.92214156785764</td><td>0.024205268392423703</td><td>17.96483781946877</td><td>18.92208838181542</td><td>17.96478463342655</td></tr>
+<tr><td>61525.0</td><td>F129</td><td>22.823417708321525</td><td>0.14994825880025123</td><td>21.866113959932655</td><td>22.800757695038023</td><td>0.16915363064429664</td><td>21.843453946649152</td><td>22.815232702251524</td><td>21.857928953862654</td></tr>
+<tr><td>61530.0</td><td>F129</td><td>21.270525385751377</td><td>0.03608951192580806</td><td>20.313221637362506</td><td>21.269123554343775</td><td>0.04939581031525644</td><td>20.311819805954904</td><td>21.266688245768464</td><td>20.309384497379593</td></tr>
+<tr><td>61535.0</td><td>F129</td><td>20.4253226549003</td><td>0.01649340040311278</td><td>19.46801890651143</td><td>20.430749507268608</td><td>0.031898257515436484</td><td>19.473445758879738</td><td>20.430013374345684</td><td>19.472709625956814</td></tr>
+<tr><td>61540.0</td><td>F129</td><td>19.87550639411432</td><td>0.010065844430191222</td><td>18.91820264572545</td><td>19.874662239617198</td><td>0.02713374885058136</td><td>18.917358491228327</td><td>19.87490019268315</td><td>18.91759644429428</td></tr>
+<tr><td>61545.0</td><td>F129</td><td>19.47578181425881</td><td>0.0069726310330981665</td><td>18.51847806586994</td><td>19.476052564719733</td><td>0.025464805564641826</td><td>18.518748816330863</td><td>19.475182084403023</td><td>18.517878336014153</td></tr>
+<tr><td>61550.0</td><td>F129</td><td>19.178889316894946</td><td>0.005244486811307878</td><td>18.221585568506075</td><td>19.179062348886895</td><td>0.02466187746274439</td><td>18.221758600498024</td><td>19.179227865384437</td><td>18.221924116995567</td></tr>
+<tr><td>61555.0</td><td>F129</td><td>18.998041243895855</td><td>0.004447966527931878</td><td>18.040737495506985</td><td>18.997844543459152</td><td>0.024333146163377273</td><td>18.04054079507028</td><td>18.997456425793875</td><td>18.040152677405004</td></tr>
+<tr><td>61560.0</td><td>F129</td><td>18.921579137276257</td><td>0.004120667544817388</td><td>17.964275388887387</td><td>18.92214156785764</td><td>0.024205268392424182</td><td>17.96483781946877</td><td>18.922088381815417</td><td>17.964784633426547</td></tr>
 </table></div></div></div>
 </div>
 <p>Let’s plot the model-calibrated magnitude light-curve</p>
@@ -2122,11 +2123,11 @@ $$</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=2</i>
-<table id="table125170363467248" class="table-striped table-bordered table-condensed">
+<table id="table134034010790064" class="table-striped table-bordered table-condensed">
 <thead><tr><th>method</th><th>rms_normalized_residual</th><th>median_normalized_residual</th></tr></thead>
 <thead><tr><th>str8</th><th>float64</th><th>float64</th></tr></thead>
 <tr><td>Aperture</td><td>0.02894698533370544</td><td>0.025851502088473866</td></tr>
-<tr><td>PSF</td><td>0.01504160837783557</td><td>0.013916837390793246</td></tr>
+<tr><td>PSF</td><td>0.015041608377835615</td><td>0.01391683739079308</td></tr>
 </table></div></div></div>
 </div>
 <p>We can visualize the results</p>
@@ -2235,19 +2236,19 @@ $$</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Using MJD 61675 as the difference-image reference epoch.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_3330/719397172.py:76: RuntimeWarning: invalid value encountered in scalar divide
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_3262/719397172.py:76: RuntimeWarning: invalid value encountered in scalar divide
   'psf_max_abs_residual_fraction': np.nanmax(np.abs(residual)) / np.nanmax(np.abs(stamp)),
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table125170363951184" class="table-striped table-bordered table-condensed">
+<table id="table134034016134288" class="table-striped table-bordered table-condensed">
 <thead><tr><th>file</th><th>mjd</th><th>filter</th><th>difference_aperture_flux</th><th>difference_aperture_flux_err</th><th>difference_psf_flux</th><th>difference_psf_flux_err</th></tr></thead>
 <thead><tr><th>str26</th><th>float64</th><th>str4</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>14.10142534289478</td><td>0.31016508769332035</td><td>8.206367615278987</td><td>0.23647091558201477</td></tr>
-<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>57.77163775275328</td><td>0.29555831354365303</td><td>33.6121404442748</td><td>0.7311545311523199</td></tr>
-<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>125.3332183605421</td><td>0.3202804595885425</td><td>72.74316850540359</td><td>1.5564272462494724</td></tr>
-<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>208.6283921457152</td><td>0.3163585903750228</td><td>121.39720252692436</td><td>2.574804993717463</td></tr>
-<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>301.4532968092833</td><td>0.3205864867806145</td><td>175.2443710005346</td><td>3.721542709581521</td></tr>
+<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>14.101425342894782</td><td>0.3101650876933204</td><td>8.206367615278994</td><td>0.23647091558201977</td></tr>
+<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>57.771637752753286</td><td>0.2955583135436531</td><td>33.612140444274836</td><td>0.7311545311523351</td></tr>
+<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>125.33321836054213</td><td>0.32028045958854257</td><td>72.74316850540367</td><td>1.556427246249505</td></tr>
+<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>208.62839214571522</td><td>0.31635859037502284</td><td>121.39720252692452</td><td>2.5748049937175175</td></tr>
+<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>301.45329680928336</td><td>0.3205864867806146</td><td>175.2443710005348</td><td>3.7215427095815996</td></tr>
 </table></div></div></div>
 </div>
 <div class="cell docutils container">
@@ -2308,11 +2309,11 @@ $$</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=2</i>
-<table id="table125170363950704" class="table-striped table-bordered table-condensed">
+<table id="table134034016133648" class="table-striped table-bordered table-condensed">
 <thead><tr><th>method</th><th>template_mjd</th><th>scale</th><th>offset</th><th>reduced_chi2</th></tr></thead>
 <thead><tr><th>str19</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>Difference aperture</td><td>61675.0</td><td>18586386697.975418</td><td>0.08087099779854759</td><td>0.24445635148579317</td></tr>
-<tr><td>Difference PSF</td><td>61675.0</td><td>10806049091.96315</td><td>0.10081703062974887</td><td>0.005041721004574196</td></tr>
+<tr><td>Difference aperture</td><td>61675.0</td><td>18586386697.975407</td><td>0.08087099779869869</td><td>0.24445635148564843</td></tr>
+<tr><td>Difference PSF</td><td>61675.0</td><td>10806049091.963163</td><td>0.10081703062974078</td><td>0.0050417210045740095</td></tr>
 </table></div></div></div>
 </div>
 <p>Ploting the results</p>
@@ -2361,7 +2362,7 @@ $$</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x71d77f19d810&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x79e739ee9f90&gt;
 </pre></div>
 </div>
 <img alt="../../_images/81fed58c6dd72dc1c4ffb4895810ebc89df387ff63958cc787326ba4c5169a5d.png" src="../../_images/81fed58c6dd72dc1c4ffb4895810ebc89df387ff63958cc787326ba4c5169a5d.png" />
@@ -2382,6 +2383,7 @@ $$</p>
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">mask</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
 
 <span class="c1"># Compute correlations between photometry and background values</span>
 <span class="n">photometry</span><span class="p">[</span><span class="s1">'local_background_difference'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
@@ -2429,13 +2431,13 @@ $$</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=4</i>
-<table id="table125170350953552" class="table-striped table-bordered table-condensed">
+<table id="table134034161455248" class="table-striped table-bordered table-condensed">
 <thead><tr><th>diagnostic</th><th>correlation</th></tr></thead>
 <thead><tr><th>str57</th><th>float64</th></tr></thead>
-<tr><td>Aperture residual vs aperture background</td><td>0.10772820220999423</td></tr>
-<tr><td>PSF residual vs fitted PSF background</td><td>-0.9986835090222514</td></tr>
-<tr><td>Aperture / PSF flux ratio vs aperture background</td><td>0.20541784782790423</td></tr>
-<tr><td>Aperture background fraction vs truth residual difference</td><td>0.7905061817114258</td></tr>
+<tr><td>Aperture residual vs aperture background</td><td>0.10772820220999692</td></tr>
+<tr><td>PSF residual vs fitted PSF background</td><td>-0.9986835090222506</td></tr>
+<tr><td>Aperture / PSF flux ratio vs aperture background</td><td>0.20541784782790404</td></tr>
+<tr><td>Aperture background fraction vs truth residual difference</td><td>0.7905061817114276</td></tr>
 </table></div></div></div>
 </div>
 <p>Visualizing the residuals vs background and how the trransient flux compares with time using both methods.</p>
@@ -2570,11 +2572,11 @@ $$</p>
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=2</i>
-<table id="table125170362590032" class="table-striped table-bordered table-condensed">
+<table id="table134034027290512" class="table-striped table-bordered table-condensed">
 <thead><tr><th>method</th><th>best_t0</th><th>t0_offset_days</th><th>scale</th><th>offset</th><th>reduced_chi2</th></tr></thead>
 <thead><tr><th>str8</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>Aperture</td><td>61564.55951388889</td><td>0.0</td><td>0.9507421343786263</td><td>0.04942955739924419</td><td>0.018266027025185875</td></tr>
-<tr><td>PSF</td><td>61564.55951388889</td><td>0.0</td><td>0.9744317258888107</td><td>0.025678851283381873</td><td>0.0016472512095252773</td></tr>
+<tr><td>Aperture</td><td>61564.55951388889</td><td>0.0</td><td>0.9507421343786253</td><td>0.04942955739924398</td><td>0.018266027025179547</td></tr>
+<tr><td>PSF</td><td>61564.55951388889</td><td>0.0</td><td>0.9744317258888104</td><td>0.025678851283381827</td><td>0.0016472512095253764</td></tr>
 </table></div></div></div>
 </div>
 <p>We now plt the results</p>
@@ -2595,7 +2597,7 @@ $$</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x71d77f099950&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x79e73a98e0d0&gt;
 </pre></div>
 </div>
 <img alt="../../_images/eb1ea06db25cdda5ef00cc81246652172036c5dc88dd9e737a4fa2d667b9a6e1.png" src="../../_images/eb1ea06db25cdda5ef00cc81246652172036c5dc88dd9e737a4fa2d667b9a6e1.png" />
@@ -2753,17 +2755,17 @@ $$</p>
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=8</i>
-<table id="table125170360236816" class="table-striped table-bordered table-condensed">
+<table id="table134034026094160" class="table-striped table-bordered table-condensed">
 <thead><tr><th>file</th><th>mjd</th><th>filter</th><th>aperture_flux</th><th>aperture_flux_err</th><th>psf_flux</th><th>psf_flux_err</th><th>psf_background</th><th>psf_background_x_slope</th><th>psf_background_y_slope</th><th>psf_x</th><th>psf_y</th><th>psf_residual_rms</th><th>psf_max_abs_residual_fraction</th><th>aperture_snr</th><th>psf_snr</th><th>sncosmo_model_abmag</th><th>sncosmo_model_maggies</th><th>aperture_flux_normalized</th><th>psf_flux_normalized</th><th>sncosmo_model_maggies_normalized</th><th>sncosmo_model_vega_mag</th><th>aperture_maggies_calibrated</th><th>aperture_maggies_calibrated_err</th><th>aperture_abmag</th><th>aperture_abmag_err</th><th>aperture_vega_mag</th><th>aperture_vega_mag_err</th><th>psf_maggies_calibrated</th><th>psf_maggies_calibrated_err</th><th>psf_abmag</th><th>psf_abmag_err</th><th>psf_vega_mag</th><th>psf_vega_mag_err</th></tr></thead>
 <thead><tr><th>str26</th><th>float64</th><th>str4</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>40.99498390243263</td><td>1.9055519813021082</td><td>16.221027118714478</td><td>1.277320638128802</td><td>1.2136546845761529</td><td>0.013627831584261348</td><td>-0.01853453259282073</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.3599447372173375</td><td>0.38869787522197574</td><td>21.51344298381186</td><td>12.699260181435186</td><td>22.815232702251524</td><td>7.480091649981226e-10</td><td>0.07450585156621907</td><td>0.05192200567663273</td><td>0.026575082238984363</td><td>21.857928953862654</td><td>7.423913732979556e-10</td><td>1.0252977959701982e-10</td><td>22.823417708321525</td><td>0.14994825880025126</td><td>21.866113959932655</td><td>0.14994825880025126</td><td>7.580483765432307e-10</td><td>1.1810109539901092e-10</td><td>22.800757695038023</td><td>0.1691536306442934</td><td>21.843453946649152</td><td>0.1691536306442934</td></tr>
-<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>84.86879636129325</td><td>1.9169788042250377</td><td>41.626799947710275</td><td>1.528841193831594</td><td>1.2271769573890234</td><td>0.013254847427792107</td><td>-0.018452921027754282</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.43082239911734893</td><td>0.4852897748348663</td><td>44.27216209915399</td><td>27.227680753018472</td><td>21.266688245768464</td><td>3.114043691941633e-09</td><td>0.15424379624949602</td><td>0.13324353182860318</td><td>0.11063496422446521</td><td>20.309384497379593</td><td>3.103057660876277e-09</td><td>1.0314460913055035e-10</td><td>21.270525385751377</td><td>0.03608951192580805</td><td>20.313221637362506</td><td>0.03608951192580805</td><td>3.107066713049803e-09</td><td>1.4135669172867134e-10</td><td>21.269123554343775</td><td>0.04939581031525551</td><td>20.311819805954904</td><td>0.04939581031525551</td></tr>
-<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>152.8124406520334</td><td>1.908216280718182</td><td>80.75782800883911</td><td>2.1369228375347977</td><td>1.2462644615652512</td><td>0.013395230012613286</td><td>-0.018044745380925403</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.602177798001435</td><td>0.5395574440720514</td><td>80.08130011055164</td><td>37.79164441052217</td><td>20.430013374345684</td><td>6.72968366455753e-09</td><td>0.27772717383641793</td><td>0.25849832896646924</td><td>0.23909051545968008</td><td>19.472709625956814</td><td>6.7588208951007775e-09</td><td>1.0267313440160713e-10</td><td>20.4253226549003</td><td>0.01649340040311278</td><td>19.46801890651143</td><td>0.01649340040311278</td><td>6.725122462058015e-09</td><td>1.9757993440529814e-10</td><td>20.430749507268608</td><td>0.03189825751543585</td><td>19.473445758879738</td><td>0.03189825751543585</td></tr>
-<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>235.63121419727509</td><td>1.932387025711305</td><td>129.41186203035988</td><td>3.033657787866136</td><td>1.2709374673394978</td><td>0.012901126515735092</td><td>-0.018279984271064392</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.8548747453579436</td><td>0.5542537237054382</td><td>121.93789911756423</td><td>42.658688316122735</td><td>19.87490019268315</td><td>1.122121601639446e-08</td><td>0.42824518021846053</td><td>0.4142353863160588</td><td>0.39866455173425547</td><td>18.91759644429428</td><td>1.1214952599409762e-08</td><td>1.0397366106325571e-10</td><td>19.87550639411432</td><td>0.010065844430191224</td><td>18.91820264572545</td><td>0.010065844430191224</td><td>1.1223675559845608e-08</td><td>2.8049206841094117e-10</td><td>19.874662239617198</td><td>0.027133748850580824</td><td>18.917358491228327</td><td>0.027133748850580824</td></tr>
-<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>328.39951776289803</td><td>1.9343293225662956</td><td>183.25903050397</td><td>4.109992431774407</td><td>1.2997236040596978</td><td>0.01257004282513368</td><td>-0.017784198315262706</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.1581822932004553</td><td>0.5625198367417626</td><td>169.7743574125252</td><td>44.58865400510034</td><td>19.475182084403023</td><td>1.6215381329893388e-08</td><td>0.5968458429717423</td><td>0.5865951861422831</td><td>0.5760960059620259</td><td>18.517878336014153</td><td>1.6206426886914272e-08</td><td>1.0407816793077139e-10</td><td>19.47578181425881</td><td>0.006972631033098167</td><td>18.51847806586994</td><td>0.006972631033098167</td><td>1.62023859877806e-08</td><td>3.800099941900854e-10</td><td>19.476052564719733</td><td>0.02546480556464133</td><td>18.518748816330863</td><td>0.02546480556464133</td></tr>
-<tr><td>roman_sn1a_61550_f129.asdf</td><td>61550.0</td><td>F129</td><td>423.12431606809463</td><td>1.9124660195416237</td><td>238.38978912152362</td><td>5.232664371657094</td><td>1.328115345349887</td><td>0.012254507563859568</td><td>-0.017726524352768197</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.474547538010352</td><td>0.5671993037802809</td><td>221.2454034448718</td><td>45.5580125514585</td><td>19.17922786538444</td><td>2.1296530364436224e-08</td><td>0.7690023140893764</td><td>0.7630636391538173</td><td>0.7566177960417648</td><td>18.22192411699557</td><td>2.1303171970702253e-08</td><td>1.0290179506748654e-10</td><td>19.178889316894946</td><td>0.005244486811307878</td><td>18.221585568506075</td><td>0.005244486811307878</td><td>2.1299777189765536e-08</td><td>4.838122674142246e-10</td><td>19.179062348886895</td><td>0.024661877462743904</td><td>18.221758600498024</td><td>0.024661877462743904</td></tr>
-<tr><td>roman_sn1a_61555_f129.asdf</td><td>61555.0</td><td>F129</td><td>494.8832817052348</td><td>1.9159821972250866</td><td>280.2349426714002</td><td>6.100734581673816</td><td>1.3515772056382338</td><td>0.012128268530694826</td><td>-0.017410194080292235</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.7191668562172504</td><td>0.5715731216650267</td><td>258.2922129558267</td><td>45.934622940851504</td><td>18.997456425793875</td><td>2.517777972537858e-08</td><td>0.8994198026053049</td><td>0.8970061006425596</td><td>0.8945098510907259</td><td>18.040152677405004</td><td>2.5164221683898005e-08</td><td>1.0309098587752314e-10</td><td>18.998041243895855</td><td>0.004447966527931878</td><td>18.040737495506985</td><td>0.004447966527931878</td><td>2.5168781043504176e-08</td><td>5.640740588751455e-10</td><td>18.997844543459152</td><td>0.02433314616337679</td><td>18.04054079507028</td><td>0.02433314616337679</td></tr>
-<tr><td>roman_sn1a_61560_f129.asdf</td><td>61560.0</td><td>F129</td><td>529.0071598288849</td><td>1.904506147047128</td><td>299.89231126910096</td><td>6.50691238375698</td><td>1.3613880493606227</td><td>0.011907302981610648</td><td>-0.017706350853852332</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.8336264193607041</td><td>0.5713048699895489</td><td>277.76605533623115</td><td>46.08826638233421</td><td>18.92208838181542</td><td>2.698762378093225e-08</td><td>0.961437843748957</td><td>0.9599275171748051</td><td>0.9588095373334693</td><td>17.96478463342655</td><td>2.700028479702424e-08</td><td>1.0247350763135828e-10</td><td>18.921579137276257</td><td>0.004120667544817389</td><td>17.964275388887387</td><td>0.004120667544817389</td><td>2.6986301793385365e-08</td><td>6.016292677403664e-10</td><td>18.92214156785764</td><td>0.024205268392423703</td><td>17.96483781946877</td><td>0.024205268392423703</td></tr>
+<tr><td>roman_sn1a_61525_f129.asdf</td><td>61525.0</td><td>F129</td><td>40.99498390243264</td><td>1.9055519813021085</td><td>16.22102711871447</td><td>1.277320638128829</td><td>1.2136546845761542</td><td>0.013627831584261313</td><td>-0.01853453259282066</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.35994473721733744</td><td>0.38869787522197524</td><td>21.51344298381186</td><td>12.699260181434912</td><td>22.815232702251524</td><td>7.480091649981226e-10</td><td>0.07450585156621907</td><td>0.05192200567663266</td><td>0.026575082238984363</td><td>21.857928953862654</td><td>7.423913732979558e-10</td><td>1.0252977959701983e-10</td><td>22.823417708321525</td><td>0.14994825880025123</td><td>21.866113959932655</td><td>0.14994825880025123</td><td>7.580483765432316e-10</td><td>1.1810109539901332e-10</td><td>22.800757695038023</td><td>0.16915363064429664</td><td>21.843453946649152</td><td>0.16915363064429664</td></tr>
+<tr><td>roman_sn1a_61530_f129.asdf</td><td>61530.0</td><td>F129</td><td>84.86879636129326</td><td>1.9169788042250382</td><td>41.626799947710325</td><td>1.528841193831626</td><td>1.2271769573890254</td><td>0.013254847427792081</td><td>-0.01845292102775435</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.4308223991173488</td><td>0.485289774834866</td><td>44.27216209915399</td><td>27.227680753017935</td><td>21.266688245768464</td><td>3.114043691941633e-09</td><td>0.15424379624949602</td><td>0.1332435318286032</td><td>0.11063496422446521</td><td>20.309384497379593</td><td>3.1030576608762772e-09</td><td>1.0314460913055037e-10</td><td>21.270525385751377</td><td>0.03608951192580806</td><td>20.313221637362506</td><td>0.03608951192580806</td><td>3.107066713049807e-09</td><td>1.413566917286742e-10</td><td>21.269123554343775</td><td>0.04939581031525644</td><td>20.311819805954904</td><td>0.04939581031525644</td></tr>
+<tr><td>roman_sn1a_61535_f129.asdf</td><td>61535.0</td><td>F129</td><td>152.81244065203342</td><td>1.9082162807181822</td><td>80.75782800883918</td><td>2.1369228375348426</td><td>1.2462644615652516</td><td>0.013395230012613274</td><td>-0.01804474538092541</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.6021777980014349</td><td>0.5395574440720514</td><td>80.08130011055165</td><td>37.79164441052141</td><td>20.430013374345684</td><td>6.72968366455753e-09</td><td>0.27772717383641793</td><td>0.25849832896646924</td><td>0.23909051545968008</td><td>19.472709625956814</td><td>6.758820895100778e-09</td><td>1.0267313440160714e-10</td><td>20.4253226549003</td><td>0.01649340040311278</td><td>19.46801890651143</td><td>0.01649340040311278</td><td>6.7251224620580186e-09</td><td>1.9757993440530214e-10</td><td>20.430749507268608</td><td>0.031898257515436484</td><td>19.473445758879738</td><td>0.031898257515436484</td></tr>
+<tr><td>roman_sn1a_61540_f129.asdf</td><td>61540.0</td><td>F129</td><td>235.63121419727514</td><td>1.9323870257113052</td><td>129.41186203036</td><td>3.0336577878661997</td><td>1.2709374673394989</td><td>0.01290112651573504</td><td>-0.018279984271064368</td><td>150.4696553521533</td><td>149.5748627933132</td><td>0.8548747453579434</td><td>0.5542537237054381</td><td>121.93789911756424</td><td>42.65868831612188</td><td>19.87490019268315</td><td>1.122121601639446e-08</td><td>0.4282451802184606</td><td>0.4142353863160588</td><td>0.39866455173425547</td><td>18.91759644429428</td><td>1.1214952599409765e-08</td><td>1.0397366106325572e-10</td><td>19.87550639411432</td><td>0.010065844430191222</td><td>18.91820264572545</td><td>0.010065844430191222</td><td>1.1223675559845613e-08</td><td>2.8049206841094685e-10</td><td>19.874662239617198</td><td>0.02713374885058136</td><td>18.917358491228327</td><td>0.02713374885058136</td></tr>
+<tr><td>roman_sn1a_61545_f129.asdf</td><td>61545.0</td><td>F129</td><td>328.3995177628981</td><td>1.9343293225662959</td><td>183.2590305039702</td><td>4.109992431774493</td><td>1.299723604059699</td><td>0.012570042825133663</td><td>-0.017784198315262702</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.1581822932004548</td><td>0.5625198367417626</td><td>169.7743574125252</td><td>44.58865400509946</td><td>19.475182084403023</td><td>1.6215381329893388e-08</td><td>0.5968458429717421</td><td>0.5865951861422832</td><td>0.5760960059620259</td><td>18.517878336014153</td><td>1.6206426886914276e-08</td><td>1.040781679307714e-10</td><td>19.47578181425881</td><td>0.0069726310330981665</td><td>18.51847806586994</td><td>0.0069726310330981665</td><td>1.6202385987780606e-08</td><td>3.80009994190093e-10</td><td>19.476052564719733</td><td>0.025464805564641826</td><td>18.518748816330863</td><td>0.025464805564641826</td></tr>
+<tr><td>roman_sn1a_61550_f129.asdf</td><td>61550.0</td><td>F129</td><td>423.1243160680947</td><td>1.9124660195416239</td><td>238.38978912152388</td><td>5.232664371657203</td><td>1.3281153453498888</td><td>0.012254507563859533</td><td>-0.017726524352768197</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.4745475380103517</td><td>0.5671993037802808</td><td>221.2454034448718</td><td>45.5580125514576</td><td>19.179227865384437</td><td>2.1296530364436267e-08</td><td>0.7690023140893762</td><td>0.7630636391538175</td><td>0.7566177960417663</td><td>18.221924116995567</td><td>2.1303171970702256e-08</td><td>1.0290179506748655e-10</td><td>19.178889316894946</td><td>0.005244486811307878</td><td>18.221585568506075</td><td>0.005244486811307878</td><td>2.129977718976555e-08</td><td>4.838122674142344e-10</td><td>19.179062348886895</td><td>0.02466187746274439</td><td>18.221758600498024</td><td>0.02466187746274439</td></tr>
+<tr><td>roman_sn1a_61555_f129.asdf</td><td>61555.0</td><td>F129</td><td>494.88328170523494</td><td>1.915982197225087</td><td>280.23494267140046</td><td>6.100734581673943</td><td>1.3515772056382358</td><td>0.012128268530694767</td><td>-0.017410194080292173</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.7191668562172497</td><td>0.5715731216650266</td><td>258.2922129558267</td><td>45.934622940850595</td><td>18.997456425793875</td><td>2.517777972537858e-08</td><td>0.8994198026053049</td><td>0.8970061006425597</td><td>0.8945098510907259</td><td>18.040152677405004</td><td>2.5164221683898012e-08</td><td>1.0309098587752317e-10</td><td>18.998041243895855</td><td>0.004447966527931878</td><td>18.040737495506985</td><td>0.004447966527931878</td><td>2.5168781043504183e-08</td><td>5.640740588751569e-10</td><td>18.997844543459152</td><td>0.024333146163377273</td><td>18.04054079507028</td><td>0.024333146163377273</td></tr>
+<tr><td>roman_sn1a_61560_f129.asdf</td><td>61560.0</td><td>F129</td><td>529.007159828885</td><td>1.9045061470471285</td><td>299.8923112691012</td><td>6.506912383757115</td><td>1.3613880493606247</td><td>0.011907302981610595</td><td>-0.01770635085385235</td><td>150.4696553521533</td><td>149.5748627933132</td><td>1.8336264193607035</td><td>0.5713048699895489</td><td>277.76605533623115</td><td>46.08826638233329</td><td>18.922088381815417</td><td>2.69876237809323e-08</td><td>0.961437843748957</td><td>0.9599275171748048</td><td>0.9588095373334712</td><td>17.964784633426547</td><td>2.7000284797024246e-08</td><td>1.0247350763135829e-10</td><td>18.921579137276257</td><td>0.004120667544817388</td><td>17.964275388887387</td><td>0.004120667544817388</td><td>2.698630179338537e-08</td><td>6.016292677403784e-10</td><td>18.92214156785764</td><td>0.024205268392424182</td><td>17.96483781946877</td><td>0.024205268392424182</td></tr>
 </table></div></div></div>
 </div>
 </section>
@@ -3016,7 +3018,7 @@ Wrote time_domain_analysis_multifilter_photometry.ecsv
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x71d77ebd9810&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x79e73a903610&gt;
 </pre></div>
 </div>
 <img alt="../../_images/f2ecead115dea3914a1953905b07ba569d08f6ccab14be4b62319499d31e5dfb.png" src="../../_images/f2ecead115dea3914a1953905b07ba569d08f6ccab14be4b62319499d31e5dfb.png" />
@@ -3096,16 +3098,16 @@ Wrote sn1a_lightcurve.gif
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "python"
+            mode: "roman_cal"
         },
         kernelOptions: {
-            name: "python3",
+            name: "roman_cal",
             path: "./notebooks/time_domain_analysis"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'python3'</script>
+    <script>kernelName = 'roman_cal'</script>
 
                 </article>
               

@@ -481,11 +481,7 @@ In this tutorial, we will demonstrate how to use the Synthetic Photometry (<code
 <p>If you are working on the Nexus, then the ancillary reference data are pre-installed and this cell will execute instantly.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">notebook_data_dependencies</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ndd</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">notebook_data_dependencies</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ndd</span>
 
 <span class="c1"># Download reference data (if necessary)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">ndd</span><span class="o">.</span><span class="n">install_files</span><span class="p">(</span><span class="n">packages</span><span class="o">=</span><span class="p">[</span><span class="s1">'synphot'</span><span class="p">,</span> <span class="s1">'stpsf'</span><span class="p">])</span>
@@ -556,7 +552,6 @@ Reference data paths set to:
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><em>os</em> for access to environment variables and file paths (previous cell)</p></li>
 <li><p><em>astropy.units</em> for unit specification and conversion</p></li>
 <li><p><em>matplotlib.pyplot</em> for plotting</p></li>
 <li><p><em>numpy</em> for data array creation and manipulation</p></li>
@@ -620,7 +615,7 @@ Reference data paths set to:
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set up the Roman WFI object and retrieve the throughput of a filter</span>
-<span class="n">roman</span> <span class="o">=</span> <span class="n">stpsf</span><span class="o">.</span><span class="n">WFI</span><span class="p">()</span>
+<span class="n">roman</span> <span class="o">=</span> <span class="n">stpsf</span><span class="o">.</span><span class="n">roman</span><span class="o">.</span><span class="n">WFI</span><span class="p">()</span>
 <span class="n">wfi_f129</span> <span class="o">=</span> <span class="n">roman</span><span class="o">.</span><span class="n">_get_synphot_bandpass</span><span class="p">(</span><span class="s1">'F129'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">wfi_f129</span><span class="p">(</span><span class="mf">1.29</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">micron</span><span class="p">))</span>
 </pre></div>
@@ -873,7 +868,7 @@ Reference data paths set to:
 <section id="about-this-notebook">
 <h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p><strong>Author:</strong> Tyler Desjardins and Rosa Diaz<br>
-<strong>Updated On:</strong> 2026-05-26</p>
+<strong>Updated On:</strong> 2026-11-22</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">

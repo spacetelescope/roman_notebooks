@@ -457,26 +457,26 @@
 <li><p><em>roman_datamodels</em> to handle input/output and validation of data models</p></li>
 <li><p><em>matplotlib.pyplot</em> for plotting data</p></li>
 <li><p><em>astropy.units</em> to handle units</p></li>
-<li><p><em>astropy.time</em> to handle time</p></li>
 <li><p><em>astropy.coordinates</em> to handle celestial coordinates</p></li>
 <li><p><em>pprint</em> for enhanced printing</p></li>
 </ul>
+<p><span style="color:#FFC0CB">The following cell has lines left intentionally commented pre-release. These should be activated after embargo.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">asdf</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">roman_datamodels.dqflags</span><span class="w"> </span><span class="kn">import</span> <span class="n">pixel</span> <span class="k">as</span> <span class="n">dqflags</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">roman_datamodels._stnode._schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">_get_properties</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">astropy.units</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">u</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">astropy.time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="n">SkyCoord</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pprint</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
+
+<span class="c1"># from astroquery.mast import MastMissions</span>
 </pre></div>
 </div>
 </div>
@@ -498,6 +498,41 @@
 <section id="quick-start">
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
 <p>All Roman data products conform to one of the datamodels described by the <a class="reference external" href="https://roman-datamodels.readthedocs.io/en/latest/"><code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code></a> package. This package wraps the <code class="docutils literal notranslate"><span class="pre">asdf</span></code> library and provides utilities to read and save data conforming to the official data models. We illustrate how to use <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> to load data from an ASDF file containing simulated Roman data.</p>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># from dotenv import load_dotenv</span>
+<span class="c1">#</span>
+<span class="c1"># In the case you need a tonken set token to True</span>
+
+<span class="c1"># token = True</span>
+<span class="c1"># if token:</span>
+<span class="c1">#     #We can now load that token and </span>
+<span class="c1">#     _ = load_dotenv(dotenv_path="./myvar")</span>
+
+<span class="c1"># Create MastMissions object and assign mission to 'roman'</span>
+<span class="c1"># missions = MastMissions(mission='roman')</span>
+
+<span class="c1"># if token:</span>
+<span class="c1">#     # Login to search and retrieve Roman data</span>
+<span class="c1">#     token = os.getenv("MAST_API_TOKEN")    </span>
+<span class="c1">#     missions.login(token=token)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># missions = MastMissions(mission='roman')</span>
+
+<span class="c1"># af = missions.get_product("r0XXXX01001001003001_0001_wfi02_f106_cal.asdf")</span>
+<span class="c1"># f = rdm.open(af)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filename</span> <span class="o">=</span> <span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span>
@@ -710,11 +745,14 @@ Exploring the values of f.data:
 <p>Since we have image data, let’s also take a quick look at what the image actually contains. This is quite simple, and a more detailed explanation about visualizing Roman ASDF files can be found in the <a class="reference internal" href="../data_visualization/data_visualization.html"><span class="std std-doc">Data Visualization</span></a> tutorial. Below is a 1,000 x 1,000 pixel section of the data array:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">data</span><span class="p">[:</span><span class="mi">1000</span><span class="p">,</span> <span class="p">:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">);</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">data</span><span class="p">[:</span><span class="mi">1000</span><span class="p">,</span> <span class="p">:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.image.AxesImage at 0x711dabe0de80&gt;
+</pre></div>
+</div>
 <img alt="../../_images/a0c8bb0210aafa51679174e2390fe1d77e6254668676d1708cf643ea8dca3f4a.png" src="../../_images/a0c8bb0210aafa51679174e2390fe1d77e6254668676d1708cf643ea8dca3f4a.png" />
 </div>
 </div>
@@ -722,10 +760,10 @@ Exploring the values of f.data:
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">histtype</span><span class="o">=</span><span class="s1">'step'</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">),</span> <span class="n">bins</span><span class="o">=</span><span class="mi">200</span><span class="p">);</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">histtype</span><span class="o">=</span><span class="s1">'step'</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">),</span> <span class="n">bins</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Pixel Value'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'N / 1000'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'both'</span><span class="p">,</span> <span class="n">labelsize</span><span class="o">=</span><span class="mi">14</span><span class="p">);</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'both'</span><span class="p">,</span> <span class="n">labelsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -761,7 +799,7 @@ Exploring the values of f.data:
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span><span class="p">)</span>
 
 <span class="c1"># Number of good pixels</span>
-<span class="n">npix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span><span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span><span class="o">==</span><span class="mi">0</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">npix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span><span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"------------"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Flag 0 (affected pixels = </span><span class="si">{</span><span class="n">npix</span><span class="si">}</span><span class="s1">; </span><span class="si">{</span><span class="n">npix</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">))'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'0: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">dqflags</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
@@ -769,11 +807,11 @@ Exploring the values of f.data:
 <span class="c1"># Pixels with non-zero DQ flags</span>
 <span class="k">for</span> <span class="n">uu</span> <span class="ow">in</span> <span class="n">unique_dq</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
     <span class="n">br</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">binary_repr</span><span class="p">(</span><span class="n">uu</span><span class="p">)</span>
-    <span class="n">npix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span><span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span><span class="o">==</span><span class="n">uu</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">npix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span><span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span> <span class="o">==</span> <span class="n">uu</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"------------"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Flag </span><span class="si">{</span><span class="n">uu</span><span class="si">}</span><span class="s1"> (affected pixels = </span><span class="si">{</span><span class="n">npix</span><span class="si">}</span><span class="s1">; </span><span class="si">{</span><span class="n">npix</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">ii</span><span class="p">,</span> <span class="n">cc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">br</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
-        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">cc</span><span class="p">)</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">cc</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="mi">2</span><span class="o">**</span><span class="n">ii</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">dqflags</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">ii</span><span class="p">))</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -920,9 +958,7 @@ Flag 1057795 (affected pixels = 6; 0.00%)
 1024: DEAD
 8192: LOW_QE
 1048576: NO_LIN_CORR
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------
+------------
 Flag 1114112 (affected pixels = 110; 0.00%)
 65536: NONLINEAR
 1048576: NO_LIN_CORR
@@ -959,9 +995,7 @@ Flag 1123331 (affected pixels = 3; 0.00%)
 8192: LOW_QE
 65536: NONLINEAR
 1048576: NO_LIN_CORR
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------
+------------
 Flag 1123333 (affected pixels = 1; 0.00%)
 1: DO_NOT_USE
 4: JUMP_DET
@@ -1021,7 +1055,9 @@ Flag 33620993 (affected pixels = 1; 0.00%)
 1024: DEAD
 65536: NONLINEAR
 33554432: UNRELIABLE_FLAT
-------------
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------
 Flag 33628160 (affected pixels = 14; 0.00%)
 8192: LOW_QE
 65536: NONLINEAR
@@ -1063,7 +1099,9 @@ Flag 34604033 (affected pixels = 1209; 0.01%)
 1024: DEAD
 1048576: NO_LIN_CORR
 33554432: UNRELIABLE_FLAT
-------------
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------
 Flag 34604035 (affected pixels = 2936; 0.02%)
 1: DO_NOT_USE
 2: SATURATED
@@ -1151,9 +1189,7 @@ Flag 34676736 (affected pixels = 193; 0.00%)
 65536: NONLINEAR
 1048576: NO_LIN_CORR
 33554432: UNRELIABLE_FLAT
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------
+------------
 Flag 34676739 (affected pixels = 14; 0.00%)
 1: DO_NOT_USE
 2: SATURATED
@@ -1303,16 +1339,19 @@ wcsinfo
 <p>Printing the whole of the metadata is quite long, so we will instead print a small subsection:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">full_schema</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">get_latest_schema</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">schema_uri</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tag</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">_instance</span><span class="o">.</span><span class="n">tag</span>
+<span class="n">uri</span> <span class="o">=</span> <span class="n">asdf</span><span class="o">.</span><span class="n">AsdfFile</span><span class="p">()</span><span class="o">.</span><span class="n">extension_manager</span><span class="o">.</span><span class="n">get_tag_definition</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="o">.</span><span class="n">schema_uris</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">full_schema</span> <span class="o">=</span> <span class="n">asdf</span><span class="o">.</span><span class="n">schema</span><span class="o">.</span><span class="n">load_schema</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">resolve_references</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Top-level keys:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">full_schema</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+<span class="k">if</span> <span class="n">full_schema</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Top-level keys:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">full_schema</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
 
-<span class="c1"># Show a few important sections</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- 'properties' section (main content) ---"</span><span class="p">)</span>
-<span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">full_schema</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'properties'</span><span class="p">),</span> <span class="n">depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+    <span class="c1"># Show a few important sections</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- 'properties' section (main content) ---"</span><span class="p">)</span>
+    <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">full_schema</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'properties'</span><span class="p">),</span> <span class="n">depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- 'required' fields ---"</span><span class="p">)</span>
-<span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">full_schema</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'required'</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- 'required' fields ---"</span><span class="p">)</span>
+    <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">full_schema</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'required'</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -1518,12 +1557,11 @@ wcsinfo
 <p>But if you still want to print the full schema, you can uncomment the following cell</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#_, full_schema = rdm.get_latest_schema(f.schema_uri)</span>
-<span class="c1">#pprint.pprint(full_schema)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># pprint.pprint(full_schema)</span>
 
-<span class="c1"># The full_schema is heavily nested to check the schema</span>
-<span class="c1"># up to depth 3 you can use the following command</span>
-<span class="c1">#pprint.pprint(full_schema, depth=3, width=100, compact=True)</span>
+<span class="c1"># --- The full_schema is heavily nested to check the schema</span>
+<span class="c1"># up to depth 3 you can use the following command ---</span>
+<span class="c1"># pprint.pprint(full_schema, depth=3, width=100, compact=True)</span>
 </pre></div>
 </div>
 </div>
@@ -1533,24 +1571,31 @@ wcsinfo
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_field_schema</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">field_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""field_path like 'meta.instrument.detector'"""</span>
-    <span class="n">_</span><span class="p">,</span> <span class="n">full_schema</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">get_latest_schema</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">schema_uri</span><span class="p">)</span>
+
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">_instance</span><span class="o">.</span><span class="n">tag</span>
+    <span class="n">uri</span> <span class="o">=</span> <span class="n">asdf</span><span class="o">.</span><span class="n">AsdfFile</span><span class="p">()</span><span class="o">.</span><span class="n">extension_manager</span><span class="o">.</span><span class="n">get_tag_definition</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="o">.</span><span class="n">schema_uris</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">full_schema</span> <span class="o">=</span> <span class="n">asdf</span><span class="o">.</span><span class="n">schema</span><span class="o">.</span><span class="n">load_schema</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">resolve_references</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Loaded schema via model.schema_uri"</span><span class="p">)</span>
     
-    <span class="n">current</span> <span class="o">=</span> <span class="n">full_schema</span>
-    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">field_path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">):</span>
-        <span class="c1"># Walk through allOf / properties</span>
-        <span class="n">found</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">subschema</span> <span class="ow">in</span> <span class="n">_get_properties</span><span class="p">(</span><span class="n">current</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">key</span><span class="p">:</span>
-                <span class="n">current</span> <span class="o">=</span> <span class="n">subschema</span>
-                <span class="n">found</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="k">break</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
-            <span class="c1"># Fallback direct access</span>
-            <span class="k">if</span> <span class="s2">"properties"</span> <span class="ow">in</span> <span class="n">current</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">current</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]:</span>
-                <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">][</span><span class="n">key</span><span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not find '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">' in path '</span><span class="si">{</span><span class="n">field_path</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">current</span>
+    <span class="k">if</span> <span class="n">full_schema</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">full_schema</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">field_path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">):</span>
+            <span class="c1"># Walk through allOf / properties</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">subschema</span> <span class="ow">in</span> <span class="n">_get_properties</span><span class="p">(</span><span class="n">current</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">key</span><span class="p">:</span>
+                    <span class="n">current</span> <span class="o">=</span> <span class="n">subschema</span>
+                    <span class="n">found</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">break</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+                <span class="c1"># Fallback direct access</span>
+                <span class="k">if</span> <span class="s2">"properties"</span> <span class="ow">in</span> <span class="n">current</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">current</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]:</span>
+                    <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">][</span><span class="n">key</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not find '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">' in path '</span><span class="si">{</span><span class="n">field_path</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">current</span>
 </pre></div>
 </div>
 </div>
@@ -1558,14 +1603,17 @@ wcsinfo
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">detector_info</span> <span class="o">=</span> <span class="n">get_field_schema</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="s2">"meta.instrument.detector"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">detector_info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"description"</span><span class="p">))</span>
-<span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">detector_info</span><span class="p">)</span>   <span class="c1"># shows type, title, archive mapping, etc.</span>
+<span class="k">if</span> <span class="n">detector_info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">detector_info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"description"</span><span class="p">))</span>
+    <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">detector_info</span><span class="p">)</span>   <span class="c1"># shows type, title, archive mapping, etc.</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"RDMT Schema error. Data not compatible with RDMT 1.2.0"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Name of the Wide Field Instrument (WFI) detector used
-to take the science data in this file.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded schema via model.schema_uri
+Name of the Wide Field Instrument (WFI) detector used.
 
 {'allOf': [{'$schema': 'asdf://stsci.edu/datamodels/roman/schemas/rad_schema-2.0.0',
             'enum': ['WFI01',
@@ -1591,9 +1639,10 @@ to take the science data in this file.
             'type': 'string'}],
  'archive_catalog': {'datatype': 'nvarchar(16)',
                      'destination': ['WFIExposure.detector',
-                                     'GuideWindow.detector']},
- 'description': 'Name of the Wide Field Instrument (WFI) detector used\n'
-                'to take the science data in this file.\n',
+                                     'GuideWindow.detector',
+                                     'SegmentationMap.detector',
+                                     'SourceCatalog.detector']},
+ 'description': 'Name of the Wide Field Instrument (WFI) detector used.\n',
  'sdf': {'source': {'origin': 'TBD'}, 'special_processing': 'VALUE_REQUIRED'},
  'title': 'Wide Field Instrument (WFI) Detector Identifier'}
 </pre></div>
@@ -1608,8 +1657,7 @@ to take the science data in this file.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'description': Name of the Wide Field Instrument (WFI) detector used
-to take the science data in this file.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'description': Name of the Wide Field Instrument (WFI) detector used.
 }
 </pre></div>
 </div>
@@ -1853,7 +1901,20 @@ v2v3vacorr JWST tangent-plane linear correction. v1
 <section id="reading-roman-data-using-the-asdf-library">
 <h2>Reading Roman data using the ASDF library<a class="headerlink" href="#reading-roman-data-using-the-asdf-library" title="Link to this heading">#</a></h2>
 <p>We now illustrate how to read Roman WFI data using the basic <code class="docutils literal notranslate"><span class="pre">asdf</span></code> library.</p>
-<p>The main avenue to read a generic ASDF file is via the <code class="docutils literal notranslate"><span class="pre">open</span></code> method in the <code class="docutils literal notranslate"><span class="pre">asdf</span></code> package. This returns an <code class="docutils literal notranslate"><span class="pre">AsdfObject</span></code> object.</p>
+<p>The main avenue to read a generic ASDF file is via the <code class="docutils literal notranslate"><span class="pre">open</span></code> method in the <code class="docutils literal notranslate"><span class="pre">asdf</span></code> package. This returns an <code class="docutils literal notranslate"><span class="pre">AsdfObject</span></code> object. Note that missions.get_product() is already returning an opened AsdfFile. In this case we only create a copy.</p>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># if os.path.exists('r0XXXX01001001003001_0001_wfi02_f106_cal.asdf'):</span>
+<span class="c1">#     f = asdf.open('r0XXXX01001001003001_0001_wfi02_f106_cal.asdf')</span>
+<span class="c1"># else:</span>
+<span class="c1">#     af = missions.get_product("r0XXXX01001001003001_0001_wfi02_f106_cal.asdf")</span>
+<span class="c1">#     f = af.copy()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span><span class="p">):</span>
@@ -2256,6 +2317,19 @@ Parameters:
 </ul>
 <p>For more information about these data blocks and Level 2 data products, please visit the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products#DataLevelsandProducts-level2">RDox pages on data levels and products</a>.</p>
 <p>We further showcase the usage of the <code class="docutils literal notranslate"><span class="pre">asdf</span></code> basic library below using a L1 file.</p>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># if os.path.exists('r0XXXX01001001003001_0001_wfi02_f106_uncal.asdf'):</span>
+<span class="c1">#     g = asdf.open('r0XXXX01001001003001_0001_wfi02_f106_uncal.asdf')</span>
+<span class="c1"># else:</span>
+<span class="c1">#     af = missions.get_product("r0XXXX01001001003001_0001_wfi02_f106_uncal.asdf")</span>
+<span class="c1">#    g = af.copy()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s1">'r0003201001001001004_0001_wfi01_f106_uncal.asdf'</span><span class="p">):</span>
@@ -2315,138 +2389,15 @@ Some nodes not shown.
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Up-the-ramp samples for pixel 1000, 1000'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s1">'roman'</span><span class="p">][</span><span class="s1">'data'</span><span class="p">][:,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">])</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Resultant number'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Pixel value [DN]'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">);</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Pixel value [DN]'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0, 0.5, 'Pixel value [DN]')
+</pre></div>
+</div>
 <img alt="../../_images/846c2e3378e3d9e0bb0cc378ae3803b3a03c2bf3c1549415b94f6264e00c56a1.png" src="../../_images/846c2e3378e3d9e0bb0cc378ae3803b3a03c2bf3c1549415b94f6264e00c56a1.png" />
-</div>
-</div>
-<p>The L1 data array contains all the uncalibrated resultants that, after processing, yield the L2 rate images.</p>
-<p>The ASDF tree shows another section of the file called <code class="docutils literal notranslate"><span class="pre">romanisim</span></code> that contains information about the simulation that created the L1 file. This section is not part of the datamodel definition in <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code>, therefore it cannot be accessed with the dot notation. Instead, we can access it, and any other additional information not stored by the datamodel definition, using the ASDF tree and bracket notation:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g</span><span class="o">.</span><span class="n">tree</span><span class="p">[</span><span class="s1">'romanisim'</span><span class="p">]</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'dq': array([[[0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         ...,
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0]],
- 
-        [[0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         ...,
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0]],
- 
-        [[0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         ...,
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0]],
- 
-        [[0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         ...,
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0]],
- 
-        [[0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         ...,
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0],
-         [0, 0, 0, ..., 0, 0, 0]]], shape=(5, 4096, 4096), dtype=int32),
- 'persistence': {'A': 0.017,
-  'alpha': 0.045,
-  'dx': 50000.0,
-  'gamma': 1,
-  'index': array([     752,      753,     1942, ..., 16709686, 16711730, 16711731],
-        shape=(23612,)),
-  't': array([61344.00076866, 61344.00076866, 61344.00076866, ...,
-         61344.00076866, 61344.00076866, 61344.00076866], shape=(23612,)),
-  'x': array([2343.25585938, 5518.70410156, 2011.27929688, ..., 2438.390625  ,
-         7082.69140625, 3851.35742188], shape=(23612,)),
-  'x0': 60000.0},
- 'simcatobj': array([(2901.6807, 2324.405 , 1.7952731e+05, 1.0189109),
-        (2626.056 , 2731.342 , 6.7375862e+05, 1.3220968),
-        (2106.1682, 3153.5361, 1.2634172e+06, 1.1855185), ...,
-        (2438.0867, 4075.7925, 0.0000000e+00, 0.       ),
-        (2342.068 , 4021.2522, 0.0000000e+00, 0.       ),
-        (2683.0425, 3935.0693, 0.0000000e+00, 0.       )],
-       shape=(1645,), dtype=[('x', '&lt;f4'), ('y', '&lt;f4'), ('counts', '&lt;f4'), ('time', '&lt;f4')]),
- 'simulate_reffiles': {'dark': 0.01,
-  'darkdecaysignal': '/grp/crds/cache/references/roman/roman_wfi_darkdecaysignal_0001.asdf',
-  'distortion': '/grp/crds/cache/references/roman/roman_wfi_distortion_0014.asdf',
-  'flat': None,
-  'gain': 2,
-  'integralnonlinearity': '/grp/crds/cache/references/roman/roman_wfi_integralnonlinearity_0003.asdf',
-  'inverselinearity': '/grp/crds/cache/references/roman/roman_wfi_inverselinearity_0042.asdf',
-  'ipc': '/grp/crds/cache/references/roman/roman_wfi_ipc_0019.asdf',
-  'linearity': '/grp/crds/cache/references/roman/roman_wfi_linearity_0039.asdf',
-  'readnoise': 5.0,
-  'saturation': 55000},
- 'wcs': &lt;WCS(output_frame=world, input_frame=detector, forward_transform=Model: CompoundModel
- Inputs: ('x0', 'x1')
- Outputs: ('lon', 'lat')
- Model set size: 1
- Expression: [0] &amp; [1] | [2] &amp; [3] | [4] | [5] &amp; [6] | [7] | [8] &amp; [9] | [10] &amp; [11] | [12] | [13] &amp; [14] | [15] | [16] | [17]
- Components: 
-     [0]: &lt;Shift(offset=1.)&gt;
- 
-     [1]: &lt;Shift(offset=1.)&gt;
- 
-     [2]: &lt;Shift(offset=-2044.5)&gt;
- 
-     [3]: &lt;Shift(offset=-2044.5)&gt;
- 
-     [4]: &lt;Mapping((0, 1, 0, 1))&gt;
- 
-     [5]: &lt;Polynomial2D(5, c0_0=0., c1_0=0.11034133, c2_0=-0.00000003, c3_0=-0., c4_0=0., c5_0=-0., c0_1=0.00034168, c0_2=-0.00000001, c0_3=-0., c0_4=-0., c0_5=0., c1_1=0.00000014, c1_2=-0., c1_3=0., c1_4=0., c2_1=0., c2_2=-0., c2_3=-0., c3_1=0., c3_2=-0., c4_1=-0.)&gt;
- 
-     [6]: &lt;Polynomial2D(5, c0_0=0., c1_0=0.00031436, c2_0=0.00000007, c3_0=0., c4_0=0., c5_0=-0., c0_1=0.10828278, c0_2=0.00000021, c0_3=-0., c0_4=0., c0_5=0., c1_1=-0.00000002, c1_2=-0., c1_3=-0., c1_4=0., c2_1=-0., c2_2=-0., c2_3=0., c3_1=-0., c3_2=-0., c4_1=-0.)&gt;
- 
-     [7]: &lt;Mapping((0, 1, 0, 1))&gt;
- 
-     [8]: &lt;Polynomial2D(1, c0_0=0., c1_0=-0.5, c0_1=-0.8660254)&gt;
- 
-     [9]: &lt;Polynomial2D(1, c0_0=0., c1_0=-0.8660254, c0_1=0.5)&gt;
- 
-     [10]: &lt;Shift(offset=1312.94914525)&gt;
- 
-     [11]: &lt;Shift(offset=-1040.78537268)&gt;
- 
-     [12]: &lt;Identity(2)&gt;
- 
-     [13]: &lt;Scale(factor=0.00027778)&gt;
- 
-     [14]: &lt;Scale(factor=0.00027778)&gt;
- 
-     [15]: &lt;SphericalToCartesian()&gt;
- 
-     [16]: &lt;RotationSequence3D(angles=[   0.42955128,    0.24799768,   60.        ,   -0.2       , -270.94      ])&gt;
- 
-     [17]: &lt;CartesianToSpherical()&gt;
- Parameters:
-     offset_0 offset_1 ...       factor_14                 angles_16           
-     -------- -------- ... --------------------- ------------------------------
-          1.0      1.0 ... 0.0002777777777777778 0.42955128282521254 .. -270.94)&gt;}
-</pre></div>
-</div>
 </div>
 </div>
 <p>Similarly, we can access the previously mentioned history section of the file using the ASDF tree and bracket notation to find some package version information that may be useful to us. This includes, for example, the <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> version used to create the file.</p>
@@ -2489,23 +2440,6 @@ Some nodes not shown.
 </div>
 </div>
 </div>
-<p>During Roman development, you may have an outdated version of a file that does not conform to the installed version of <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code>, but you may want to open the file anyway. This may be to just get something out of the file that you need, or you may want to try manually fixing the file to conform to the latest schema. In any case, you can still open the file with <code class="docutils literal notranslate"><span class="pre">asdf.open()</span></code> if you disable the schema validation like so:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s1">'r0003201001001001004_0001_wfi01_f106_uncal.asdf'</span><span class="p">):</span>
-    <span class="n">g</span> <span class="o">=</span> <span class="n">asdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'r0003201001001001004_0001_wfi01_f106_uncal.asdf'</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="n">asdf_file_uri_l1</span> <span class="o">=</span> <span class="n">asdf_dir_uri</span> <span class="o">+</span> <span class="s1">'r0003201001001001004_0001_wfi01_f106_uncal.asdf'</span>
-
-    <span class="k">with</span> <span class="n">fs</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">asdf_file_uri_l1</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fb</span><span class="p">:</span>
-        <span class="k">with</span> <span class="n">asdf</span><span class="o">.</span><span class="n">config_context</span><span class="p">()</span> <span class="k">as</span> <span class="n">cfg</span><span class="p">:</span>
-            <span class="n">cfg</span><span class="o">.</span><span class="n">validate_on_read</span> <span class="o">=</span> <span class="kc">False</span>
-            <span class="n">af</span> <span class="o">=</span> <span class="n">asdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">fb</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>Note that if your file does not conform to the installed version of <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code>, then you will need to leave it as an <code class="docutils literal notranslate"><span class="pre">AsdfFile</span></code> object and not try to pass it to <code class="docutils literal notranslate"><span class="pre">roman_datamodels.open()</span></code>.</p>
 </section>
 <section id="additional-resources">
 <h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h2>
@@ -2521,7 +2455,7 @@ Some nodes not shown.
 <section id="about-this-notebook">
 <h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p><strong>Author:</strong> Javier Sánchez, William Schultz, Tyler Desjardins, Rosa Diaz</p>
-<p><strong>Updated On:</strong> 2026-07-09</p>
+<p><strong>Updated On:</strong> 2026-11-22</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">

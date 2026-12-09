@@ -483,11 +483,7 @@
 <p>If you are working on the Nexus, then the ancillary reference data are pre-installed and this cell will execute instantly.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">notebook_data_dependencies</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ndd</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">notebook_data_dependencies</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ndd</span>
 
 <span class="c1"># Download reference data (if necessary)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">ndd</span><span class="o">.</span><span class="n">install_files</span><span class="p">(</span><span class="n">packages</span><span class="o">=</span><span class="p">[</span><span class="s1">'stpsf'</span><span class="p">])</span>
@@ -526,9 +522,8 @@ Reference data paths set to:
 <li><p><em>matplotlib</em></p></li>
 <li><p><em>photutils</em> is an Astropy-affiliated package for photometry</p></li>
 <li><p><em>roman_datamodels</em> opens and validates WFI data files</p></li>
-<li><p><em>asdf</em> opens WFI data files</p></li>
+<li><p><em>crds</em> for access to calibration reference files</p></li>
 <li><p><em>os</em> for checking if files exist</p></li>
-<li><p><em>s3fs</em> streams data from Simple Storage Service (S3) buckets on Amazon Web Services (AWS)</p></li>
 <li><p><em>stpsf</em> for retrieving the encircled energy profile of stars</p></li>
 </ul>
 <div class="cell docutils container">
@@ -537,15 +532,16 @@ Reference data paths set to:
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">SigmaClip</span><span class="p">,</span> <span class="n">sigma_clipped_stats</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">asdf</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">crds</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">photutils.aperture</span><span class="w"> </span><span class="kn">import</span> <span class="n">CircularAperture</span><span class="p">,</span> <span class="n">CircularAnnulus</span><span class="p">,</span> <span class="n">aperture_photometry</span><span class="p">,</span> <span class="n">ApertureStats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">photutils.aperture</span><span class="w"> </span><span class="kn">import</span> <span class="n">CircularAperture</span><span class="p">,</span> <span class="n">CircularAnnulus</span><span class="p">,</span>  <span class="n">ApertureStats</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">stpsf</span>
+
+<span class="c1"># Import the MAST missions module from astroquery for accessing mission data</span>
+<span class="c1"># from astroquery.mast import MastMissions</span>
+<span class="c1"># import copy</span>
 </pre></div>
 </div>
 </div>
@@ -556,12 +552,63 @@ Reference data paths set to:
 <h2>Tutorial Data<a class="headerlink" href="#tutorial-data" title="Link to this heading">#</a></h2>
 <section id="image-data">
 <h3>Image Data<a class="headerlink" href="#image-data" title="Link to this heading">#</a></h3>
-<p>In this tutorial, we use a Level 2 (L2; calibrated rate image) WFI data file that is the result of RomanCal processing of a Level 1 (L1; uncalibrated ramp cube) simulated file created with Roman I-Sim. If you have already worked through the tutorials “Simulating WFI Imaging Data with Roman I-Sim” and “Calibrating WFI Exposures with RomanCal,” then you may already have these files saved locally. If not, then these files are also stored in the Nexus S3 bucket and will be downloaded. For more information on how to access these data, see the <a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a> tutorial.</p>
+<p>In this tutorial, we use a Level 2 (L2; calibrated rate image) WFI data file that is the result of RomanCal processing of a Level 1 (L1; uncalibrated ramp cube). If you have already worked through the tutorial “Calibrating WFI Exposures with RomanCal,” then you may already have these files saved locally. If not, then these files can be streamed from MAST directly into memory. For more information on how to access these data, see the <a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a> tutorial.</p>
 <p>As a reminder, the file we are using is a L2 file meaning that the data were processed to flag and/or correct for detector-level effects (e.g., saturation, classic non-linearity, etc.), and that the ramp was fitted into a count rate image in units of Data Numbers (DN) per second.</p>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># import os</span>
+<span class="c1"># from dotenv import load_dotenv</span>
+<span class="c1">#</span>
+<span class="c1"># In the case you need a tonken set token to True</span>
+<span class="c1"># from astroquery.mast import MastMissions</span>
+
+<span class="c1"># token = True</span>
+<span class="c1"># if token:</span>
+<span class="c1">#     #We can now load that token and </span>
+<span class="c1">#     _ = load_dotenv(dotenv_path="./myvar")</span>
+
+<span class="c1"># Create MastMissions object and assign mission to 'roman'</span>
+<span class="c1"># missions = MastMissions(mission='roman')</span>
+
+<span class="c1"># if token:</span>
+<span class="c1">#     # Login to search and retrieve Roman data</span>
+<span class="c1">#     token = os.getenv("MAST_API_TOKEN")</span>
+<span class="c1">#    missions.login(token=token)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># l2_file='r0xxxx01001001002005_0003_wfi04_f062_cal.asdf'</span>
+
+<span class="c1"># if not os.path.exists(l2_file):</span>
+<span class="c1">#     af = missions.get_product(l2_file)</span>
+<span class="c1">#     dm = rdm.open(af).copy()</span>
+
+<span class="c1"># image = dm.data</span>
+<span class="c1"># err = dm.err</span>
+<span class="c1"># dq = np.bool(dm.dq)</span>
+<span class="c1"># meta = dm.meta</span>
+<span class="c1"># wcs = dm.meta.wcs</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># dm.info(max_rows=50)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Stream the files from the S3 bucket if they are not in local storage</span>
-
+<span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
 <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">'Fund the data in disk'</span><span class="p">)</span>
     <span class="n">f</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span><span class="p">)</span>
@@ -583,8 +630,15 @@ Reference data paths set to:
 </section>
 <section id="source-catalog">
 <h3>Source Catalog<a class="headerlink" href="#source-catalog" title="Link to this heading">#</a></h3>
-<p>We also need access to a source catalog that was used to simulate the WFI image. It contains stars and galaxies, which are labeled as “PSF” and “SER” under the column <code class="docutils literal notranslate"><span class="pre">type</span></code>. Source fluxes are available in all WFI filters (F062, F087, F106, F129, F146, F158, F184, and F213) and are sampled from a lognormal distribution. Note that fluxes are all given in <em>maggies</em>, which are defined as ${\rm maggie} \equiv 10^{-0.4 m_{AB}}$, for an AB apparent magnitude $m_{AB}$.</p>
-<p>For galaxies, morphological parameters like <code class="docutils literal notranslate"><span class="pre">n</span></code> (Sersic index), <code class="docutils literal notranslate"><span class="pre">half_light_radius</span></code>, <code class="docutils literal notranslate"><span class="pre">pa</span></code> (position angle), and <code class="docutils literal notranslate"><span class="pre">ba</span></code> (axis ratio) are also provided in the catalog. In this simulation, these are sampled according to fiducial (and likely unrealistic) distributions.</p>
+<p>We also need access to a source catalog derived from this dataset.</p>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># parquet_file='r0XXXX01001001002005_0003_wfi04_f062_cat.parquet'</span>
+</pre></div>
+</div>
+</div>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Stream the files from the S3 bucket if they are not in local storage</span>
@@ -600,6 +654,19 @@ Reference data paths set to:
 </div>
 </div>
 </div>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download the parquet file if it doesn't exist locally and read it into a table</span>
+<span class="c1"># if not os.path.exists(parquet_file):</span>
+<span class="c1">#    status, msg, url = missions.download_file(parquet_file, local_path=parquet_file)</span>
+
+<span class="c1"># Now read the parquet file into a table</span>
+<span class="c1"># cat = Table.read(parquet_file)</span>
+</pre></div>
+</div>
+</div>
+</div>
 <p>Here the first five rows and all columns of the catalog:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -609,7 +676,7 @@ Reference data paths set to:
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table139874431860176" class="table-striped table-bordered table-condensed">
+<table id="table125299522018128" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ra</th><th>dec</th><th>type</th><th>n</th><th>half_light_radius</th><th>pa</th><th>ba</th><th>F062</th><th>F087</th><th>F106</th><th>F129</th><th>F146</th><th>F158</th><th>F184</th><th>F213</th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>str3</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
 <tr><td>271.86797231182135</td><td>-0.10060992664038153</td><td>SER</td><td>3.064821092346019</td><td>0.22179590165615082</td><td>328.8581237792969</td><td>0.6489765644073486</td><td>4.62805687106993e-08</td><td>1.1826716495022538e-08</td><td>1.9471634971068852e-08</td><td>3.299811979218248e-09</td><td>3.051070152082502e-08</td><td>6.060460133738843e-09</td><td>7.480496577727536e-08</td><td>8.626697933777905e-08</td></tr>
@@ -630,9 +697,10 @@ Reference data paths set to:
 </div>
 </div>
 <p>It might be helpful to quantify the number of sources there are before we try to visualize them! We first create a mask of sources that actually fall on the detector, and then divide the remaining sources into stars and galaxies.</p>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a mas with the sources falling on the detector</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a mask with the sources falling on the detector</span>
 <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x_cat</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y_cat</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of sources on detector: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
@@ -640,23 +708,7 @@ Reference data paths set to:
 <span class="n">stars</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">cat</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"PSF"</span><span class="p">)]</span>
 <span class="n">galaxies</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">cat</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"SER"</span><span class="p">)]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of stars: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">stars</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">Number of galaxies: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">galaxies</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of sources on detector: 1624
-Number of stars: 1579
-Number of galaxies: 45
-</pre></div>
-</div>
-</div>
-</div>
-<p>We can now plot the distribution of source fluxes using a histogram. We will plot the flux from the input catalog in units of AB magnitudes. Recall that the input catalog is in units of maggies. Using the transformation from maggies to AB magnitudes given by the equation:</p>
-<p>$m_{\mathrm{AB}} = -2.5 \times \log_{10}(f_{\mathrm{maggies}})$</p>
-<p>we get the data in the right units.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert to AB magnitudes</span>
+<span class="c1"># Convert to AB magnitudes</span>
 <span class="n">stars</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">stars</span><span class="p">[</span><span class="s1">'F106'</span><span class="p">])</span>
 <span class="n">galaxies</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">galaxies</span><span class="p">[</span><span class="s1">'F106'</span><span class="p">])</span>
 
@@ -676,7 +728,50 @@ Number of galaxies: 45
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/de69c3c5b5a89d1ce7b174dd2f4415ff705b050d6a724a67148bc437d6ded344.png" src="../../_images/de69c3c5b5a89d1ce7b174dd2f4415ff705b050d6a724a67148bc437d6ded344.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of sources on detector: 1624
+Number of stars: 1579
+Number of galaxies: 45
+</pre></div>
+</div>
+<img alt="../../_images/167db6250a19e1836a3552a5e0a8f36e289883d415bc81c29dcff86662061e40.png" src="../../_images/167db6250a19e1836a3552a5e0a8f36e289883d415bc81c29dcff86662061e40.png" />
+</div>
+</div>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a mask with the sources falling on the detector</span>
+<span class="c1"># mask = (np.isfinite(x_cat) &amp; np.isfinite(y_cat))</span>
+<span class="c1"># print(f"Number of sources on detector: {sum(mask)}")</span>
+
+<span class="c1"># Select the good sources with no warning flags</span>
+<span class="c1"># good = mask &amp; (cat["warning_flags"] == 0)</span>
+
+<span class="c1"># Classify the sources in stars and galaxies</span>
+<span class="c1"># stars    = cat[good &amp; (~cat["is_extended"])]</span>
+<span class="c1"># galaxies = cat[good &amp; ( cat["is_extended"])]</span>
+<span class="c1"># print(f"Number of stars: {len(stars)}\nNumber of galaxies: {len(galaxies)}")</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can now plot the distribution of source fluxes using a histogram. We will plot the flux from the input catalog in units of AB magnitudes.</p>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a histogram to identify the number</span>
+<span class="c1"># of stars and galaxies with different AB magnitides.</span>
+<span class="c1"># fig, ax = plt.subplots()</span>
+<span class="c1"># ax.hist(stars['kron_abmag'], bins=50, range=[16, 24], log=True, label='Stars')</span>
+<span class="c1"># ax.hist(galaxies['kron_abmag'], bins=50, range=[16, 24], log=True, label='Galaxies')</span>
+
+<span class="c1"># ax.set_xlabel(r'$m_{\mathrm{AB, F106}}$')</span>
+<span class="c1"># ax.set_ylabel('Number of Sources')</span>
+<span class="c1"># ax.xaxis.set_inverted(True)</span>
+<span class="c1"># ax.legend()</span>
+
+<span class="c1"># ax.grid(alpha=0.3)</span>
+</pre></div>
+</div>
 </div>
 </div>
 </section>
@@ -687,119 +782,128 @@ Number of galaxies: 45
 <section id="correcting-for-pixel-area">
 <h3>Correcting for Pixel Area<a class="headerlink" href="#correcting-for-pixel-area" title="Link to this heading">#</a></h3>
 <p>First, we need to correct our data for geometric distortion, which causes pixels to have different areas projected on the sky. The WFI distortion is described by a 2-D polynomial, and the area of each pixel is given by the determinant of the Jacobian matrix of this polynomial. A reference file, called the Pixel Area Map (PAM), provides the area per pixel of each WFI detector normalized to the nominal pixel area. The nominal pixel area is the pixel area at the tangent point about which the distortion polynomial is defined.</p>
-<p>First, we can use the <code class="docutils literal notranslate"><span class="pre">crds</span></code> Python package to request the best pixel area map reference file that matches our observation. For this, CRDS needs to know the instrument name (WFI), detector name (WFI01), and the start time of the exposure. We can pull all of this information out of the metadata of the L2 file. Note that we need to specify the start time as a string, so we use <code class="docutils literal notranslate"><span class="pre">meta.exposure.start_time.isot</span></code> to convert the <code class="docutils literal notranslate"><span class="pre">astropy.time.Time</span></code> object in the metadata to an ISOT string (i.e., it has the format YYYY-MM-DDTHH:MM:SS.SSS). We set the argument <code class="docutils literal notranslate"><span class="pre">ignore_cache=True</span></code> below to force CRDS to update the files in our local cache. If this cell is re-run, we can set <code class="docutils literal notranslate"><span class="pre">ignore_cache=False</span></code> as we are confident we have pulled the latest information from the CRDS server. We also specify that the observatory is “roman” and that we want the “area” reference file type:</p>
+<p>First, we can use the <code class="docutils literal notranslate"><span class="pre">crds</span></code> Python package to request the best pixel area map reference file that matches our observation. For this, CRDS needs to know the instrument name (WFI), detector name, and the start time of the exposure. We can pull all of this information out of the metadata of the L2 file. Note that we need to specify the start time as a string, so we use <code class="docutils literal notranslate"><span class="pre">meta.exposure.start_time.isot</span></code> to convert the <code class="docutils literal notranslate"><span class="pre">astropy.time.Time</span></code> object in the metadata to an ISOT string (i.e., it has the format YYYY-MM-DDTHH:MM:SS.SSS). You can set the argument <code class="docutils literal notranslate"><span class="pre">ignore_cache=True</span></code> below to force CRDS to update the files in our local cache. We also specify that the observatory is “roman” and that we want the “area” reference file type:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">crds_result</span> <span class="o">=</span> <span class="n">crds</span><span class="o">.</span><span class="n">getreferences</span><span class="p">({</span><span class="s1">'ROMAN.META.INSTRUMENT.DETECTOR'</span><span class="p">:</span> <span class="n">meta</span><span class="o">.</span><span class="n">instrument</span><span class="o">.</span><span class="n">detector</span><span class="p">,</span>
                                   <span class="s1">'ROMAN.META.INSTRUMENT.NAME'</span><span class="p">:</span> <span class="n">meta</span><span class="o">.</span><span class="n">instrument</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
                                   <span class="s1">'ROMAN.META.EXPOSURE.START_TIME'</span><span class="p">:</span> <span class="n">meta</span><span class="o">.</span><span class="n">exposure</span><span class="o">.</span><span class="n">start_time</span><span class="o">.</span><span class="n">isot</span><span class="p">},</span> 
-                                 <span class="n">observatory</span><span class="o">=</span><span class="s1">'roman'</span><span class="p">,</span> <span class="n">reftypes</span><span class="o">=</span><span class="p">[</span><span class="s1">'area'</span><span class="p">],</span> <span class="n">ignore_cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                                 <span class="n">observatory</span><span class="o">=</span><span class="s1">'roman'</span><span class="p">,</span> <span class="n">reftypes</span><span class="o">=</span><span class="p">[</span><span class="s1">'area'</span><span class="p">],</span> <span class="n">ignore_cache</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">crds_result</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 30 files
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 33 files
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_specpsf_0001.rmap      572 bytes  (1 / 30 files) (0 / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_specpsf_0003.rmap      857 bytes  (1 / 33 files) (0 / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_skycells_0002.rmap      712 bytes  (2 / 30 files) (572 / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_skycells_0003.rmap      712 bytes  (2 / 33 files) (857 / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_sflat_0001.rmap      548 bytes  (3 / 30 files) (1.3 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_sflat_0003.rmap      829 bytes  (3 / 33 files) (1.6 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_saturation_0003.rmap    2.4 K bytes  (4 / 30 files) (1.8 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_saturation_0006.rmap    2.4 K bytes  (4 / 33 files) (2.4 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_relflux_0001.rmap      555 bytes  (5 / 30 files) (4.3 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_relflux_0003.rmap      840 bytes  (5 / 33 files) (4.8 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_refpix_0005.rmap    2.3 K bytes  (6 / 30 files) (4.8 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_refpix_0005.rmap    2.3 K bytes  (6 / 33 files) (5.7 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_readnoise_0007.rmap    3.4 K bytes  (7 / 30 files) (7.1 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_readnoise_0009.rmap    3.8 K bytes  (7 / 33 files) (8.0 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_photom_0004.rmap    2.3 K bytes  (8 / 30 files) (10.5 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_photom_0007.rmap    3.4 K bytes  (8 / 33 files) (11.8 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_optmodel_0001.rmap      586 bytes  (9 / 30 files) (12.9 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-refpixstep_0003.rmap      870 bytes  (9 / 33 files) (15.3 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_matable_0004.rmap      690 bytes  (10 / 30 files) (13.4 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-exposurepipeline_0004.rmap    1.2 K bytes  (10 / 33 files) (16.1 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_mask_0003.rmap    2.3 K bytes  (11 / 30 files) (14.1 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_optmodel_0003.rmap      902 bytes  (11 / 33 files) (17.3 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_linearity_0005.rmap    2.4 K bytes  (12 / 30 files) (16.4 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_matable_0004.rmap      690 bytes  (12 / 33 files) (18.2 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_ipc_0003.rmap    3.3 K bytes  (13 / 30 files) (18.8 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_mask_0006.rmap    5.5 K bytes  (13 / 33 files) (18.9 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_inverselinearity_0005.rmap    2.6 K bytes  (14 / 30 files) (22.1 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_linearity_0008.rmap    2.4 K bytes  (14 / 33 files) (24.4 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_integralnonlinearity_0002.rmap    2.8 K bytes  (15 / 30 files) (24.7 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_ipc_0003.rmap    3.3 K bytes  (15 / 33 files) (26.8 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_gain_0004.rmap    2.3 K bytes  (16 / 30 files) (27.5 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_inverselinearity_0008.rmap    2.6 K bytes  (16 / 33 files) (30.1 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_flat_0006.rmap    8.5 K bytes  (17 / 30 files) (29.7 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_integralnonlinearity_0002.rmap    2.8 K bytes  (17 / 33 files) (32.7 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_etc_0002.rmap    2.3 K bytes  (18 / 30 files) (38.2 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_gain_0005.rmap    2.3 K bytes  (18 / 33 files) (35.5 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_epsf_0004.rmap   16.3 K bytes  (19 / 30 files) (40.5 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_flat_0019.rmap   93.3 K bytes  (19 / 33 files) (37.7 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dustmap_0003.rmap      855 bytes  (20 / 30 files) (56.8 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_etc_0002.rmap    2.3 K bytes  (20 / 33 files) (131.0 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_distortion_0002.rmap    3.6 K bytes  (21 / 30 files) (57.7 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_epsf_0006.rmap   15.5 K bytes  (21 / 33 files) (133.3 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_detectorstatus_0002.rmap      773 bytes  (22 / 30 files) (61.2 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dustmap_0003.rmap      855 bytes  (22 / 33 files) (148.8 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_darkdecaysignal_0002.rmap      783 bytes  (23 / 30 files) (62.0 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_distortion_0007.rmap    8.3 K bytes  (23 / 33 files) (149.6 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dark_0011.rmap    4.4 K bytes  (24 / 30 files) (62.8 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_detectorstatus_0002.rmap      773 bytes  (24 / 33 files) (158.0 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_area_0002.rmap    2.3 K bytes  (25 / 30 files) (67.2 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_darkdecaysignal_0002.rmap      783 bytes  (25 / 33 files) (158.7 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_apcorr_0003.rmap    2.3 K bytes  (26 / 30 files) (69.5 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dark_0013.rmap    6.0 K bytes  (26 / 33 files) (159.5 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_abvegaoffset_0002.rmap    2.5 K bytes  (27 / 30 files) (71.8 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_bam_0012.rmap      895 bytes  (27 / 33 files) (165.5 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_absflux_0001.rmap      555 bytes  (28 / 30 files) (74.3 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_area_0006.rmap    6.6 K bytes  (28 / 33 files) (166.4 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_0059.imap    2.4 K bytes  (29 / 30 files) (74.8 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_apcorr_0003.rmap    2.3 K bytes  (29 / 33 files) (172.9 K / 181.5 K bytes)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_0061.pmap       344 bytes  (30 / 30 files) (77.3 K / 77.6 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_abvegaoffset_0002.rmap    2.5 K bytes  (30 / 33 files) (175.3 K / 181.5 K bytes)
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_absflux_0003.rmap      840 bytes  (31 / 33 files) (177.8 K / 181.5 K bytes)
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_0102.imap    2.5 K bytes  (32 / 33 files) (178.6 K / 181.5 K bytes)
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_0104.pmap       344 bytes  (33 / 33 files) (181.1 K / 181.5 K bytes)
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 1 files
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/references/roman/wfi/roman_wfi_area_0009.asdf   66.8 M bytes  (1 / 1 files) (0 / 66.8 M bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/references/roman/wfi/roman_wfi_area_0088.asdf   66.8 M bytes  (1 / 1 files) (0 / 66.8 M bytes)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'area': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_area_0009.asdf'}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'area': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_area_0088.asdf'}
 </pre></div>
 </div>
 </div>
@@ -815,12 +919,15 @@ Number of galaxies: 45
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'X science coordinate (pixels)'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Y science coordinate (pixels)'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Pixel Area Map for </span><span class="si">{</span><span class="n">pam</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">instrument</span><span class="o">.</span><span class="n">detector</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">img</span><span class="p">);</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/ed51fde53338b08aa9a64c3f18e1882ba5e7a69da3e1001e8cafa7361c993671.png" src="../../_images/ed51fde53338b08aa9a64c3f18e1882ba5e7a69da3e1001e8cafa7361c993671.png" />
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x71f5904d86e0&gt;
+</pre></div>
+</div>
+<img alt="../../_images/ed2df663bc3171f81a9e1277043fc2d4d9bef2f57cfc0c4822f70ed31fce232e.png" src="../../_images/ed2df663bc3171f81a9e1277043fc2d4d9bef2f57cfc0c4822f70ed31fce232e.png" />
 </div>
 </div>
 <p>Now let’s multiply the science data and the uncertainty array by the PAM to adjust for the relative sizes of the pixels on the sky:</p>
@@ -879,7 +986,7 @@ Number of galaxies: 45
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/aaa45c207f14217c99c00e56b521bf6b5e5617836c248494ea77eb7ce8e746ae.png" src="../../_images/aaa45c207f14217c99c00e56b521bf6b5e5617836c248494ea77eb7ce8e746ae.png" />
+<img alt="../../_images/f5ad031641ad3baed6258180004420ffa8f5a8242373d616f8569e2b70db1e1a.png" src="../../_images/f5ad031641ad3baed6258180004420ffa8f5a8242373d616f8569e2b70db1e1a.png" />
 </div>
 </div>
 </section>
@@ -897,14 +1004,14 @@ Number of galaxies: 45
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>DeprecatedColumnQTable length=5</i>
-<table id="table139874176125200" class="table-striped table-bordered table-condensed">
+<table id="table125299198346576" class="table-striped table-bordered table-condensed">
 <thead><tr><th>id</th><th>x_centroid</th><th>y_centroid</th><th>sum</th><th>sum_err</th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>1</td><td>299.2918990007377</td><td>200.01385869057165</td><td>93.15156360458118</td><td>0.9795044304992904</td></tr>
-<tr><td>2</td><td>769.137195732875</td><td>479.3358629148345</td><td>214.97871186682193</td><td>1.4078775623571826</td></tr>
-<tr><td>3</td><td>558.7728133255321</td><td>890.0096270261713</td><td>1187.516109136574</td><td>3.0867980558127948</td></tr>
-<tr><td>4</td><td>413.0263444469903</td><td>977.3072933131702</td><td>101.36069426140901</td><td>1.0115252137379351</td></tr>
-<tr><td>5</td><td>3917.260379175791</td><td>645.8045289007548</td><td>300.04630757304034</td><td>1.579485627790679</td></tr>
+<tr><td>1</td><td>299.2918984299408</td><td>200.0138593297913</td><td>93.11095691033412</td><td>0.9583511059159512</td></tr>
+<tr><td>2</td><td>769.137195738935</td><td>479.335863303771</td><td>214.89757806332153</td><td>1.3898462823697175</td></tr>
+<tr><td>3</td><td>558.7728132184691</td><td>890.0096271213172</td><td>1187.2468730972225</td><td>3.0681189462483154</td></tr>
+<tr><td>4</td><td>413.02634419486577</td><td>977.3072934310117</td><td>101.34282946213175</td><td>0.9896591058721025</td></tr>
+<tr><td>5</td><td>3917.260379530493</td><td>645.804529137764</td><td>300.074269835147</td><td>1.562285955547024</td></tr>
 </table></div></div></div>
 </div>
 <p>And now let’s do the same for the background annuli using the <code class="docutils literal notranslate"><span class="pre">ApertureStats</span></code> class. We will use the median of the pixels within the annulus as our estimate of the sky background <strong>per pixel</strong>. We will need to adjust this to the area of the star circular apertures (after accounting for the masked pixels).</p>
@@ -919,14 +1026,14 @@ Number of galaxies: 45
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>DeprecatedColumnQTable length=5</i>
-<table id="table139873650667168" class="table-striped table-bordered table-condensed">
+<table id="table125299216770032" class="table-striped table-bordered table-condensed">
 <thead><tr><th>id</th><th>x_centroid</th><th>y_centroid</th><th>median</th><th>std</th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>1</td><td>299.023356399483</td><td>199.94985394280843</td><td>0.6497014164924622</td><td>0.10189336602850492</td></tr>
-<tr><td>2</td><td>769.1542654535756</td><td>479.3589223227563</td><td>0.6544390320777893</td><td>0.09823855286010719</td></tr>
-<tr><td>3</td><td>558.8926195049543</td><td>889.9923550570775</td><td>0.6507735252380371</td><td>0.10005851073687577</td></tr>
-<tr><td>4</td><td>413.13794260056886</td><td>977.4975334663685</td><td>0.639561116695404</td><td>0.09786630907682563</td></tr>
-<tr><td>5</td><td>3917.1917083279286</td><td>645.6512163051801</td><td>0.6516505181789398</td><td>0.10560546130275489</td></tr>
+<tr><td>1</td><td>299.02319707347516</td><td>199.9500593261171</td><td>0.6494036912918091</td><td>0.10184904258045553</td></tr>
+<tr><td>2</td><td>769.1542689592309</td><td>479.35905275230516</td><td>0.6541995406150818</td><td>0.09820131096093807</td></tr>
+<tr><td>3</td><td>558.8925758119515</td><td>889.9924007837003</td><td>0.6506295204162598</td><td>0.10003572774839192</td></tr>
+<tr><td>4</td><td>413.1378540046902</td><td>977.4975652946946</td><td>0.6394510269165039</td><td>0.09784909273881603</td></tr>
+<tr><td>5</td><td>3917.191855534232</td><td>645.6513109820135</td><td>0.6517126262187958</td><td>0.10561500789463259</td></tr>
 </table></div></div></div>
 </div>
 <p>For our next steps, we will need the nominal pixel area in steradians (sr) and the zeropoint in megaJanskys per steradian (MJy/sr), both of which can be retrieved from the L2 metadata. Note that the pre-launch zeropoint is based on the unit response of the throughput curve of the integrated optical system (i.e., including all of the mirror reflectivities, optical element transmission, and detector quantum efficiency). The zeropoint also includes a factor of the median measured gain of the detector. The pre-launch zeropoint uncertainty is based solely on the standard deviation of the measured gain. After launch, these values will be updated using on-orbit observations of spectrophotometric standard stars and the photometric touchstone fields.</p>
@@ -959,7 +1066,7 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 <p>We also need to correct our fluxes for the fraction of the starlight that falls outside of the aperture. The amount of light within the aperture as a function of the total light within a hypothetical infinite aperture is called the encircled energy and can be either measured from the image data using a series of apertures or can be determined from STPSF. In the future, a reference file in CRDS will also provide this information. For now, let’s use STPSF:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wfi</span> <span class="o">=</span> <span class="n">stpsf</span><span class="o">.</span><span class="n">WFI</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wfi</span> <span class="o">=</span> <span class="n">stpsf</span><span class="o">.</span><span class="n">roman</span><span class="o">.</span><span class="n">WFI</span><span class="p">()</span>
 <span class="n">wfi</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">instrument</span><span class="o">.</span><span class="n">optical_element</span>
 <span class="n">wfi</span><span class="o">.</span><span class="n">detector</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'SCA</span><span class="si">{</span><span class="n">meta</span><span class="o">.</span><span class="n">instrument</span><span class="o">.</span><span class="n">detector</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="si">}</span><span class="s1">'</span>
 <span class="n">wfi</span><span class="o">.</span><span class="n">detector_position</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2043.5</span><span class="p">,</span> <span class="mf">2043.5</span><span class="p">)</span>
@@ -972,12 +1079,12 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 <p>We can also plot the encircled energy as a function of aperture radius:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stpsf</span><span class="o">.</span><span class="n">display_ee</span><span class="p">(</span><span class="n">wfi_psf</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stpsf</span><span class="o">.</span><span class="n">display_ee</span><span class="p">(</span><span class="n">wfi_psf</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">mark_levels</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/981571182318ef05d41a312822855aeb24db6da60e86cad916f33b828007e018.png" src="../../_images/981571182318ef05d41a312822855aeb24db6da60e86cad916f33b828007e018.png" />
+<img alt="../../_images/b9108eec845c6a6b9bff0565dd62be13e2e479779be69991d446f4475e62be13.png" src="../../_images/b9108eec845c6a6b9bff0565dd62be13e2e479779be69991d446f4475e62be13.png" />
 </div>
 </div>
 <p>With these settings, our encircled energy measurement is an average for the whole detector, measured at the center of the detector, and for the default STPSF spectral energy distribution (SED), which is a 5700 K blackbody (similar to a G2V star). The variable <code class="docutils literal notranslate"><span class="pre">ee_func</span></code> above is a function that takes as its single argument the aperture radius in arcseconds and returns the percentage of the PSF contained within that aperture. The inverse of that encircled energy fraction is the correction factor that we must apply to our measurements. This is called the encircled energy correction or aperture correction. Let’s calculate that now for a circular aperture with a 3-pixel radius and assuming a pixel scale of 0.11 arcseconds per pixel (i.e., radius = 0.33 arcseconds):</p>
@@ -989,7 +1096,7 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Encircled energy correction = 1.215617258804174
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Encircled energy correction = 1.2199165259183535
 </pre></div>
 </div>
 </div>
@@ -1014,14 +1121,14 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>DeprecatedColumnQTable length=5</i>
-<table id="table139874431166032" class="table-striped table-bordered table-condensed">
+<table id="table125299216763952" class="table-striped table-bordered table-condensed">
 <thead><tr><th>id</th><th>x_centroid</th><th>y_centroid</th><th>sum</th><th>sum_err</th><th>flux_jy</th><th>flux_maggies</th><th>abmag</th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>1</td><td>299.2918990007377</td><td>200.01385869057165</td><td>93.15156360458118</td><td>0.9795044304992904</td><td>1.8936447358943865e-05</td><td>5.215215466522684e-09</td><td>20.706819359997382</td></tr>
-<tr><td>2</td><td>769.137195732875</td><td>479.3358629148345</td><td>214.97871186682193</td><td>1.4078775623571826</td><td>4.975196949377915e-05</td><td>1.370200206383342e-08</td><td>19.65803992850499</td></tr>
-<tr><td>3</td><td>558.7728133255321</td><td>890.0096270261713</td><td>1187.516109136574</td><td>3.0867980558127948</td><td>0.000296047099824412</td><td>8.153321394227816e-08</td><td>17.721663594917082</td></tr>
-<tr><td>4</td><td>413.0263444469903</td><td>977.3072933131702</td><td>101.36069426140901</td><td>1.0115252137379351</td><td>2.108779010192727e-05</td><td>5.807708648286221e-09</td><td>20.58998794685779</td></tr>
-<tr><td>5</td><td>3917.260379175791</td><td>645.8045289007548</td><td>300.04630757304034</td><td>1.579485627790679</td><td>7.131301052712744e-05</td><td>1.9640046964232288e-08</td><td>19.26714369510453</td></tr>
+<tr><td>1</td><td>299.2918984299408</td><td>200.0138593297913</td><td>93.11095691033412</td><td>0.9583511059159512</td><td>1.8995240040618205e-05</td><td>5.231407336992069e-09</td><td>20.703453657147747</td></tr>
+<tr><td>2</td><td>769.137195738935</td><td>479.335863303771</td><td>214.89757806332153</td><td>1.3898462823697175</td><td>4.990903016457697e-05</td><td>1.374525755014513e-08</td><td>19.654617795506372</td></tr>
+<tr><td>3</td><td>558.7728132184691</td><td>890.0096271213172</td><td>1187.2468730972225</td><td>3.0681189462483154</td><td>0.00029702674482083114</td><td>8.180301427177943e-08</td><td>17.71807673295244</td></tr>
+<tr><td>4</td><td>413.02634419486577</td><td>977.3072934310117</td><td>101.34282946213175</td><td>0.9896591058721025</td><td>2.115862239807529e-05</td><td>5.827216303518395e-09</td><td>20.58634715201122</td></tr>
+<tr><td>5</td><td>3917.260379530493</td><td>645.804529137764</td><td>300.074269835147</td><td>1.562285955547024</td><td>7.157188235648255e-05</td><td>1.9711341877301722e-08</td><td>19.263209523767316</td></tr>
 </table></div></div></div>
 </div>
 <p>Let’s evaluate our results by plotting the difference between the simulated catalog and measured AB magnitudes. The blue points show the photometry of the stars, while the orange line shows the median offset between the input catalog and the measurements. The labeled uncertainty on the median is the standard deviation of the distribution. We also include a black line at an offset of 0 AB magnitudes as a reference.</p>
@@ -1055,7 +1162,38 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/3f8fa5bdf33bcc3148ba3a4405c68b5468fb533f02099e54faf284f3e3662429.png" src="../../_images/3f8fa5bdf33bcc3148ba3a4405c68b5468fb533f02099e54faf284f3e3662429.png" />
+<img alt="../../_images/00f5983660bdb58285ada4406ec702c37acbd7b2d523048e85d8419d7f92baa3.png" src="../../_images/00f5983660bdb58285ada4406ec702c37acbd7b2d523048e85d8419d7f92baa3.png" />
+</div>
+</div>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fig, ax = plt.subplots(figsize=(7, 7))</span>
+
+<span class="c1"># Compute the offset between the input catalogs (stars) and measured (phot_tab) AB magnitudes and plot them</span>
+<span class="c1"># offset = stars['kron_abmag'] - phot_tab['abmag']</span>
+<span class="c1"># ax.scatter(stars['kron_abmag'], offset, s=5, color='cornflowerblue', alpha=0.3)</span>
+
+<span class="c1"># Compute the median offset ignoring NaNs and plot the median and a reference line at 0</span>
+<span class="c1"># _, med, std = sigma_clipped_stats(offset[~np.isnan(offset)], sigma=5, maxiters=2)</span>
+<span class="c1"># ax.axhline(med, c='darkorange', label=fr'Median $\Delta m = {med:.3f}$ AB mag, Std. $\Delta m = {std:.3f}$ AB mag', zorder=1e4)</span>
+<span class="c1"># ax.axhline(0, color='black', zorder=-100)</span>
+
+<span class="c1"># Restrict the axis limits for visibility. You may need to change these if you alter the input</span>
+<span class="c1"># data for this tutorial.</span>
+<span class="c1"># ax.set_xlim(21, 16.5)</span>
+<span class="c1"># ax.set_ylim(-0.5, 0.5)</span>
+
+<span class="c1"># Label the axes</span>
+<span class="c1"># ax.set_xlabel(r'$m_{\mathrm{AB, input}}$')</span>
+<span class="c1"># ax.set_ylabel(r'$m_{\mathrm{AB, input}} - m_{\mathrm{AB, measured}}$')</span>
+<span class="c1"># ax.legend(loc='lower right', fontsize=10)</span>
+
+<span class="c1"># Overplot a reference grid</span>
+<span class="c1"># ax.grid(alpha=0.1)</span>
+<span class="c1"># plt.savefig('photometry.png')</span>
+</pre></div>
+</div>
 </div>
 </div>
 <p>Our measurements of stars in the image agree well with the input catalog fluxes at the level of approximately 0.9%. There could be several reasons why we see a small offset between the input and output magnitudes. First, we use a single value of the gain for our zeropoint, but we could do better and use a gain per pixel to convert the image from DN/s to photo-electrons per second and apply the zeropoint (with the gain removed). This would likely decrease the scatter in the plot. Secondly, we used a single aperture correction for the whole image based on the model of a star with an average SED and located at the center of the detector. A more detailed handling of the aperture correction may also decrease the scatter, and may also help bring the measurements into better alignment with the input catalog. Finally, a more careful treatment of other systematics (e.g., interpixel capacitance) may yield even better results.</p>
@@ -1076,7 +1214,7 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 <section id="about-this-notebook">
 <h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p><strong>Author:</strong> John F. Wu, Tyler Desjardins, Rosa Diaz<br />
-<strong>Updated On:</strong> 2026-07-09</p>
+<strong>Updated On:</strong> 2026-11-22</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">

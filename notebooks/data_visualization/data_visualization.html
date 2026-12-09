@@ -460,19 +460,19 @@
 <li><p><em>matplotlib.pyplot</em> for creating static image previews</p></li>
 <li><p><em>numpy</em> for array calculations and manipulation</p></li>
 <li><p><em>roman_datamodels</em> for opening Roman WFI ASDF files</p></li>
-<li><p><em>s3fs</em> to access data in an AWS S3 bucket</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">simple_norm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.wcs</span><span class="w"> </span><span class="kn">import</span> <span class="n">WCS</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
+
+<span class="c1"># Import the MAST missions module from astroquery for accessing mission data</span>
+<span class="c1"># from astroquery.mast import MastMissions</span>
 </pre></div>
 </div>
 </div>
@@ -482,9 +482,48 @@
 <h2>Loading data<a class="headerlink" href="#loading-data" title="Link to this heading">#</a></h2>
 <p>Note that the static image portions can be used on any <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> object, and the WCS axes may be optionally included with any <code class="docutils literal notranslate"><span class="pre">astropy.wcs.WCS</span></code> object.</p>
 <p>A complete explanation on how to load and work with Roman ASDF files is provided in the notebook tutorial <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a>. We read in the data using the <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> package:</p>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file_system</span> <span class="o">=</span> <span class="n">s3fs</span><span class="o">.</span><span class="n">S3FileSystem</span><span class="p">(</span><span class="n">anon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># import os</span>
+<span class="c1"># from dotenv import load_dotenv</span>
+
+<span class="c1"># In the case you need a tonken set token to True</span>
+<span class="c1"># from astroquery.mast import MastMissions</span>
+
+<span class="c1"># token = True</span>
+<span class="c1"># if token:</span>
+<span class="c1">#    #We can now load that token and </span>
+<span class="c1">#    _ = load_dotenv(dotenv_path="./myvar")</span>
+
+<span class="c1"># Create MastMissions object and assign mission to 'roman'</span>
+<span class="c1"># missions = MastMissions(mission='roman')</span>
+
+<span class="c1"># if token:</span>
+<span class="c1">#    # Login to search and retrieve Roman data</span>
+<span class="c1">#    token = os.getenv("MAST_API_TOKEN")</span>
+<span class="c1">#    missions.login(token=token)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># l2_file='r0XXXX01001001003001_0001_wfi02_f106_cal.asdf'</span>
+
+<span class="c1"># if not os.path.exists(l2_file):</span>
+<span class="c1">#    af = missions.get_product(l2_file)</span>
+<span class="c1">#    file = rdm.open(af).copy()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
+<span class="n">file_system</span> <span class="o">=</span> <span class="n">s3fs</span><span class="o">.</span><span class="n">S3FileSystem</span><span class="p">(</span><span class="n">anon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">s3_bucket</span> <span class="o">=</span> <span class="s2">"s3://stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.1/"</span>
 <span class="n">image_prefix</span> <span class="o">=</span> <span class="n">s3_bucket</span> <span class="o">+</span> <span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span>
@@ -507,6 +546,7 @@
 <section id="plot-an-image-with-dynamic-scaling">
 <h3>Plot an Image with Dynamic Scaling<a class="headerlink" href="#plot-an-image-with-dynamic-scaling" title="Link to this heading">#</a></h3>
 <p>Here we show how to use matplotlib and Astropy to plot the data array from our WFI image and scale the array automatically.</p>
+<p><span style="color:#FFC0CB">Before release. Update the title of image with information of the new dataset.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set the image normalization. Here we use a inverse hyperbolic sine scale </span>
@@ -523,7 +563,7 @@
     <span class="n">title</span><span class="o">=</span><span class="s1">'Roman I-Sim Simulation WFI01'</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -532,6 +572,7 @@
 </div>
 </div>
 <p>We can see a bright, extended source near the center of this image. We isolate and examine that region a little more closely. Based on the image above, let’s isolate science Y coordinates 2600 - 3500 and science X coordinates 3000 - 3950.</p>
+<p><span style="color:#FFC0CB">Before release. Update the title of image with information of the new dataset.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Close the previous figure</span>
@@ -548,7 +589,7 @@
     <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">2600</span><span class="p">,</span> <span class="mi">3500</span><span class="p">)</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -557,6 +598,7 @@
 </div>
 </div>
 <p>We can see some strange features in the right side of this image. They were also in the previous plot, but were not as evident at the previous level of zoom. These features are not some interesting new science, but are actually instrumental artifacts, and we can see in the data quality (DQ) array that they are marked for our reference in any analysis we may perform. Not all artifacts or DQ flags are necessarily bad for analysis, but here we show all pixels with DQ values &gt; 0 (any quality flags; white) compared to pixels with DQ values equal to 0 (good; black). For more information on how to work with DQ flags, see the <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> tutorial. The <a class="reference external" href="https://stsci-docs.stsci.edu/spaces/DRAFTSOC/pages/90800741/WFI+Detectors#WFIDetectors-SummaryofWFIPerformanceContent">Detector Performance</a> article and the articles under it will provide detail on instrumental artifacts and detector performance. Please note that several analyses are still ongoing and RDox will be updated in the future.</p>
+<p><span style="color:#FFC0CB">Before release. Update the title of image with information of the new dataset.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Close the previous figure</span>
@@ -575,7 +617,7 @@
     <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">3950</span><span class="p">),</span>
     <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">2600</span><span class="p">,</span> <span class="mi">3500</span><span class="p">)</span>
 <span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -631,7 +673,7 @@
 <section id="about-this-notebook">
 <h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p><strong>Author:</strong> Tyler Desjardins, Brett Morris, R. Diaz<br />
-<strong>Updated On:</strong> 2026-07-14</p>
+<strong>Updated On:</strong> 2026-11-24</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">
