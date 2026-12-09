@@ -17,7 +17,7 @@ pandas>=3.0.3
 photutils>=3.0.0,<4
 psutil
 python-dotenv
-PyYAM>=6.0
+PyYAML>=6.0
 rad==1.2.1,<1.3
 roman_datamodels==1.2.0,<1.4
 romanisim==0.16.0,<0.17
