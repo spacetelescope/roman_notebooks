@@ -5,19 +5,9 @@ chapters:
 - file: notebooks/background_visualization_tool/RBVT
 - file: notebooks/catalog_database_access/catalog_database_access
 - file: notebooks/ccs_simulations/ccs_simulations
-- file: notebooks/crds_reference_files/area_reffile
-- file: notebooks/crds_reference_files/bad_pixels_mask_reffile
-- file: notebooks/crds_reference_files/crds_reference_files
-- file: notebooks/crds_reference_files/dark_reffile
-- file: notebooks/crds_reference_files/distortion_reffile
-- file: notebooks/crds_reference_files/flat_reffile
-- file: notebooks/crds_reference_files/gain_reffile
-- file: notebooks/crds_reference_files/linearity_reffile
-- file: notebooks/crds_reference_files/photom_reffile
-- file: notebooks/crds_reference_files/psf_reffile
-- file: notebooks/crds_reference_files/readnoise_reffile
-- file: notebooks/crds_reference_files/reference_pixel_reffile
-- file: notebooks/crds_reference_files/saturation_reffile
+- file: notebooks/crds_reference_files/README
+  sections:
+    - glob: notebooks/crds_reference_files/*_reffile
 - file: notebooks/data_discovery_and_access/data_discovery_and_access
 - file: notebooks/data_visualization/data_visualization
 - file: notebooks/data_visualization/jdaviz_data_visualization
