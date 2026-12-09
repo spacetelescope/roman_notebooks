@@ -7,6 +7,7 @@ chapters:
 - file: notebooks/ccs_simulations/ccs_simulations
 - file: notebooks/crds_reference_files/README
   sections:
+    - file: notebooks/crds_reference_files/crds_reference_files
     - glob: notebooks/crds_reference_files/*_reffile
 - file: notebooks/data_discovery_and_access/data_discovery_and_access
 - file: notebooks/data_visualization/data_visualization
