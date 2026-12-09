@@ -52,6 +52,8 @@ jobs:
           
   notebook-ci-and-deploy:
     needs: resolve-crds
+    permissions:
+      contents: write
     uses: spacetelescope/notebook-ci-actions/.github/workflows/notebook-ci-unified.yml@v1
     with:
       execution-mode: 'merge'
@@ -59,13 +61,15 @@ jobs:
       enable-validation: true
       enable-security: true
       enable-execution: true
-      enable-storage: true                      # Store outputs to gh-storage on PR
-      enable-html-build: false                  # Don't build HTML docs on PR
+      enable-storage: true                      # Save executed notebooks to gh-storage
+      enable-html-build: true                   # Build and publish after merges to main
       enable-a11y-html-check: true                  # Check generated HTML pages for accessibility issues
       custom-runner-config: true  # Enable ci_config.txt lookup
       crds-server-url: ${{ needs.resolve-crds.outputs.crds_server_url }}
       crds-context: ${{ needs.resolve-crds.outputs.crds_context }}
       crds-path: ${{ needs.resolve-crds.outputs.crds_path }}
+    secrets:
+      A11Y_TOKEN: ${{ secrets.A11Y_TOKEN }}
 
 
 
