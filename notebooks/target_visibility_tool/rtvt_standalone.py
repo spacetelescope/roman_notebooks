@@ -932,12 +932,13 @@ def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, 
     display(widgets.HBox([report_button, report_status], layout=widgets.Layout(margin='12px 0 0 0')))
     return {'fig_sky': fig_sky, 'ax_sky': ax_sky, 'status_label': status_label, 'target_name': target_name, 'name_button': name_button, 'name_status': name_status, 'manual_panel': manual_panel, 'manual_lon': manual_lon, 'manual_lat': manual_lat, 'manual_button': manual_button, 'manual_status': manual_status, 'plots_output': plots_output, 'report_button': report_button, 'report_status': report_status, 'selected_targets': selected_targets, 'selected_markers': selected_markers, 'selected_number_labels': selected_number_labels}
 
-def launch_interactive_sky_gantt_with_controls(grid_step_deg=10, start_time='2027-01-01', duration_days=365, sampling_days=1, good_angle_threshold=0.99):
+def launch_interactive_sky_gantt_with_controls(grid_step_deg=10, start_time='2027-01-01', good_angle_threshold=0.99):
     """Wrap `launch_interactive_sky_gantt` with a coordinate-system toggle.
 
     Click *Launch / Refresh* after changing the coordinate system. The frame
     controls the map axes and the per-target display coordinates; the
-    underlying Roman visibility math always runs in ICRS.
+    underlying Roman visibility math always runs in ICRS over 365 days with
+    daily sampling.
     """
     coordinate_selector = widgets.ToggleButtons(options=[('Equatorial (RA/Dec)', 'equatorial'), ('Galactic (l/b)', 'galactic'), ('Ecliptic (lon/lat)', 'ecliptic')], value='equatorial', description='Coords:', button_style='')
     launch_button = widgets.Button(description='Launch / Refresh', button_style='primary', tooltip='Create the visibility map with the selected coordinate system.')
@@ -951,7 +952,7 @@ def launch_interactive_sky_gantt_with_controls(grid_step_deg=10, start_time='202
             if previous_viewer is not None:
                 plt.close(previous_viewer['fig_sky'])
             print(f'Preparing {coordinate_selector.value} all-sky map...')
-            state['viewer'] = launch_interactive_sky_gantt(grid_step_deg=grid_step_deg, start_time=start_time, duration_days=duration_days, sampling_days=sampling_days, good_angle_threshold=good_angle_threshold, coordinate_system=coordinate_selector.value)
+            state['viewer'] = launch_interactive_sky_gantt(grid_step_deg=grid_step_deg, start_time=start_time, duration_days=365, sampling_days=1, good_angle_threshold=good_angle_threshold, coordinate_system=coordinate_selector.value)
     coordinate_selector.observe(_launch, names='value')
     launch_button.on_click(_launch)
     display(widgets.VBox([widgets.HBox([coordinate_selector, launch_button]), output]))
