@@ -63,8 +63,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/data_discovery_and_access/data_discovery_and_access';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Core Community Survey Simulations" href="../ccs_simulations/ccs_simulations.html" />
-    <link rel="prev" title="Roman Research Nexus Catalog Database access" href="../catalog_database_access/catalog_database_access.html" />
+    <link rel="next" title="Visualizing Data in Roman ASDF Files with matplotlib" href="../data_visualization/data_visualization.html" />
+    <link rel="prev" title="Understanding the Roman WFI Saturation Reference File" href="../crds_reference_files/saturation_reffile.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -169,32 +169,49 @@
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../catalog_database_access/catalog_database_access.html">Roman Research Nexus Catalog Database access</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Roman Research Nexus Data Discovery and Access in the Cloud</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ccs_simulations/ccs_simulations.html">Core Community Survey Simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="../crds_reference_files/crds_reference_files.html">Understanding CRDS and How to Select Calibration Reference Files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../romanisim/romanisim.html">Simulating WFI Imaging Data with Roman I-Sim</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../mosaic_pipeline/mosaic_pipeline.html">Making WFI Mosaics with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ground_test_analysis/wfi_tvac_brightstar.html">Diving Into WFI TVAC Bright Star Test Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../aperture_photometry/aperture_photometry.html">Aperture Photometry</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../measuring_galaxy_shapes/measuring_galaxy_shapes.html">Measuring Galaxy Shapes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rist/rist.html">The Roman Interactive Sensitivity Tool (RIST)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../stips/stips.html">STIPS Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../stpsf/stpsf.html">STPSF Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../pandeia/pandeia.html">Pandeia Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../background_visualization_tool/RBVT.html">The Roman Background Visualization Tool (RBVT)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../catalog_database_access/catalog_database_access.html">Roman Research Nexus Catalog Database access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ccs_simulations/ccs_simulations.html">Core Community Survey Simulations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../crds_reference_files/README.html">CRDS Reference Files</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/crds_reference_files.html">Understanding CRDS and How to Select Calibration Reference Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/area_reffile.html">Understanding the Roman WFI Pixel Area Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/bad_pixels_mask_reffile.html">Understanding the Roman WFI Bad Pixels Mask Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/dark_reffile.html">Understanding the Roman WFI Dark Current Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/distortion_reffile.html">Understanding the Roman WFI Distortion Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/flat_reffile.html">Understanding the Roman WFI Flat Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/gain_reffile.html">Understanding the Roman WFI Gain Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/linearity_reffile.html">Understanding the Roman WFI Linearity Reference Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/photom_reffile.html">Understanding the Roman WFI Photometry Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/psf_reffile.html">Understanding the Roman WFI ePSF Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/readnoise_reffile.html">Understanding the Roman WFI Read Noise Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/reference_pixel_reffile.html">Understanding the Roman WFI Reference Pixel Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/saturation_reffile.html">Understanding the Roman WFI Saturation Reference File</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Roman Research Nexus Data Discovery and Access in the Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Kernel Information and Read-Only Status</a></li>
 
 
 
 
-<li class="toctree-l1"><a class="reference internal" href="../background_visualization_tool/RBVT.html">The Roman Background Visualization Tool (RBVT)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ground_test_analysis/wfi_tvac_brightstar.html">Diving Into WFI TVAC Bright Star Test Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guiding_diagnostics_dashboard/guiding_diagnostics_dashboard.html">Guiding Diagnostics Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../measuring_galaxy_shapes/measuring_galaxy_shapes.html">Measuring Galaxy Shapes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mosaic_pipeline/mosaic_pipeline.html">Making WFI Mosaics with RomanCal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pandeia/pandeia.html">Pandeia Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rist/rist.html">The Roman Interactive Sensitivity Tool (RIST)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../romanisim/romanisim.html">Simulating WFI Imaging Data with Roman I-Sim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stips/stips.html">STIPS Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stpsf/stpsf.html">STPSF Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
     </div>
@@ -421,23 +438,22 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-information-and-read-only-status">Kernel Information and Read-Only Status</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-terms">Defining terms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-terms">Defining Terms</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-mast-data">Accessing MAST Data</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-cloud-access">Enabling Cloud Access</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-mast">Querying MAST</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-files-directly-into-memory">Streaming files directly into memory</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-from-the-roman-research-nexus-s3-bucket">Streaming from the Roman Research Nexus S3 Bucket</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-roman-i-sim-data">Opening Roman I-Sim Data</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-openuniverse-simulated-data">Opening OpenUniverse Simulated Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-files-from-mast-into-memory">Streaming Files from MAST into Memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-parquet-files">Working with Parquet Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-openuniverse-simulated-data">Opening OpenUniverse Simulated Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-files-not-recommended">Downloading Files (Not Recommended)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mast-notebooks">MAST notebooks</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-files-not-recommended">Downloading Files (not recommended)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
             </nav>
         </div>
@@ -454,26 +470,22 @@
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
-<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g., <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
 <p>Here we import the required packages for our data access examples including:</p>
 <ul class="simple">
-<li><p><em>asdf</em> for accessing ASDF files</p></li>
-<li><p><em>astropy.io fits</em> for accessing FITS files</p></li>
-<li><p><em>astropy.mast Observations</em> for accessing, searching, and selecting data from other missions</p></li>
-<li><p><em>s3fs</em> for streaming in data directly from the cloud</p></li>
-<li><p><em>roman_datamodels</em> for opening Roman ASDF files. You can find additional information on how to work with ASDF files in the Working with ASDF notebook tutorial.</p></li>
+<li><p><em>astropy.io.fits</em> for accessing FITS files</p></li>
+<li><p><em>astroquery.mast.MastMissions</em> for accessing, searching, and selecting Roman data and other missions</p></li>
+<li><p><em>pandas</em> to read and inspect the tabular source-catalog data stored in the Parquet files</p></li>
+<li><p><em>roman_datamodels</em> for opening Roman Advanced Scientific Data Format (ASDF) files. You can find additional information on how to work with ASDF files in the <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> notebook tutorial.</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">asdf</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">astropy.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">fits</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.mast</span><span class="w"> </span><span class="kn">import</span> <span class="n">Observations</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">astropy.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">fits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.mast</span><span class="w"> </span><span class="kn">import</span> <span class="n">MastMissions</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
 </pre></div>
 </div>
@@ -483,675 +495,238 @@
 <hr class="docutils" />
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
-<p>This notebook is designed to provide examples of accessing data from the Research Nexus. Due to its survey nature, the Roman Space Telescope will produce large volumes of data that will need to be easily and quickly accessed to perform scientific tasks like creating catalogs, performing difference imaging, generating light curves, etc. Downloading all the required data would burden most users by requiring excessive data storage solutions (likely &gt;10TB).</p>
-<p>This notebook demonstrates how to stream data from the cloud directly into memory, bypassing the need to download the data locally and use excess storage. This method of cloud-based data access is <em>HIGHLY</em> recommended. However, we understand that some use-cases will require downloading the data locally, so we provide an example at the end of the notebook.</p>
-<p>During operations, each Roman data file will be given a Unique Resource Identifier (URI), an analog to an online filepath that is similar to a URL, which points to where the data is hosted on the AWS cloud. Users will retrieve these URIs from one of several sources including MAST (see <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/accessing-wfi-data">Accessing WFI Data</a> for more information) and will be able to use the URI to access the desired data from the cloud.</p>
-<p>Here-in we examine how to download data from two types of sources:</p>
-<ul class="simple">
-<li><p>The STScI MAST server which hosts data for in-flight telescopes including Hubble, TESS, and JWST and will host Roman data in the future</p></li>
-<li><p>Simulated Roman Space Telescope data hosted in storage containers on the AWS cloud</p></li>
-</ul>
+<p>This notebook is designed to provide examples of accessing data from the Roman Research Nexus. Due to its survey nature, the Roman Space Telescope will produce large volumes of data that will need to be easily and quickly accessed to perform scientific tasks like creating catalogs, performing difference imaging, generating light curves, etc. Downloading all the required data would burden most users by requiring excessive data storage solutions (likely more than 10 TB).</p>
+<p>This notebook demonstrates how to stream data from MAST directly into memory, bypassing the need to download the data locally and use excess storage. This method of cloud-based MAST data access is strongly recommended. However, we understand that some use cases will require downloading the data locally, so we provide an example at the end of the notebook.</p>
 <section id="defining-terms">
-<h3>Defining terms<a class="headerlink" href="#defining-terms" title="Link to this heading">#</a></h3>
+<h3>Defining Terms<a class="headerlink" href="#defining-terms" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><em>Cloud computing</em>: the practice of using a network of remote servers hosted on the internet to store, manage, and process data, rather than using a local server or a personal computer.</p></li>
 <li><p><em>AWS</em>: Amazon Web Services (AWS) is the cloud computing platform provided by Amazon.</p></li>
-<li><p><em>URI</em>: a Universal Resource Identifier (URI) is a sequence of characters that identifies a name or a unique resource on the Internet. URLs for websites are a subclass of URIs.</p></li>
-<li><p><em>AWS S3</em>: Amazon Simple Storage Service (S3) is a scalable and cost-effective object storage service on the AWS cloud platform. Storage containers within S3 are knwon as “buckets,” so we often refer to these storage devices as “S3 buckets” or “S3 servers”.</p></li>
+<li><p><em>URI</em>: a Uniform Resource Identifier (URI) is a sequence of characters that identifies a name or a unique resource on the Internet. URLs for websites are a subclass of URIs.</p></li>
 </ul>
 </section>
 </section>
 <hr class="docutils" />
 <section id="accessing-mast-data">
 <h2>Accessing MAST Data<a class="headerlink" href="#accessing-mast-data" title="Link to this heading">#</a></h2>
-<p>In this section, we will go through the steps to retreive archived MAST data from the cloud including how to query the archive and stream the files directly from the cloud, as well as download them locally.</p>
-<section id="enabling-cloud-access">
-<h3>Enabling Cloud Access<a class="headerlink" href="#enabling-cloud-access" title="Link to this heading">#</a></h3>
-<p>The most important step for accessing data from the cloud is to enable <em>astroquery</em> to retreive URIs and other relevant cloud information. Even if we are working locally and plan to download the data files (not recommended for Roman data), we need to use this command to copy the file locations.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Observations</span><span class="o">.</span><span class="n">enable_cloud_dataset</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INFO: Using the S3 STScI public dataset [astroquery.mast.cloud]
-</pre></div>
-</div>
-</div>
-</div>
-</section>
+<p>In this section, we will go through the steps to retrieve archived MAST data from the cloud including how to query the archive and stream the files directly from the cloud, as well as download them locally.</p>
+<p>All Roman data are public; therefore, to retrieve Roman data, you do not need to authenticate with MAST via an API token.</p>
 <section id="querying-mast">
 <h3>Querying MAST<a class="headerlink" href="#querying-mast" title="Link to this heading">#</a></h3>
-<p>Now we are ready to begin our query. This example is rather simple, but it is quick and easy to reproduce. We will be querying HST WFC3/IR data of M85. In practice, the science platform should primarily be used for analyzing and exploring Roman data products. However due to the smaller file sizes, HST WFC3/IR data provides a nice example. The process is identical regardless of which space telescope is used.</p>
-<p>In our query, we specify that we want to look at HST data using the F160W filter and WFC3/IR. We also specify the proposal id to easily get the data of interest. Once we get the desired observations, we gather the list of products that go into the observations. We then filter the products to gather all the level 3 science data products associated with a specific project which still leaves us with 60 data products.</p>
+<p>First, we create our <code class="docutils literal notranslate"><span class="pre">MastMissions</span></code> object to act as our gateway to MAST for searches.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># query MAST for matching observations</span>
-<span class="n">obs</span> <span class="o">=</span> <span class="n">Observations</span><span class="o">.</span><span class="n">query_criteria</span><span class="p">(</span><span class="n">obs_collection</span><span class="o">=</span><span class="s1">'HST'</span><span class="p">,</span>
-                                  <span class="n">filters</span><span class="o">=</span><span class="s1">'F160W'</span><span class="p">,</span>
-                                  <span class="n">instrument_name</span><span class="o">=</span><span class="s1">'WFC3/IR'</span><span class="p">,</span>
-                                  <span class="n">proposal_id</span><span class="o">=</span><span class="p">[</span><span class="s1">'11360'</span><span class="p">],</span>
-                                  <span class="n">dataRights</span><span class="o">=</span><span class="s1">'PUBLIC'</span><span class="p">)</span>
-<span class="c1"># get the list of products (files)</span>
-<span class="n">products</span> <span class="o">=</span> <span class="n">Observations</span><span class="o">.</span><span class="n">get_product_list</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create MastMissions object and assign mission to 'roman'</span>
+<span class="n">missions</span> <span class="o">=</span> <span class="n">MastMissions</span><span class="p">(</span><span class="n">mission</span><span class="o">=</span><span class="s1">'roman'</span><span class="p">)</span>
 
-<span class="c1"># filter the products</span>
-<span class="n">filtered</span> <span class="o">=</span> <span class="n">Observations</span><span class="o">.</span><span class="n">filter_products</span><span class="p">(</span><span class="n">products</span><span class="p">,</span>
-                                        <span class="n">calib_level</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> 
-                                        <span class="n">productType</span><span class="o">=</span><span class="p">[</span><span class="s1">'SCIENCE'</span><span class="p">],</span> 
-                                        <span class="n">dataproduct_type</span><span class="o">=</span><span class="p">[</span><span class="s1">'image'</span><span class="p">],</span> 
-                                        <span class="n">project</span><span class="o">=</span><span class="p">[</span><span class="s1">'CALWF3'</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Filtered data products:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">filtered</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-
-<span class="c1"># filter for just one product</span>
-<span class="n">single</span> <span class="o">=</span>  <span class="n">Observations</span><span class="o">.</span><span class="n">filter_products</span><span class="p">(</span><span class="n">filtered</span><span class="p">,</span>
-                                       <span class="n">obsID</span><span class="o">=</span><span class="s1">'24797441'</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Single data product:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">single</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Mission: </span><span class="si">{</span><span class="n">missions</span><span class="o">.</span><span class="n">mission</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Service: </span><span class="si">{</span><span class="n">missions</span><span class="o">.</span><span class="n">service</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Filtered data products:
-  obsID   obs_collection dataproduct_type ... dataRights calib_level filters
--------- -------------- ---------------- ... ---------- ----------- -------
-23831959            HST            image ...     PUBLIC           3   F160W
-23831959            HST            image ...     PUBLIC           3   F160W
-23831961            HST            image ...     PUBLIC           3   F160W
-23831961            HST            image ...     PUBLIC           3   F160W
-23831988            HST            image ...     PUBLIC           3   F160W
-23831988            HST            image ...     PUBLIC           3   F160W
-23831990            HST            image ...     PUBLIC           3   F160W
-23831990            HST            image ...     PUBLIC           3   F160W
-23832009            HST            image ...     PUBLIC           3   F160W
-23832009            HST            image ...     PUBLIC           3   F160W
-     ...            ...              ... ...        ...         ...     ...
-24797437            HST            image ...     PUBLIC           3   F160W
-24797437            HST            image ...     PUBLIC           3   F160W
-24797441            HST            image ...     PUBLIC           3   F160W
-24797441            HST            image ...     PUBLIC           3   F160W
-24797446            HST            image ...     PUBLIC           3   F160W
-24797446            HST            image ...     PUBLIC           3   F160W
-24797447            HST            image ...     PUBLIC           3   F160W
-24797447            HST            image ...     PUBLIC           3   F160W
-24797448            HST            image ...     PUBLIC           3   F160W
-24797448            HST            image ...     PUBLIC           3   F160W
-Length = 60 rows 
-
-Single data product:
-  obsID   obs_collection dataproduct_type ... dataRights calib_level filters
--------- -------------- ---------------- ... ---------- ----------- -------
-24797441            HST            image ...     PUBLIC           3   F160W
-24797441            HST            image ...     PUBLIC           3   F160W 
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mission: roman
+Service: search
 </pre></div>
 </div>
 </div>
 </div>
-<p>Now that we have our desired products, we can gather the URIs for each of the files which indicate their locations in the MAST AWS S3 servers.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">uris</span> <span class="o">=</span> <span class="n">Observations</span><span class="o">.</span><span class="n">get_cloud_uris</span><span class="p">(</span><span class="n">filtered</span><span class="p">)</span>
-<span class="n">uris</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INFO: 30 of 60 products were duplicates. Only returning 30 unique product(s). [astroquery.mast.utils]
-</pre></div>
-</div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['s3://stpubdata/hst/public/ib6w/ib6wd4lrq/ib6wd4lrq_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wd4ltq/ib6wd4ltq_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wd6f5q/ib6wd6f5q_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wd6f7q/ib6wd6f7q_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6we1p9q/ib6we1p9q_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6we1paq/ib6we1paq_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wr8kdq/ib6wr8kdq_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wr8kfq/ib6wr8kfq_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w11050/ib6w11050_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w21050/ib6w21050_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w37040/ib6w37040_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w39010/ib6w39010_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w41050/ib6w41050_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w61070/ib6w61070_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w71040/ib6w71040_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w810b0/ib6w810b0_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w810c0/ib6w810c0_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w810d0/ib6w810d0_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w810e0/ib6w810e0_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6w91020/ib6w91020_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wa1030/ib6wa1030_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wb1070/ib6wb1070_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wd4090/ib6wd4090_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wd6080/ib6wd6080_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wr1050/ib6wr1050_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wr80a0/ib6wr80a0_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wr9040/ib6wr9040_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wra070/ib6wra070_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wra080/ib6wra080_drz.fits',
- 's3://stpubdata/hst/public/ib6w/ib6wra090/ib6wra090_drz.fits']
-</pre></div>
-</div>
-</div>
-</div>
-<p>The <code class="docutils literal notranslate"><span class="pre">get_cloud_uris</span></code> method checks for duplicates in the provided products to minimize the data access volume. It is also important to note that <code class="docutils literal notranslate"><span class="pre">get_cloud_uris</span></code> will always return a list. Thus, we need to extract an individual URI string to access the file. Here we choose the first URI, but in practice you would select the URI associated with the desired file.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">uri</span> <span class="o">=</span> <span class="n">uris</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</pre></div>
-</div>
-</div>
-</div>
-</section>
-<section id="streaming-files-directly-into-memory">
-<h3>Streaming files directly into memory<a class="headerlink" href="#streaming-files-directly-into-memory" title="Link to this heading">#</a></h3>
-<p>Here, we will use <code class="docutils literal notranslate"><span class="pre">fsspec</span></code> to directly access the data stored in the AWS S3 servers. Because the URI points to a FITS file, we can use <code class="docutils literal notranslate"><span class="pre">fits.open</span></code> to access the information in the file.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">fits</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="s1">'readonly'</span><span class="p">,</span> <span class="n">fsspec_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"anon"</span><span class="p">:</span><span class="kc">True</span><span class="p">})</span> <span class="k">as</span> <span class="n">HDUlist</span><span class="p">:</span>
-    <span class="n">HDUlist</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
-    <span class="n">sci</span> <span class="o">=</span> <span class="n">HDUlist</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
-    
-<span class="nb">type</span><span class="p">(</span><span class="n">sci</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Filename: &lt;class 's3fs.core.S3File'&gt;
-No.    Name      Ver    Type      Cards   Dimensions   Format
-  0  PRIMARY       1 PrimaryHDU     770   ()      
-  1  SCI           1 ImageHDU        90   (543, 484)   float32   
-  2  WHT           1 ImageHDU        45   (543, 484)   float32   
-  3  CTX           1 ImageHDU        40   (543, 484)   int32   
-  4  HDRTAB        1 BinTableHDU    561   1R x 276C   [9A, 3A, K, D, D, D, D, D, D, D, D, D, D, D, D, K, 8A, 4A, 1A, 4A, D, D, D, D, D, 3A, D, D, D, D, D, D, D, D, D, D, D, D, K, K, D, 3A, D, D, D, D, K, K, 8A, 23A, 11A, 19A, 4A, D, D, K, K, D, D, D, D, 23A, D, D, D, D, K, K, D, 3A, 8A, L, D, D, D, 23A, 1A, D, D, D, D, D, D, 12A, 12A, 8A, 23A, D, D, 10A, 10A, D, D, D, 2A, 23A, 3A, 4A, 8A, 7A, D, K, D, 6A, 9A, D, D, D, 4A, 18A, 3A, K, 5A, D, D, D, 8A, D, 3A, D, D, D, 3A, 1A, D, 23A, D, D, D, 3A, L, 1A, 4A, D, 3A, 6A, D, D, D, D, D, 23A, D, D, D, D, D, 1A, K, K, K, K, 8A, 23A, K, K, 10A, 7A, D, D, D, D, D, D, D, D, D, D, D, D, D, D, D, D, D, 12A, D, 24A, 23A, D, 1A, 1A, D, K, D, D, 1A, 1A, D, D, D, D, D, D, D, D, D, D, D, 4A, D, K, 23A, D, 8A, D, D, 28A, D, D, L, D, D, 6A, 9A, 2A, 4A, D, 1A, K, 1A, 1A, 1A, 1A, D, D, D, D, D, D, 4A, D, D, 4A, 3A, 1A, K, 3A, 5A, K, D, D, D, 4A, K, D, D, D, L, K, K, 11A, 1A, D, D, D, D, K, L, 6A, L, 8A, D, D, 1A, 10A, K, 3A, 8A, 8A, D, K, D, 30A, 8A, 8A]   
-</pre></div>
-</div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>numpy.ndarray
-</pre></div>
-</div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
-<section id="streaming-from-the-roman-research-nexus-s3-bucket">
-<h2>Streaming from the Roman Research Nexus S3 Bucket<a class="headerlink" href="#streaming-from-the-roman-research-nexus-s3-bucket" title="Link to this heading">#</a></h2>
-<p>Though Roman data will eventually be available through MAST, we currently offer a small set of simulated data available via an AWS Open Data Program S3 bucket. These files can be streamed in exactly the same way as the HST FITS file above. Additionally, we can browse the available files similarly to a Unix terminal. A full list of commands can be found in the <code class="docutils literal notranslate"><span class="pre">s3fs</span></code> documentation <a class="reference external" href="https://s3fs.readthedocs.io/en/latest/api.html#">here</a>.</p>
-<p>We can view the files in the S3 bucket by performing a list command (<code class="docutils literal notranslate"><span class="pre">ls</span></code>) on the main Nexus directory:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fs</span> <span class="o">=</span> <span class="n">s3fs</span><span class="o">.</span><span class="n">S3FileSystem</span><span class="p">(</span><span class="n">anon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">asdf_dir_uri</span> <span class="o">=</span> <span class="s1">'s3://stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/'</span>
-<span class="n">fs</span><span class="o">.</span><span class="n">ls</span><span class="p">(</span><span class="n">asdf_dir_uri</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/Roman_OpticalModel_v0.5.yml',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/full_catalog.ecsv',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/my_roman_mosaic_asn.json',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/my_roman_mosaic_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/my_roman_mosaic_coadd.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/my_roman_mosaic_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi01_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi01_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi01_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi01_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi01_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi02_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi02_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi02_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi02_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi02_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi03_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi03_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi03_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi03_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi03_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi04_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi04_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi04_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi04_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi04_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi05_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi05_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi05_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi05_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi05_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi06_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi06_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi06_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi06_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi06_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi07_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi07_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi07_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi07_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi07_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi08_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi08_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi08_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi08_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi08_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi09_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi09_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi09_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi09_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi09_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi10_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi10_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi10_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi10_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi10_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi11_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi11_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi11_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi11_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi11_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi12_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi12_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi12_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi12_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi12_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi13_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi13_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi13_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi13_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi13_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi14_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi14_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi14_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi14_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi14_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi15_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi15_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi15_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi15_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi15_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi16_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi16_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi16_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi16_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi16_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi17_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi17_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi17_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi17_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi17_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi18_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi18_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi18_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi18_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0001_wfi18_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi01_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi01_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi01_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi01_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi01_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi02_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi02_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi02_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi02_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi02_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi03_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi03_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi03_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi03_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi03_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi04_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi04_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi04_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi04_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi04_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi05_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi05_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi05_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi05_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi05_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi06_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi06_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi06_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi06_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi06_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi07_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi07_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi07_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi07_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi07_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi08_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi08_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi08_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi08_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi08_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi09_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi09_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi09_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi09_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi09_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi10_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi10_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi10_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi10_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi10_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi11_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi11_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi11_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi11_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi11_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi12_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi12_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi12_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi12_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi12_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi13_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi13_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi13_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi13_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi13_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi14_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi14_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi14_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi14_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi14_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi15_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi15_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi15_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi15_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi15_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi16_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi16_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi16_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi16_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi16_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi17_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi17_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi17_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi17_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi17_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi18_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi18_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi18_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi18_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0002_wfi18_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi01_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi01_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi01_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi01_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi01_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi02_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi02_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi02_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi02_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi02_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi03_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi03_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi03_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi03_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi03_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi04_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi04_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi04_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi04_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi04_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi05_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi05_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi05_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi05_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi05_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi06_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi06_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi06_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi06_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi06_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi07_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi07_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi07_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi07_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi07_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi08_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi08_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi08_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi08_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi08_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi09_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi09_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi09_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi09_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi09_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi10_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi10_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi10_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi10_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi10_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi11_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi11_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi11_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi11_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi11_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi12_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi12_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi12_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi12_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi12_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi13_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi13_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi13_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi13_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi13_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi14_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi14_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi14_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi14_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi14_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi15_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi15_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi15_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi15_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi15_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi16_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi16_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi16_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi16_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi16_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi17_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi17_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi17_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi17_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi17_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi18_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi18_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi18_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi18_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0003_wfi18_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi01_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi01_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi01_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi01_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi01_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi02_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi02_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi02_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi02_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi02_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi03_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi03_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi03_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi03_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi03_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi04_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi04_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi04_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi04_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi04_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi05_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi05_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi05_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi05_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi05_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi06_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi06_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi06_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi06_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi06_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi07_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi07_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi07_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi07_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi07_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi08_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi08_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi08_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi08_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi08_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi09_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi09_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi09_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi09_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi09_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi10_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi10_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi10_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi10_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi10_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi11_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi11_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi11_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi11_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi11_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi12_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi12_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi12_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi12_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi12_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi13_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi13_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi13_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi13_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi13_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi14_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi14_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi14_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi14_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi14_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi15_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi15_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi15_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi15_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi15_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi16_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi16_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi16_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi16_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi16_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi17_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi17_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi17_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi17_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi17_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi18_f106_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi18_f106_cat.parquet',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi18_f106_segm.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi18_f106_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0003201001001001004_0004_wfi18_f106_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0007601002004013001_0001_catalog.fits',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0007601002004013001_0001_qso.fits',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0007601002004013001_0001_wfi01_f158_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r0007601002004013002_0001_wfi01_grism_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r9999901001001001001_0001_wfi01_f129_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r9999901001001001001_0001_wfi01_f129_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r9999901001001001001_0001_wfi01_f129_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r9999902002002002002_0001_wfi01_f184_cal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r9999902002002002002_0001_wfi01_f184_uncal.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/r9999902002002002002_0001_wfi01_f184_wcs.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61524_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61524_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61529_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61529_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61534_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61534_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61539_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61539_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61544_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61544_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61549_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61549_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61554_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61554_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61559_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61559_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61564_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61564_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61569_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61569_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61574_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61574_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61579_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61579_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61584_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61584_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61589_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61589_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61594_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61594_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61599_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61599_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61604_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61604_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61609_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61609_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61614_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61614_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61619_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61619_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61624_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61624_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61629_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61629_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61634_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61634_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61639_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61639_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61644_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61644_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61649_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61649_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61654_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61654_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61659_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61659_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61664_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61664_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61669_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61669_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61674_f129.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/roman_sn1a_61674_f184.asdf',
- 'stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/sn1a_f184.gif']
-</pre></div>
-</div>
-</div>
-</div>
-<p>The <code class="docutils literal notranslate"><span class="pre">fs.ls()</span></code> command allows us to list the contents of the URI. In the above example, the <code class="docutils literal notranslate"><span class="pre">s3://stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.1/</span></code> bucket contains numerous files for the notebook tutorials.</p>
-<p>In the next subsection, we will explore opening data files made using the Roman image simulator “Roman I-Sim.” These simulations are saved in the same file formats as Roman data and are useful to help develop file ingestion pipelines. More Roman I-Sim simulated data will be made available in the future.</p>
-<p>For more information on the available data products, please visit the <a class="reference internal" href="#../../../markdown/simulated-data.md"><span class="xref myst">Simulated Data Products</span></a> documentation.</p>
-<section id="opening-roman-i-sim-data">
-<h3>Opening Roman I-Sim Data<a class="headerlink" href="#opening-roman-i-sim-data" title="Link to this heading">#</a></h3>
-<p>Diving into the S3 bucket, we find several different files:</p>
+<p>Now we are ready to begin our query. We will query data from program ID 1006 (“WFI Photometric and Astrometric Performance”). For more information about commissioning data, see the RDox article on <a class="reference external" href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets">Roman Commissioning Datasets</a>, as well as the article on <a class="reference external" href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/commissioning-data-considerations">Commissioning Data Considerations</a>.</p>
+<p>All program categories are included by default. The complete list is as follows:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">*_uncal.asdf</span></code>: Level 1 (L1; ucalibrated ramp cube) files.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">*_cal.asdf</span></code>: Level 2 (L2; calibrated rate image) files.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">*_coadd.asdf</span></code>: Level 3 (L3; resampled image) files.</p></li>
-<li><p>Some additional miscellaneous files for various tutorials.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CCS</span></code>: Core Community Survey programs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GI</span></code>: Guest investigator programs, i.e., approved Roman observing programs also known as General Astrophysics Survey (GAS) programs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NASA</span></code>: NASA-led observation programs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">COM</span></code>: Roman commissioning programs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CAL</span></code>: Roman calibration programs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ENG</span></code>: Engineering programs. These are unlikely to produce science data products in MAST; however, the ENG category is included for completeness.</p></li>
 </ul>
-<p>To learn how these files were generated, please see the <a class="reference internal" href="../romanisim/romanisim.html"><span class="std std-doc">Roman I-Sim</span></a> tutorial notebook.</p>
-<p>As you can see, Roman WFI data are stored in Advanced Scientific Data Format (ASDF) files. See the tutorial notebook <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> for more information. Regarding file names, note that the first element (separated by underscores) of the file name string of L1* and L2* files denotes programmatic information (e.g., program ID, visit ID, etc.), while the second element gives the exposure number within the visit. Thus, <code class="docutils literal notranslate"><span class="pre">r0003201001001001004_0001_wfi02_f106_cal.asdf</span></code> and <code class="docutils literal notranslate"><span class="pre">r0003201001001001004_0002_wfi02_f106_cal.asdf</span></code> are exposure level (L2) files from the same visit but represent exposures 1 and 2, respectively, of the detector WFI02. For simulated data, such as the files used for these tutorials, the first element of the file name string has been chosen simply as an example. The file naming convention for Roman is quite elaborate as each includes all the relevant information about the observation. For more information on the file naming conventions, please see the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products">Data Levels and Products</a> Roman documentation page.</p>
-<p><strong>Note:</strong> Archival file names for the mosaic images (L3 products) are still being finalized. The L3 file in the S3 bucket has a generic file name (<code class="docutils literal notranslate"><span class="pre">my_roman_mosaic_coadd.asdf</span></code>) that does not follow any naming convention.</p>
-<p>Below, we use <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> to read the ASDF file corresponding to a dense region. To simplify the workflow, we are providing a URI to the data. Once the data will be available through MAST during operations, users will need to retrieve the URIs using astroquery.</p>
+<p>During operations, there may be some datasets of interest from commissioning, survey, and external calibration programs. To search for all relevant data, you can limit your search to specific program categories using a list, for example: <code class="docutils literal notranslate"><span class="pre">'program_category':</span> <span class="pre">['COM',</span> <span class="pre">'CAL']</span></code>. Specifying one or more program IDs, if known, is also sufficient to limit your search results to exactly the categories in which you are interested. Note that more constraints can impact search performance.</p>
+<p>Returning to our example query, in addition to the program ID, we filter on execution plan 1, pass 1, observation 3, detector WFI02, and optical element F106. We leave the segment number and exposure number as wildcards in the search below.</p>
+<p>Execution plans and passes are elements of Roman survey design, and are also found in the filenames and metadata of <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products">Roman WFI Data Products</a>. For more information on execution plans, passes, and other program elements, see the RDox article on <a class="reference external" href="https://roman-docs.stsci.edu/raug/astronomers-proposal-tool-apt/apt-program-elements">APT Program Elements</a>. In the example below, we also specify the list of column names to return in the search results. Omitting the list of columns in the <code class="docutils literal notranslate"><span class="pre">query_criteria()</span></code> method will return a list of default columns from MAST.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">asdf_file_uri</span> <span class="o">=</span> <span class="n">asdf_dir_uri</span> <span class="o">+</span> <span class="s1">'r0003201001001001004_0001_wfi11_f106_cal.asdf'</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># --- List of columns to return in the search results. The results</span>
+<span class="c1"># will not be in the provided order. The fileSetName is always returned. ---</span>
 
-<span class="k">with</span> <span class="n">fs</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">asdf_file_uri</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">dm</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-        <span class="n">dm</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+<span class="n">col_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'program'</span><span class="p">,</span> <span class="s1">'visit_id'</span><span class="p">,</span> <span class="s1">'optical_element'</span><span class="p">,</span> <span class="s1">'exposure_type'</span><span class="p">,</span>
+            <span class="s1">'detector'</span><span class="p">,</span> <span class="s1">'productLevel'</span><span class="p">,</span> <span class="s1">'exposure_time'</span><span class="p">,</span>
+            <span class="s1">'exposure_start_time'</span><span class="p">]</span>
+
+
+<span class="c1"># --- Helper function to format fields for fileSetName construction ---</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_field</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">width</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">0</span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s2">d</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="c1"># --- Alter the following information as needed. More information</span>
+<span class="c1"># about the programmatic identifiers is available on RDox.  See</span>
+<span class="c1"># the markdown cell above for a link to documentation. ---</span>
+<span class="n">program</span> <span class="o">=</span> <span class="mi">1006</span>
+<span class="n">execution_plan</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">pass_number</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">segment</span> <span class="o">=</span> <span class="s2">"*"</span>
+<span class="n">exposure</span> <span class="o">=</span> <span class="s2">"*"</span>
+<span class="n">observation</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">detector</span> <span class="o">=</span> <span class="s2">"WFI02"</span>
+<span class="n">optical_element</span> <span class="o">=</span> <span class="s2">"F106"</span>
+
+<span class="c1"># --- Parameters needed for fileSetName construction ---</span>
+<span class="n">fileset</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"r</span><span class="si">{</span><span class="n">format_field</span><span class="p">(</span><span class="n">program</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">format_field</span><span class="p">(</span><span class="n">execution_plan</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">format_field</span><span class="p">(</span><span class="n">pass_number</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">segment</span><span class="si">}{</span><span class="n">format_field</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">format_field</span><span class="p">(</span><span class="n">exposure</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">detector</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">optical_element</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+
+<span class="c1"># --- Query MAST for matching observations ---</span>
+<span class="n">search</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'fileSetName'</span><span class="p">:</span> <span class="n">fileset</span><span class="p">}</span>
+
+<span class="c1"># --- Get the list of datasets ---</span>
+<span class="n">obs</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">query_criteria</span><span class="p">(</span><span class="o">**</span><span class="n">search</span><span class="p">,</span> <span class="n">select_cols</span><span class="o">=</span><span class="n">col_list</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Search Results Column Names:</span><span class="se">\n</span><span class="si">{</span><span class="n">obs</span><span class="o">.</span><span class="n">colnames</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Show the first five rows of the search results</span>
+<span class="n">obs</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Search Results Column Names:
+['program', 'visit_id', 'optical_element', 'exposure_type', 'detector', 'productLevel', 'exposure_time', 'exposure_start_time', 'fileSetName', 'ArchiveFileID', 's_region']
+</pre></div>
+</div>
+<div class="output text_html"><div><i>Table masked=True length=5</i>
+<table id="table139796125654848" class="table-striped table-bordered table-condensed">
+<thead><tr><th>program</th><th>visit_id</th><th>optical_element</th><th>exposure_type</th><th>detector</th><th>productLevel</th><th>exposure_time</th><th>exposure_start_time</th><th>fileSetName</th><th>ArchiveFileID</th><th>s_region</th></tr></thead>
+<thead><tr><th>int64</th><th>str19</th><th>str4</th><th>str9</th><th>str5</th><th>str7</th><th>float64</th><th>str27</th><th>str36</th><th>str8</th><th>str121</th></tr></thead>
+<tr><td>1006</td><td>0100601001001003001</td><td>F106</td><td>WFI_IMAGE</td><td>WFI02</td><td>1, 2, 4</td><td>66.41188</td><td>2026-11-09T15:08:19.5200000</td><td>r0100601001001003001_0001_wfi02_f106</td><td>13675376</td><td>POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506</td></tr>
+<tr><td>1006</td><td>0100601001001003002</td><td>F106</td><td>WFI_IMAGE</td><td>WFI02</td><td>1, 2, 4</td><td>66.41188</td><td>2026-11-09T15:10:16.3170000</td><td>r0100601001001003002_0001_wfi02_f106</td><td>12734924</td><td>POLYGON ICRS  79.875335107 -69.466339337 80.214500126 -69.450237450 80.167494617 -69.326690911 79.830719714 -69.343549961</td></tr>
+<tr><td>1006</td><td>0100601001001003003</td><td>F106</td><td>WFI_IMAGE</td><td>WFI02</td><td>1, 2, 4</td><td>66.41188</td><td>2026-11-09T15:12:13.1150000</td><td>r0100601001001003003_0001_wfi02_f106</td><td>12739207</td><td>POLYGON ICRS  79.928173222 -69.465503728 80.267284445 -69.449298971 80.219978641 -69.325766730 79.883258519 -69.342727929</td></tr>
+<tr><td>1006</td><td>0100601001001003004</td><td>F106</td><td>WFI_IMAGE</td><td>WFI02</td><td>1, 2, 4</td><td>66.41188</td><td>2026-11-09T15:14:06.7900000</td><td>r0100601001001003004_0001_wfi02_f106</td><td>12786569</td><td>POLYGON ICRS  79.981006219 -69.464652470 80.320063157 -69.448344871 80.272457202 -69.324827018 79.935792342 -69.341890338</td></tr>
+<tr><td>1006</td><td>0100601001001003005</td><td>F106</td><td>WFI_IMAGE</td><td>WFI02</td><td>1, 2, 4</td><td>66.41188</td><td>2026-11-09T15:16:12.9550000</td><td>r0100601001001003005_0001_wfi02_f106</td><td>12767276</td><td>POLYGON ICRS  80.033829337 -69.463783755 80.372831451 -69.447373289 80.324925337 -69.323869921 79.988316269 -69.341035385</td></tr>
+</table></div></div></div>
+</div>
+<p>In the above cell, we received a table called <code class="docutils literal notranslate"><span class="pre">obs</span></code>. <code class="docutils literal notranslate"><span class="pre">obs</span></code> provides a list of the observations per dataset (<code class="docutils literal notranslate"><span class="pre">fileSetName</span></code>), and each <code class="docutils literal notranslate"><span class="pre">fileSetName</span></code> will have a list of individual files (filename + dataset) associated with it when we search for the data products. Let’s take a look at the list of data products now for one dataset. We will limit ourselves to the first dataset in the search results above (i.e., index <code class="docutils literal notranslate"><span class="pre">[0]</span></code>). Note that <code class="docutils literal notranslate"><span class="pre">get_product_list()</span></code> can be run on multiple datasets at once, but operating on multiple datasets may be slower.</p>
+<p>Notice that the first row in the search results above lists <code class="docutils literal notranslate"><span class="pre">productLevel</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">4</span></code>, which means there are Level 1, 2, and 4 data products associated with this dataset.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">products</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">get_product_list</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">products</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div><i>Table length=24</i>
+<table id="table139796125655904" class="table-striped table-bordered table-condensed">
+<thead><tr><th>product_key</th><th>access</th><th>dataset</th><th>instrument_name</th><th>filters</th><th>filename</th><th>uri</th><th>jdaviz_uri</th><th>authz_primary_identifier</th><th>authz_secondary_identifier</th><th>file_suffix</th><th>suffix_description</th><th>category</th><th>size</th><th>type</th><th>obs_collection</th><th>project</th><th>mrp</th><th>calibration_software_version</th><th>crds_context_used</th><th>crds_software_version</th><th>edp_url</th></tr></thead>
+<thead><tr><th>str85</th><th>str6</th><th>str36</th><th>str3</th><th>str4</th><th>str48</th><th>str85</th><th>str67</th><th>str48</th><th>str48</th><th>str8</th><th>str1</th><th>str11</th><th>int64</th><th>str18</th><th>str1</th><th>str1</th><th>bool</th><th>str5</th><th>str15</th><th>str6</th><th>str92</th></tr></thead>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td></td><td>r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>_segm</td><td></td><td>4</td><td>72963482</td><td>level_four_product</td><td></td><td></td><td>False</td><td>1.2.0</td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td></td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>_cat</td><td></td><td>4</td><td>59811439</td><td>level_four_product</td><td></td><td></td><td>False</td><td>1.2.0</td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>_uncal</td><td></td><td>1</td><td>205859033</td><td>science</td><td></td><td></td><td>False</td><td>1.2.0</td><td>roman_0104.pmap</td><td>14.0.6</td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_cal.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_0001_wfi02_f106_cal.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_cal.asdf</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_cal.asdf</td><td>r0100601001001003001_0001_wfi02_f106_cal.asdf</td><td>r0100601001001003001_0001_wfi02_f106_cal.asdf</td><td>_cal</td><td></td><td>2</td><td>208531313</td><td>science</td><td></td><td></td><td>False</td><td>1.2.0</td><td>roman_0104.pmap</td><td>14.0.6</td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_wcs.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_0001_wfi02_f106_wcs.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_wcs.asdf</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_wcs.asdf</td><td>r0100601001001003001_0001_wfi02_f106_wcs.asdf</td><td>r0100601001001003001_0001_wfi02_f106_wcs.asdf</td><td>_wcs</td><td></td><td>2</td><td>51321</td><td>science</td><td></td><td></td><td>False</td><td>1.2.0</td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_preview.png</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_0001_wfi02_f106_preview.png</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_preview.png</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_preview.png</td><td>r0100601001001003001_0001_wfi02_f106_preview.png</td><td>r0100601001001003001_0001_wfi02_f106_preview.png</td><td>_preview</td><td></td><td>2</td><td>2658077</td><td>science</td><td></td><td></td><td>False</td><td>1.2.0</td><td>roman_0104.pmap</td><td>14.0.6</td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_thumb.png</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_0001_wfi02_f106_thumb.png</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_thumb.png</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_thumb.png</td><td>r0100601001001003001_0001_wfi02_f106_thumb.png</td><td>r0100601001001003001_0001_wfi02_f106_thumb.png</td><td>_thumb</td><td></td><td>2</td><td>93381</td><td>science</td><td></td><td></td><td>False</td><td>1.2.0</td><td>roman_0104.pmap</td><td>14.0.6</td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_1_wfi02_f106_gw.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_1_wfi02_f106_gw.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_1_wfi02_f106_gw.asdf</td><td>mast:ROMAN/product/r0100601001001003001_1_wfi02_f106_gw.asdf</td><td>r0100601001001003001_1_wfi02_f106_gw.asdf</td><td>r0100601001001003001_1_wfi02_f106_gw.asdf</td><td></td><td></td><td>GUIDEWINDOW</td><td>991084</td><td>guidewindow</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_1_f106_face.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_1_f106_face.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_1_f106_face.asdf</td><td>mast:ROMAN/product/r0100601001001003001_1_f106_face.asdf</td><td>r0100601001001003001_1_f106_face.asdf</td><td>r0100601001001003001_1_f106_face.asdf</td><td></td><td></td><td>GUIDEWINDOW</td><td>55086</td><td>guidewindow</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_flat_0586.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_flat_0586.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_flat_0586.asdf</td><td>mast:ROMAN/product/roman_wfi_flat_0586.asdf</td><td>roman_wfi_flat_0586.asdf</td><td>roman_wfi_flat_0586.asdf</td><td></td><td></td><td>REFERENCE</td><td>134554502</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_gain_0067.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_gain_0067.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_gain_0067.asdf</td><td>mast:ROMAN/product/roman_wfi_gain_0067.asdf</td><td>roman_wfi_gain_0067.asdf</td><td>roman_wfi_gain_0067.asdf</td><td></td><td></td><td>REFERENCE</td><td>67470164</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_integralnonlinearity_0012.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_integralnonlinearity_0012.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_integralnonlinearity_0012.asdf</td><td>mast:ROMAN/product/roman_wfi_integralnonlinearity_0012.asdf</td><td>roman_wfi_integralnonlinearity_0012.asdf</td><td>roman_wfi_integralnonlinearity_0012.asdf</td><td></td><td></td><td>REFERENCE</td><td>16917298</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_inverselinearity_0079.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_inverselinearity_0079.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_inverselinearity_0079.asdf</td><td>mast:ROMAN/product/roman_wfi_inverselinearity_0079.asdf</td><td>roman_wfi_inverselinearity_0079.asdf</td><td>roman_wfi_inverselinearity_0079.asdf</td><td></td><td></td><td>REFERENCE</td><td>738873520</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_linearity_0086.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_linearity_0086.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_linearity_0086.asdf</td><td>mast:ROMAN/product/roman_wfi_linearity_0086.asdf</td><td>roman_wfi_linearity_0086.asdf</td><td>roman_wfi_linearity_0086.asdf</td><td></td><td></td><td>REFERENCE</td><td>671997466</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_mask_0125.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_mask_0125.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_mask_0125.asdf</td><td>mast:ROMAN/product/roman_wfi_mask_0125.asdf</td><td>roman_wfi_mask_0125.asdf</td><td>roman_wfi_mask_0125.asdf</td><td></td><td></td><td>REFERENCE</td><td>659019</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_photom_0108.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_photom_0108.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_photom_0108.asdf</td><td>mast:ROMAN/product/roman_wfi_photom_0108.asdf</td><td>roman_wfi_photom_0108.asdf</td><td>roman_wfi_photom_0108.asdf</td><td></td><td></td><td>REFERENCE</td><td>117694</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_readnoise_0059.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_readnoise_0059.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_readnoise_0059.asdf</td><td>mast:ROMAN/product/roman_wfi_readnoise_0059.asdf</td><td>roman_wfi_readnoise_0059.asdf</td><td>roman_wfi_readnoise_0059.asdf</td><td></td><td></td><td>REFERENCE</td><td>67374885</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_refpix_0030.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_refpix_0030.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_refpix_0030.asdf</td><td>mast:ROMAN/product/roman_wfi_refpix_0030.asdf</td><td>roman_wfi_refpix_0030.asdf</td><td>roman_wfi_refpix_0030.asdf</td><td></td><td></td><td>REFERENCE</td><td>440420820</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+<tr><td>r0100601001001003001_0001_wfi02_f106_roman_wfi_saturation_0066.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>wfi</td><td>none</td><td>roman_wfi_saturation_0066.asdf</td><td>r0100601001001003001_0001_wfi02_f106/roman_wfi_saturation_0066.asdf</td><td>mast:ROMAN/product/roman_wfi_saturation_0066.asdf</td><td>roman_wfi_saturation_0066.asdf</td><td>roman_wfi_saturation_0066.asdf</td><td></td><td></td><td>REFERENCE</td><td>37301308</td><td>reference</td><td></td><td></td><td>False</td><td></td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+</table></div></div></div>
+</div>
+<p>As you can see, there are many data products in our <code class="docutils literal notranslate"><span class="pre">products</span></code> table associated with this dataset including the uncalibrated Level 1 (L1) ramp cube, the calibrated Level 2 (L2) rate image, the Level 4 (L4) source catalog and segmentation maps, and other files such as guide window data, World Coordinate System (WCS) information, preview Portable Network Graphics (PNG) files, and calibration reference files.</p>
+<p>In order to filter the data and find a particular product, we need to filter the <code class="docutils literal notranslate"><span class="pre">products</span></code> table. Complex filtering can be done using the <code class="docutils literal notranslate"><span class="pre">filter_products()</span></code> method, but simple filtering can be done using <code class="docutils literal notranslate"><span class="pre">astropy.table.Table</span></code> operations. We will show both in the cell below, but the table operations version will be commented out by default. Let’s search for the uncalibrated L1 ramp cube, which has a <code class="docutils literal notranslate"><span class="pre">file_suffix</span></code> of <code class="docutils literal notranslate"><span class="pre">_uncal</span></code> in the product table. More information about file suffixes can be found in the RDox article on <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products">WFI Data Levels and Products</a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># --- Filter for L1 data products with filter = F106 ---</span>
+
+<span class="n">filtered</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">filter_products</span><span class="p">(</span>
+    <span class="n">products</span><span class="p">,</span>
+    <span class="n">file_suffix</span><span class="o">=</span><span class="s1">'_uncal'</span><span class="p">,</span>
+    <span class="n">filters</span><span class="o">=</span><span class="s1">'F106'</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Table operations alternative</span>
+<span class="c1"># filtered = products[</span>
+<span class="c1">#     (products['file_suffix'] == '_uncal') &amp; (products['filters'] == 'F106')</span>
+<span class="c1"># ]</span>
+
+<span class="c1"># Show the filtered product table</span>
+<span class="n">filtered</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div><i>Table length=1</i>
+<table id="table139796125656080" class="table-striped table-bordered table-condensed">
+<thead><tr><th>product_key</th><th>access</th><th>dataset</th><th>instrument_name</th><th>filters</th><th>filename</th><th>uri</th><th>jdaviz_uri</th><th>authz_primary_identifier</th><th>authz_secondary_identifier</th><th>file_suffix</th><th>suffix_description</th><th>category</th><th>size</th><th>type</th><th>obs_collection</th><th>project</th><th>mrp</th><th>calibration_software_version</th><th>crds_context_used</th><th>crds_software_version</th><th>edp_url</th></tr></thead>
+<thead><tr><th>str85</th><th>str6</th><th>str36</th><th>str3</th><th>str4</th><th>str48</th><th>str85</th><th>str67</th><th>str48</th><th>str48</th><th>str8</th><th>str1</th><th>str11</th><th>int64</th><th>str18</th><th>str1</th><th>str1</th><th>bool</th><th>str5</th><th>str15</th><th>str6</th><th>str92</th></tr></thead>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>_uncal</td><td></td><td>1</td><td>205859033</td><td>science</td><td></td><td></td><td>False</td><td>1.2.0</td><td>roman_0104.pmap</td><td>14.0.6</td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+</table></div></div></div>
+</div>
+<p>Now let’s print some information from the filtered product table in a more convenient way:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dataset:     </span><span class="si">{</span><span class="n">filtered</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'dataset'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"filename:    </span><span class="si">{</span><span class="n">filtered</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'filename'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"type:        </span><span class="si">{</span><span class="n">filtered</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'type'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"file_suffix: </span><span class="si">{</span><span class="n">filtered</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'file_suffix'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># File size is returned in base-10 bytes</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"size:        </span><span class="si">{</span><span class="n">filtered</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'size'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> MB"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dataset:     r0100601001001003001_0001_wfi02_f106
+filename:    r0100601001001003001_0001_wfi02_f106_uncal.asdf
+type:        science
+file_suffix: _uncal
+size:        205.86 MB
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="streaming-files-from-mast-into-memory">
+<h2>Streaming Files from MAST into Memory<a class="headerlink" href="#streaming-files-from-mast-into-memory" title="Link to this heading">#</a></h2>
+<p>Now that we have a product filename from our filtered search results, we can stream it into memory to examine it. To stream a file into memory, all you need is the filename, so if you have a filename already, you can also jump directly to this step in the future, and we will use that fact in other Nexus tutorials.</p>
+<p>The cell below streams the Roman WFI ASDF file from MAST into active memory.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Product filename: </span><span class="si">{</span><span class="n">filtered</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'filename'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Stream the MAST file contents into an AsdfFile object,</span>
+<span class="c1"># then convert it to a Roman datamodel.</span>
+<span class="n">af</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">get_product</span><span class="p">(</span><span class="n">filtered</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'filename'</span><span class="p">])</span>
+<span class="n">dm</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">af</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Product filename: r0100601001001003001_0001_wfi02_f106_uncal.asdf
+</pre></div>
+</div>
+</div>
+</div>
+<p>To show that we have successfully streamed the file into memory, let’s take a look at the file contents now. For more information on how to work with ASDF files, see the <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> tutorial.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dm</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1161,45 +736,394 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
 │ ├─author (str): The ASDF Developers
 │ ├─homepage (str): http://github.com/asdf-format/asdf
 │ ├─name (str): asdf
-│ └─version (str): 5.3.1
-├─history (AsdfDictNode)
-│ └─extensions (AsdfListNode) ...
-└─roman (WfiImage) # Level 2 (L2) Calibrated Roman Wide Field Instrument (WFI) Rate Image.
-  ├─meta (AsdfDictNode) ...
-  ├─data (NDArrayType) # Science Data (DN/s) or (MJy/sr) ...
-  ├─dq (NDArrayType) # Data Quality ...
-  ├─err (NDArrayType) # Error (DN / s) or (MJy / sr) ...
-  ├─var_poisson (NDArrayType) # Poisson Variance (DN^2/s^2) or (MJy^2/sr^2) ...
-  ├─chisq (NDArrayType) # Chi-squared of Ramp Fit ...
-  ├─dumo (NDArrayType) # Difference Uniform Minus Optimal (DN / s) or (MJy / sr) ...
+│ └─version (str): 6.0.0
+├─history (dict)
+│ └─extensions (list)
+│   ├─[0] (ExtensionMetadata) ...
+│   ├─[1] (ExtensionMetadata) ...
+│   └─[2] (ExtensionMetadata) ...
+└─roman (WfiScienceRaw) # Level 1 (L1) Uncalibrated Roman Wide Field
+Instrument (WFI) Ramp Cube
+
+  ├─meta (dict)
+  │ ├─calibration_software_name (str) # Calibration Software Name
+  │ ├─calibration_software_version (str): 1.2.0 # Calibration Software Version Number
+  │ ├─coordinates (dict) # Name Of The Coordinate Reference Frame ...
+  │ ├─ephemeris (dict) # Ephemeris Data Information ...
+  │ ├─exposure (dict) # Exposure Information ...
+  │ └─18 not shown
+  ├─data (NDArrayType) # Science Data (DN) ...
   ├─amp33 (NDArrayType) # Amplifier 33 Reference Pixel Data (DN) ...
-  ├─border_ref_pix_left (NDArrayType) # Left-Edge Border Reference Pixels (DN) ...
-  ├─border_ref_pix_right (NDArrayType) # Right-Edge Border Reference Pixels (DN) ...
-  ├─border_ref_pix_top (NDArrayType) # Border Reference Pixels on the Top of the Detector (DN) ...
-  ├─border_ref_pix_bottom (NDArrayType) # Bottom-Edge Border Reference Pixels (DN) ...
-  ├─dq_border_ref_pix_left (NDArrayType) # Left-Edge Border Reference Pixel Data Quality (DN) ...
-  └─3 not shown
+  ├─reference_read (NDArrayType) # Reference Read (DN) ...
+  └─reference_amp33 (NDArrayType) # Amplifier 33 Reference Pixel Data for the Reference Read (DN) ...
 Some nodes not shown.
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="opening-openuniverse-simulated-data">
-<h3>Opening OpenUniverse Simulated Data<a class="headerlink" href="#opening-openuniverse-simulated-data" title="Link to this heading">#</a></h3>
-<p>The OpenUniverse data is hosted in its own S3 bucket (see the <a class="reference external" href="https://registry.opendata.aws/openuniverse2024/">OpenUniverse AWS Open Data</a> website for more information). Additionally, IPAC has created two <a class="reference external" href="https://irsa.ipac.caltech.edu/docs/notebooks/">OpenUniverse notebooks</a> showcasing how to interact with the original data and catalog files. In this notebook, we focus on how to access the files.</p>
-<p>The simulations are natively saved as FITS files and are divided by survey (the Wide Area Survey (WAS) or the Time Domain Survey (TDS)), optical element, and HEALPix cell (<a class="reference external" href="https://healpix.sourceforge.io">HEALPix</a> is a commonly used way to uniformly discretize the area of a sphere). Please see <a class="reference internal" href="#../../../markdown/simulated-data.md"><span class="xref myst">Simulated Data Products</span></a> for more information about specific OpenUniverse data products.</p>
-<p>Below we provide an example of streaming a simulated “calibrated” image FITS file from an S3 bucket using an alternate method. Instead of initializing our own <code class="docutils literal notranslate"><span class="pre">S3FileSystem</span></code>, we pass the credentials (anonymous credentails in this case, as the data is public) directly to <code class="docutils literal notranslate"><span class="pre">fits.open</span></code>, allowing it to create the file system. This shorthand is covenient when the URI is explicitly provided, but it does not allow exploration of the S3 directory structure without intitializing the <code class="docutils literal notranslate"><span class="pre">S3FileSystem</span></code> separately.</p>
+<hr class="docutils" />
+<section id="working-with-parquet-files">
+<h2>Working with Parquet Files<a class="headerlink" href="#working-with-parquet-files" title="Link to this heading">#</a></h2>
+<p>Now let’s select the Apache Parquet file associated with the previous product and inspect it. These <code class="docutils literal notranslate"><span class="pre">*_cat.parquet</span></code> files are the L4 source catalogs produced by the RomanCal <code class="docutils literal notranslate"><span class="pre">SourceCatalogStep</span></code> (run as part of both the Exposure Pipeline and the Mosaic Pipeline). They contain one row per detected source and include:</p>
+<ul class="simple">
+<li><p>Positions (pixel centroids, RA/Dec in ICRS)</p></li>
+<li><p>Photometry (aperture fluxes, PSF fluxes, and their uncertainties, in nJy)</p></li>
+<li><p>Basic morphology (semi-major/minor axes, ellipticity, orientation, bounding box, etc.)</p></li>
+<li><p>Quality flags and other measurement columns</p></li>
+</ul>
+<p>The corresponding segmentation map is stored in a companion <code class="docutils literal notranslate"><span class="pre">*_segm.asdf</span></code> file.</p>
+<p>For the retrieval below, filter for products with <code class="docutils literal notranslate"><span class="pre">file_suffix</span></code> equal to <code class="docutils literal notranslate"><span class="pre">_cat</span></code>.</p>
+<p>You can find a full description of the catalog columns in the RDox <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products">WFI Data Levels and Products</a> (see the table of L4 photometric catalogs) and in the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/latest/roman/source_catalog/main.html">RomanCal Source Catalog documentation</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s3bucket</span> <span class="o">=</span> <span class="s1">'s3://nasa-irsa-simulations/openuniverse2024/roman/preview/RomanWAS/images/simple_model'</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filtered_parquet</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">filter_products</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">file_suffix</span><span class="o">=</span><span class="s1">'_cat'</span><span class="p">)</span>
+<span class="n">filtered_parquet</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div><i>Table length=1</i>
+<table id="table139795698706832" class="table-striped table-bordered table-condensed">
+<thead><tr><th>product_key</th><th>access</th><th>dataset</th><th>instrument_name</th><th>filters</th><th>filename</th><th>uri</th><th>jdaviz_uri</th><th>authz_primary_identifier</th><th>authz_secondary_identifier</th><th>file_suffix</th><th>suffix_description</th><th>category</th><th>size</th><th>type</th><th>obs_collection</th><th>project</th><th>mrp</th><th>calibration_software_version</th><th>crds_context_used</th><th>crds_software_version</th><th>edp_url</th></tr></thead>
+<thead><tr><th>str85</th><th>str6</th><th>str36</th><th>str3</th><th>str4</th><th>str48</th><th>str85</th><th>str67</th><th>str48</th><th>str48</th><th>str8</th><th>str1</th><th>str11</th><th>int64</th><th>str18</th><th>str1</th><th>str1</th><th>bool</th><th>str5</th><th>str15</th><th>str6</th><th>str92</th></tr></thead>
+<tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td></td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>_cat</td><td></td><td>4</td><td>59811439</td><td>level_four_product</td><td></td><td></td><td>False</td><td>1.2.0</td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
+</table></div></div></div>
+</div>
+<p>Now we can read the source catalog into an <code class="docutils literal notranslate"><span class="pre">astropy.table.Table</span></code> object. Please note that the L4 source catalog Parquet files contain additional metadata stored as binary strings, which are not currently returned using the following cell. A future improvement to <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> will return the additional metadata.</p>
+<p>The missing metadata are the same as the metadata found in the ASDF file that the catalog was made from (i.e., the L2 calibrated rate image or the L3 co-add). If you need these metadata, see the end of the tutorial for a workaround when downloading files.</p>
+<p><strong>Note:</strong> If you are using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> version 0.4.12, the following cell will not work. The Nexus is using the MAST Beta Release of <code class="docutils literal notranslate"><span class="pre">astroquery</span></code>, which provides this functionality. A second cell is commented out below showing how to stream the Parquet source catalog files with <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> version 0.4.12.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tab</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">get_product</span><span class="p">(</span><span class="n">filtered_parquet</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'filename'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of sources: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tab</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Show the first 5 rows of the source catalog</span>
+<span class="n">tab</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of sources: 131,538
+</pre></div>
+</div>
+<div class="output text_html"><div><i>Table length=5</i>
+<table id="table139795591497696" class="table-striped table-bordered table-condensed">
+<thead><tr><th>label</th><th>flagged_spatial_id</th><th>x_centroid</th><th>y_centroid</th><th>x_centroid_err</th><th>y_centroid_err</th><th>x_centroid_win</th><th>y_centroid_win</th><th>x_centroid_win_err</th><th>y_centroid_win_err</th><th>x_psf</th><th>x_psf_err</th><th>y_psf</th><th>y_psf_err</th><th>ra</th><th>dec</th><th>ra_centroid</th><th>dec_centroid</th><th>ra_centroid_err</th><th>dec_centroid_err</th><th>ra_centroid_win</th><th>dec_centroid_win</th><th>ra_centroid_win_err</th><th>dec_centroid_win_err</th><th>ra_psf</th><th>dec_psf</th><th>ra_psf_err</th><th>dec_psf_err</th><th>bbox_xmin</th><th>bbox_xmax</th><th>bbox_ymin</th><th>bbox_ymax</th><th>segment_area</th><th>semimajor</th><th>semiminor</th><th>fwhm</th><th>ellipticity</th><th>orientation_pix</th><th>orientation_sky</th><th>cxx</th><th>cxy</th><th>cyy</th><th>kron_radius</th><th>nn_label</th><th>nn_distance</th><th>det_template</th><th>det_significance</th><th>sharpness</th><th>roundness1</th><th>is_extended</th><th>fluxfrac_radius_50</th><th>aper_bkg_flux</th><th>aper_bkg_flux_err</th><th>aper01_flux</th><th>aper01_flux_err</th><th>aper02_flux</th><th>aper02_flux_err</th><th>aper04_flux</th><th>aper04_flux_err</th><th>aper08_flux</th><th>aper08_flux_err</th><th>aper16_flux</th><th>aper16_flux_err</th><th>psf_flux</th><th>psf_flux_err</th><th>segment_flux</th><th>segment_flux_err</th><th>kron_flux</th><th>kron_flux_err</th><th>kron_nomask_flux</th><th>kron_nomask_flux_err</th><th>kron_abmag</th><th>kron_abmag_err</th><th>warning_flags</th><th>image_flags</th><th>image_flags2</th><th>psf_flags</th><th>psf_gof</th><th>psf_cfit</th><th>dust_ebv</th></tr></thead>
+<thead><tr><th></th><th></th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th></th><th></th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th></th><th></th><th>arcsec2</th><th>arcsec</th><th>arcsec</th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>1 / arcsec2</th><th>1 / arcsec2</th><th>1 / arcsec2</th><th>arcsec</th><th></th><th>arcsec</th><th></th><th></th><th></th><th></th><th></th><th>arcsec</th><th>nJy / arcsec2</th><th>nJy / arcsec2</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>mag(AB)</th><th>mag(AB)</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
+<thead><tr><th>int32</th><th>int64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int32</th><th>float32</th><th>uint8</th><th>float32</th><th>float32</th><th>float32</th><th>bool</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
+<tr><td>1</td><td>0</td><td>27.980057</td><td>1815.8145</td><td>0.0020173304</td><td>0.0020170922</td><td>27.911474</td><td>1815.9078</td><td>0.0040739183</td><td>0.004060071</td><td>nan</td><td>nan</td><td>nan</td><td>nan</td><td>79.97208052706615</td><td>-69.45931561761374</td><td>79.97208052706615</td><td>-69.45931561761374</td><td>0.0002136505</td><td>0.00022026642</td><td>79.9720890559911</td><td>-69.45931731993966</td><td>0.00043220283</td><td>0.0004427199</td><td>nan</td><td>nan</td><td>nan</td><td>nan</td><td>0</td><td>59</td><td>1786</td><td>1847</td><td>31.544762</td><td>0.8633326</td><td>0.8440018</td><td>2.0103614</td><td>0.02239094</td><td>76.818306</td><td>9.964274</td><td>1.4005933</td><td>-0.027603883</td><td>1.3448963</td><td>0.15054609</td><td>8341</td><td>2.3354397</td><td>1</td><td>99.39355</td><td>nan</td><td>nan</td><td>True</td><td>0.85912776</td><td>76428.44</td><td>5701.907</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>541309.4</td><td>1382.9948</td><td>1.805586e+07</td><td>13143.979</td><td>3.345478e+07</td><td>14455.564</td><td>nan</td><td>nan</td><td>3.998886e+07</td><td>14886.008</td><td>3.9650924e+07</td><td>14864.535</td><td>3.9730092e+07</td><td>14868.508</td><td>12.404367</td><td>0.00040698054</td><td>1</td><td>1073745926</td><td>0</td><td>1681</td><td>nan</td><td>nan</td><td>1.1025726</td></tr>
+<tr><td>2</td><td>0</td><td>2966.641</td><td>310.08115</td><td>0.0016680298</td><td>0.0017725118</td><td>2966.6638</td><td>310.05435</td><td>0.0026582323</td><td>0.0022166406</td><td>2966.6233</td><td>0.0012022922</td><td>310.04468</td><td>0.0014294598</td><td>79.81540141075645</td><td>-69.37677492419151</td><td>79.81540141075645</td><td>-69.37677492419151</td><td>0.00018490385</td><td>0.00018272844</td><td>79.8153989742511</td><td>-69.37677434782738</td><td>0.00023332062</td><td>0.0002889263</td><td>79.81539861609211</td><td>-69.37677560398448</td><td>0.0001492726</td><td>0.00013164869</td><td>2958</td><td>2976</td><td>293</td><td>324</td><td>4.5575714</td><td>0.2457168</td><td>0.21248698</td><td>0.5409106</td><td>0.13523625</td><td>82.44877</td><td>69.40214</td><td>22.05159</td><td>-1.4552469</td><td>16.659126</td><td>0.14962645</td><td>4220</td><td>1.0077842</td><td>0</td><td>96.18038</td><td>0.8715391</td><td>-0.31534916</td><td>False</td><td>0.11438113</td><td>1279.2166</td><td>178.76224</td><td>1.7953982e+06</td><td>4689.3345</td><td>3.1949862e+06</td><td>6769.2188</td><td>3.8118562e+06</td><td>7180.339</td><td>4.144801e+06</td><td>7219.49</td><td>4.35249e+06</td><td>7255.3354</td><td>4.30011e+06</td><td>7708.788</td><td>4.307809e+06</td><td>7241.9746</td><td>4.1431765e+06</td><td>7219.1543</td><td>4.143788e+06</td><td>7219.16</td><td>14.8566675</td><td>0.0018901004</td><td>0</td><td>1073745926</td><td>0</td><td>0</td><td>52.613373</td><td>-0.015850386</td><td>1.3947409</td></tr>
+<tr><td>3</td><td>0</td><td>3276.201</td><td>2249.8162</td><td>0.0020110388</td><td>0.0021738643</td><td>3276.1833</td><td>2249.7332</td><td>0.0021130415</td><td>0.002326563</td><td>3276.25</td><td>0.0013673588</td><td>2249.6587</td><td>0.0011960218</td><td>79.97161544636494</td><td>-69.35967292178438</td><td>79.97161544636494</td><td>-69.35967292178438</td><td>0.00022952908</td><td>0.00022057346</td><td>79.97160878028951</td><td>-69.35967378965923</td><td>0.00024604198</td><td>0.00023132669</td><td>79.97160189952565</td><td>-69.35967208460643</td><td>0.00012682269</td><td>0.00014936186</td><td>3268</td><td>3284</td><td>2241</td><td>2259</td><td>2.8710463</td><td>0.20236799</td><td>0.18704788</td><td>0.45885685</td><td>0.0757042</td><td>-87.462265</td><td>79.339584</td><td>28.573956</td><td>0.36835977</td><td>24.426516</td><td>0.15063375</td><td>54377</td><td>1.2173918</td><td>0</td><td>96.13057</td><td>0.8417869</td><td>-0.02540078</td><td>False</td><td>0.11605753</td><td>409.6311</td><td>196.5566</td><td>588676.6</td><td>1381.571</td><td>1.1010742e+06</td><td>2080.359</td><td>1.2978086e+06</td><td>2259.619</td><td>1.4107475e+06</td><td>2304.9233</td><td>1.4848408e+06</td><td>2362.6074</td><td>1.4576009e+06</td><td>2584.0344</td><td>1.4400892e+06</td><td>2320.605</td><td>1.3863846e+06</td><td>2293.7607</td><td>1.3863846e+06</td><td>2293.7607</td><td>16.045292</td><td>0.0017948722</td><td>0</td><td>4102</td><td>0</td><td>0</td><td>39.39313</td><td>-0.008618821</td><td>0.88625175</td></tr>
+<tr><td>4</td><td>0</td><td>1251.2982</td><td>919.1989</td><td>0.0023036657</td><td>0.0028749243</td><td>1251.4689</td><td>919.7716</td><td>0.004034053</td><td>0.0051213526</td><td>1250.1283</td><td>0.01623179</td><td>918.7264</td><td>0.010797413</td><td>79.88415374567417</td><td>-69.42597314440125</td><td>79.88415374567417</td><td>-69.42597314440125</td><td>0.0003029012</td><td>0.00025091518</td><td>79.88419902254054</td><td>-69.42596577146121</td><td>0.00053689274</td><td>0.0004427505</td><td>79.88412784006454</td><td>-69.4260102011828</td><td>0.001148188</td><td>0.0017651889</td><td>1222</td><td>1274</td><td>892</td><td>946</td><td>22.001223</td><td>0.9021632</td><td>0.7337428</td><td>1.936313</td><td>0.1866851</td><td>-86.62288</td><td>85.76632</td><td>1.8552476</td><td>0.07395079</td><td>1.2308365</td><td>0.15006074</td><td>38</td><td>1.1377771</td><td>1</td><td>95.69605</td><td>nan</td><td>nan</td><td>True</td><td>0.8360593</td><td>54568.957</td><td>2204.562</td><td>0.0</td><td>0.0</td><td>6715.459</td><td>61.625263</td><td>1.313728e+06</td><td>3443.5325</td><td>8.99097e+06</td><td>7504.1294</td><td>1.6076532e+07</td><td>8408.748</td><td>3.2703918e+06</td><td>99613.16</td><td>1.895293e+07</td><td>8714.56</td><td>1.9035062e+07</td><td>8719.132</td><td>2.2601522e+07</td><td>9248.232</td><td>13.201114</td><td>0.0004971556</td><td>1</td><td>1073747974</td><td>0</td><td>1</td><td>6282.1245</td><td>nan</td><td>1.3735968</td></tr>
+<tr><td>5</td><td>0</td><td>2571.5764</td><td>62.59022</td><td>0.0020548892</td><td>0.0019627996</td><td>2571.6907</td><td>62.677914</td><td>0.002164992</td><td>0.0021869505</td><td>2571.6355</td><td>0.0011051403</td><td>62.62068</td><td>0.0011241372</td><td>79.79938627898208</td><td>-69.38962074201015</td><td>79.79938627898208</td><td>-69.38962074201015</td><td>0.00020276022</td><td>0.00022654522</td><td>79.79939222413242</td><td>-69.38961696512317</td><td>0.00022893894</td><td>0.0002358466</td><td>79.79938813558701</td><td>-69.38961884739409</td><td>0.00011749648</td><td>0.0001205808</td><td>2562</td><td>2581</td><td>53</td><td>71</td><td>2.737007</td><td>0.21520571</td><td>0.20016368</td><td>0.48938066</td><td>0.06989607</td><td>39.05771</td><td>20.175095</td><td>22.92884</td><td>-3.2949774</td><td>23.622276</td><td>0.14950661</td><td>657</td><td>0.7047682</td><td>0</td><td>94.41524</td><td>0.7752658</td><td>0.19242987</td><td>False</td><td>0.11326964</td><td>1866.8739</td><td>246.69174</td><td>674651.5</td><td>1407.6478</td><td>1.254863e+06</td><td>2196.9275</td><td>1.5026759e+06</td><td>2417.4424</td><td>1.6574422e+06</td><td>2474.3264</td><td>1.7720565e+06</td><td>2537.58</td><td>1.6457766e+06</td><td>2720.1753</td><td>1.6980421e+06</td><td>2493.8325</td><td>1.6369175e+06</td><td>2466.363</td><td>2.0512951e+06</td><td>2732.1455</td><td>15.864934</td><td>0.0016346327</td><td>0</td><td>4102</td><td>0</td><td>0</td><td>24.585201</td><td>-0.0022666303</td><td>1.4628614</td></tr>
+</table></div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># astroquery 0.4.12 parquet streaming</span>
+<span class="c1">#</span>
+<span class="c1"># import io</span>
+<span class="c1"># import requests</span>
+<span class="c1"># import pandas as pd</span>
+<span class="c1">#</span>
+<span class="c1"># url = missions.get_cloud_uri_map(filtered_parquet[0]['filename'])</span>
+<span class="c1"># resp = requests.get(url[filtered_parquet[0]['filename']])</span>
+<span class="c1"># resp.raise_for_status()</span>
+<span class="c1"># df = pd.read_parquet(io.BytesIO(resp.content))</span>
+<span class="c1">#</span>
+<span class="c1"># print(f"Number of sources: {len(df):,}")</span>
+<span class="c1">#</span>
+<span class="c1"># # Show the first 5 rows of the source catalog</span>
+<span class="c1"># df[:5]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can explore the contents of the file using <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> methods. First, we convert the <code class="docutils literal notranslate"><span class="pre">astropy.table.Table</span></code> object to a <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> object, then we can print information:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">tab</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+
+<span class="c1"># --- Shape and column names ---</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+
+<span class="c1"># --- Data types and summary statistics ---</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">dtypes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+
+<span class="c1"># --- First five rows ---</span>
+<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(131538, 80)
+['label', 'flagged_spatial_id', 'x_centroid', 'y_centroid', 'x_centroid_err', 'y_centroid_err', 'x_centroid_win', 'y_centroid_win', 'x_centroid_win_err', 'y_centroid_win_err', 'x_psf', 'x_psf_err', 'y_psf', 'y_psf_err', 'ra', 'dec', 'ra_centroid', 'dec_centroid', 'ra_centroid_err', 'dec_centroid_err', 'ra_centroid_win', 'dec_centroid_win', 'ra_centroid_win_err', 'dec_centroid_win_err', 'ra_psf', 'dec_psf', 'ra_psf_err', 'dec_psf_err', 'bbox_xmin', 'bbox_xmax', 'bbox_ymin', 'bbox_ymax', 'segment_area', 'semimajor', 'semiminor', 'fwhm', 'ellipticity', 'orientation_pix', 'orientation_sky', 'cxx', 'cxy', 'cyy', 'kron_radius', 'nn_label', 'nn_distance', 'det_template', 'det_significance', 'sharpness', 'roundness1', 'is_extended', 'fluxfrac_radius_50', 'aper_bkg_flux', 'aper_bkg_flux_err', 'aper01_flux', 'aper01_flux_err', 'aper02_flux', 'aper02_flux_err', 'aper04_flux', 'aper04_flux_err', 'aper08_flux', 'aper08_flux_err', 'aper16_flux', 'aper16_flux_err', 'psf_flux', 'psf_flux_err', 'segment_flux', 'segment_flux_err', 'kron_flux', 'kron_flux_err', 'kron_nomask_flux', 'kron_nomask_flux_err', 'kron_abmag', 'kron_abmag_err', 'warning_flags', 'image_flags', 'image_flags2', 'psf_flags', 'psf_gof', 'psf_cfit', 'dust_ebv']
+label                   int32
+flagged_spatial_id      int64
+x_centroid            float32
+y_centroid            float32
+x_centroid_err        float32
+                       ...   
+image_flags2            int32
+psf_flags               int32
+psf_gof               float32
+psf_cfit              float32
+dust_ebv              float32
+Length: 80, dtype: object
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>               label  flagged_spatial_id     x_centroid     y_centroid  \
+count  131538.000000            131538.0  131538.000000  131538.000000   
+mean    65769.500000                 0.0    2051.571045    2045.627563   
+std     37971.894192                 0.0    1182.946411    1179.026001   
+min         1.000000                 0.0       0.332541       0.320819   
+25%     32885.250000                 0.0    1023.317383    1026.970856   
+50%     65769.500000                 0.0    2059.485474    2048.860352   
+75%     98653.750000                 0.0    3079.087769    3066.959778   
+max    131538.000000                 0.0    4086.681641    4086.661133   
+
+       x_centroid_err  y_centroid_err  x_centroid_win  y_centroid_win  \
+count   131538.000000   131538.000000   131538.000000   131538.000000   
+mean         0.019722        0.020122     2051.571289     2045.586426   
+std          0.008605        0.008616     1182.949341     1179.020508   
+min          0.001365        0.001253        0.067141        0.056250   
+25%          0.013759        0.014173     1023.190018     1026.945465   
+50%          0.019755        0.020269     2059.525513     2048.780884   
+75%          0.025694        0.026083     3079.168945     3066.967529   
+max          0.188583        0.142973     4086.927246     4086.933838   
+
+       x_centroid_win_err  y_centroid_win_err  ...  kron_nomask_flux_err  \
+count       131538.000000       131538.000000  ...         131538.000000   
+mean             0.024760            0.025076  ...            268.499023   
+std              0.014678            0.014618  ...            372.681122   
+min              0.001728            0.001655  ...             83.736885   
+25%              0.014881            0.015326  ...            142.782578   
+50%              0.022115            0.022447  ...            190.095772   
+75%              0.031425            0.031696  ...            264.620277   
+max              0.293430            0.322833  ...          14868.507812   
+
+          kron_abmag  kron_abmag_err  warning_flags   image_flags  \
+count  131538.000000   131538.000000  131538.000000  1.315380e+05   
+mean       21.280128        0.021886       0.001277  6.812036e+07   
+std         1.231578        0.011013       0.035715  2.617318e+08   
+min        12.404367        0.000407       0.000000  0.000000e+00   
+25%        20.770090        0.013532       0.000000  0.000000e+00   
+50%        21.516351        0.020820       0.000000  0.000000e+00   
+75%        22.135074        0.029556       0.000000  4.000000e+00   
+max        24.123280        0.245923       1.000000  1.074272e+09   
+
+       image_flags2      psf_flags        psf_gof       psf_cfit  \
+count      131538.0  131538.000000  131533.000000  131370.000000   
+mean            0.0       0.561541      27.066608      -0.003913   
+std             0.0      43.451759     173.013168       0.609266   
+min             0.0       0.000000       0.384099    -216.664474   
+25%             0.0       0.000000       3.307586      -0.012817   
+50%             0.0       0.000000       7.227487      -0.001353   
+75%             0.0       0.000000      20.948927       0.007760   
+max             0.0    4131.000000   13906.287109      30.552473   
+
+            dust_ebv  
+count  131538.000000  
+mean        0.980554  
+std         0.339285  
+min         0.378272  
+25%         0.674284  
+50%         1.008311  
+75%         1.286899  
+max         1.537942  
+
+[8 rows x 79 columns]
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>label</th>
+      <th>flagged_spatial_id</th>
+      <th>x_centroid</th>
+      <th>y_centroid</th>
+      <th>x_centroid_err</th>
+      <th>y_centroid_err</th>
+      <th>x_centroid_win</th>
+      <th>y_centroid_win</th>
+      <th>x_centroid_win_err</th>
+      <th>y_centroid_win_err</th>
+      <th>...</th>
+      <th>kron_nomask_flux_err</th>
+      <th>kron_abmag</th>
+      <th>kron_abmag_err</th>
+      <th>warning_flags</th>
+      <th>image_flags</th>
+      <th>image_flags2</th>
+      <th>psf_flags</th>
+      <th>psf_gof</th>
+      <th>psf_cfit</th>
+      <th>dust_ebv</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>0</td>
+      <td>27.980057</td>
+      <td>1815.814453</td>
+      <td>0.002017</td>
+      <td>0.002017</td>
+      <td>27.911474</td>
+      <td>1815.907837</td>
+      <td>0.004074</td>
+      <td>0.004060</td>
+      <td>...</td>
+      <td>14868.507812</td>
+      <td>12.404367</td>
+      <td>0.000407</td>
+      <td>1</td>
+      <td>1073745926</td>
+      <td>0</td>
+      <td>1681</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.102573</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>0</td>
+      <td>2966.641113</td>
+      <td>310.081146</td>
+      <td>0.001668</td>
+      <td>0.001773</td>
+      <td>2966.663818</td>
+      <td>310.054352</td>
+      <td>0.002658</td>
+      <td>0.002217</td>
+      <td>...</td>
+      <td>7219.160156</td>
+      <td>14.856668</td>
+      <td>0.001890</td>
+      <td>0</td>
+      <td>1073745926</td>
+      <td>0</td>
+      <td>0</td>
+      <td>52.613373</td>
+      <td>-0.015850</td>
+      <td>1.394741</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>0</td>
+      <td>3276.200928</td>
+      <td>2249.816162</td>
+      <td>0.002011</td>
+      <td>0.002174</td>
+      <td>3276.183350</td>
+      <td>2249.733154</td>
+      <td>0.002113</td>
+      <td>0.002327</td>
+      <td>...</td>
+      <td>2293.760742</td>
+      <td>16.045292</td>
+      <td>0.001795</td>
+      <td>0</td>
+      <td>4102</td>
+      <td>0</td>
+      <td>0</td>
+      <td>39.393131</td>
+      <td>-0.008619</td>
+      <td>0.886252</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>0</td>
+      <td>1251.298218</td>
+      <td>919.198914</td>
+      <td>0.002304</td>
+      <td>0.002875</td>
+      <td>1251.468872</td>
+      <td>919.771606</td>
+      <td>0.004034</td>
+      <td>0.005121</td>
+      <td>...</td>
+      <td>9248.232422</td>
+      <td>13.201114</td>
+      <td>0.000497</td>
+      <td>1</td>
+      <td>1073747974</td>
+      <td>0</td>
+      <td>1</td>
+      <td>6282.124512</td>
+      <td>NaN</td>
+      <td>1.373597</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>0</td>
+      <td>2571.576416</td>
+      <td>62.590221</td>
+      <td>0.002055</td>
+      <td>0.001963</td>
+      <td>2571.690674</td>
+      <td>62.677914</td>
+      <td>0.002165</td>
+      <td>0.002187</td>
+      <td>...</td>
+      <td>2732.145508</td>
+      <td>15.864934</td>
+      <td>0.001635</td>
+      <td>0</td>
+      <td>4102</td>
+      <td>0</td>
+      <td>0</td>
+      <td>24.585201</td>
+      <td>-0.002267</td>
+      <td>1.462861</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 80 columns</p>
+</div></div></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="opening-openuniverse-simulated-data">
+<h2>Opening OpenUniverse Simulated Data<a class="headerlink" href="#opening-openuniverse-simulated-data" title="Link to this heading">#</a></h2>
+<p>The OpenUniverse data are hosted in its own S3 bucket (see the <a class="reference external" href="https://registry.opendata.aws/openuniverse2024/">OpenUniverse AWS Open Data</a> website for more information). Additionally, IPAC has created two <a class="reference external" href="https://irsa.ipac.caltech.edu/docs/notebooks/">OpenUniverse notebooks</a> showcasing how to interact with the original data and catalog files. In this notebook, we focus on how to access the files.</p>
+<p>The simulations are natively saved as FITS files and are divided by survey (the Wide Area Survey (WAS) or the Time Domain Survey (TDS)), optical element, and HEALPix cell (<a class="reference external" href="https://healpix.sourceforge.io">HEALPix</a> is a commonly used way to uniformly discretize the area of a sphere). Please see <a class="reference internal" href="#../../../markdown/simulated-data.md"><span class="xref myst">Simulated Data Products</span></a> for more information about specific OpenUniverse data products.</p>
+<p>Below we provide an example of streaming a simulated “calibrated” image FITS file from an S3 bucket. Unlike the MAST products above, which we accessed with <code class="docutils literal notranslate"><span class="pre">MastMissions</span></code>, these files are accessed directly from their S3 URIs. We pass anonymous credentials (the data are public) to <code class="docutils literal notranslate"><span class="pre">fits.open</span></code> through <code class="docutils literal notranslate"><span class="pre">fsspec_kwargs</span></code>, which allows it to create the file system for us. This shorthand is convenient when the URI is explicitly provided, but it does not allow exploration of the S3 directory structure. To browse the directory structure, initialize an <code class="docutils literal notranslate"><span class="pre">s3fs.S3FileSystem</span></code> separately.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s3bucket</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'s3://nasa-irsa-simulations/openuniverse2024/roman/preview/'</span>
+            <span class="s1">'RomanWAS/images/simple_model'</span><span class="p">)</span>
 <span class="n">band</span> <span class="o">=</span> <span class="s1">'F184'</span>
 <span class="n">hpix</span> <span class="o">=</span> <span class="s1">'15297'</span>
 <span class="n">sensor</span> <span class="o">=</span> <span class="mi">11</span>
-<span class="n">s3fpath</span> <span class="o">=</span> <span class="n">s3bucket</span><span class="o">+</span><span class="sa">f</span><span class="s1">'/</span><span class="si">{</span><span class="n">band</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">hpix</span><span class="si">}</span><span class="s1">/Roman_WAS_simple_model_</span><span class="si">{</span><span class="n">band</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">hpix</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">sensor</span><span class="si">}</span><span class="s1">.fits.gz'</span>
+<span class="n">s3fpath</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">s3bucket</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">band</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">hpix</span><span class="si">}</span><span class="s1">/'</span>
+           <span class="sa">f</span><span class="s1">'Roman_WAS_simple_model_</span><span class="si">{</span><span class="n">band</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">hpix</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">sensor</span><span class="si">}</span><span class="s1">.fits.gz'</span><span class="p">)</span>
 
-<span class="n">fits_file</span> <span class="o">=</span> <span class="n">fits</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">s3fpath</span><span class="p">,</span> <span class="n">fsspec_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'anon'</span><span class="p">:</span><span class="kc">True</span><span class="p">})</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">fits_file</span><span class="o">.</span><span class="n">info</span><span class="p">())</span>
+<span class="n">fits_file</span> <span class="o">=</span> <span class="n">fits</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">s3fpath</span><span class="p">,</span> <span class="n">fsspec_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'anon'</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<span class="n">fits_file</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1212,27 +1136,75 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
   3  DQ            1 ImageHDU        70   (4088, 4088)   int32 (rescales to uint32)   
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>None
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="downloading-files-not-recommended">
+<h2>Downloading Files (Not Recommended)<a class="headerlink" href="#downloading-files-not-recommended" title="Link to this heading">#</a></h2>
+<p>Downloading Roman data products is not recommended due to their large file sizes and the high volume expected from the mission’s survey nature. Instead, users are encouraged to adopt workflows that utilize the file streaming services described above for an optimal experience.</p>
+<p>However, in specific science cases, downloading files may be necessary. To do so, you have two options:</p>
+<ol class="arabic simple">
+<li><p>Save the datamodel or <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> from memory to your local storage.</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">astroquery.mast.MastMissions.download_file()</span></code> method.</p></li>
+</ol>
+<p>The following cell shows how to save a datamodel in memory to disk:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ===================================</span>
+<span class="c1"># Lines below are commented out as this use case is not recommended</span>
+<span class="c1"># and should only be needed in rare circumstances</span>
+<span class="c1"># ===================================</span>
+
+<span class="c1"># from pathlib import Path</span>
+
+<span class="c1"># ===Set this to the path where you want to save the downloaded file.===</span>
+<span class="c1"># local_file_path = Path('data/')</span>
+<span class="c1"># local_file_path.mkdir(parents=True, exist_ok=True)</span>
+<span class="c1"># dm.save(local_file_path/filtered[0]['filename'])</span>
 </pre></div>
 </div>
 </div>
 </div>
-</section>
-</section>
-<hr class="docutils" />
-<section id="downloading-files-not-recommended">
-<h2>Downloading Files (not recommended)<a class="headerlink" href="#downloading-files-not-recommended" title="Link to this heading">#</a></h2>
-<p>Downloading Roman data products is not recommended due to their large file sizes and the high volume expected from the mission’s survey nature. Instead, users are encouraged to adopt workflows that utilize the file streaming services described above for an optimal experience.</p>
-<p>However, in specific science cases, downloading files may be necessary. To do so, you can use the URIs along with the <code class="docutils literal notranslate"><span class="pre">S3FileSystem.get</span></code> function (documentation available <a class="reference external" href="https://s3fs.readthedocs.io/en/latest/api.html#s3fs.core.S3FileSystem.get">here</a>). The code snippet below demonstrates how to download data to your personal instance of the Research Nexus.</p>
+<p>To save a <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> to disk, the method is quite similar:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># commented out as this use case is not recommended and should only be needed in rare circumstances</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ===================================</span>
+<span class="c1"># Lines below are commented out as this use case is not recommended</span>
+<span class="c1"># and should only be needed in rare circumstances</span>
+<span class="c1"># ===================================</span>
+
 <span class="c1"># from pathlib import Path</span>
-<span class="c1"># URI =  ## Set this to the URI string you want to download.</span>
+
+<span class="c1"># ===Set this to the path where you want to save the downloaded file.===</span>
 <span class="c1"># local_file_path = Path('data/')</span>
 <span class="c1"># local_file_path.mkdir(parents=True, exist_ok=True)</span>
-<span class="c1"># fs = s3fs.S3FileSystem()</span>
-<span class="c1"># fs.get(URI, local_file_path)</span>
+<span class="c1"># df.to_parquet(local_file_path/filtered_parquet[0]['filename'], index=False)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To download files directly from MAST, you can use the <code class="docutils literal notranslate"><span class="pre">download_file()</span></code> method. If you want to access all source catalog metadata, this provides a workaround to do so, which we show below:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ===================================</span>
+<span class="c1"># Lines below are commented out as this use case is not recommended</span>
+<span class="c1"># and should only be needed in rare circumstances</span>
+<span class="c1"># ===================================</span>
+
+<span class="c1"># import pyarrow.parquet as pq</span>
+
+<span class="c1"># _ = missions.download_file(filtered_parquet[0]['filename'])</span>
+<span class="c1"># schema = pq.read_schema(filtered_parquet[0]['filename'])</span>
+<span class="c1"># meta = schema.metadata</span>
+<span class="c1"># roman_meta = {</span>
+<span class="c1">#      k.decode("utf-8"): v.decode("utf-8", errors="replace")</span>
+<span class="c1">#      for k, v in meta.items()</span>
+<span class="c1">#      if k.startswith(b"roman.meta.")</span>
+<span class="c1"># }</span>
+
+<span class="c1"># for key in sorted(roman_meta):</span>
+<span class="c1">#     print(f"{key}: {roman_meta[key]}")</span>
 </pre></div>
 </div>
 </div>
@@ -1243,21 +1215,26 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
 <h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h2>
 <p>Additional information can be found at the following links:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://s3fs.readthedocs.io/en/latest/api.html#"><code class="docutils literal notranslate"><span class="pre">s3fs</span></code> Documentation</a></p></li>
 <li><p><a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF Notebook</span></a></p></li>
 <li><p><a class="reference external" href="https://registry.opendata.aws/openuniverse2024/">OpenUniverse AWS Open Data</a></p></li>
 <li><p><a class="reference external" href="https://irsa.ipac.caltech.edu/docs/notebooks/">OpenUniverse notebooks</a></p></li>
 <li><p><a class="reference internal" href="#../../../markdown/simulated-data.md"><span class="xref myst">Simulated Data Products Document</span></a></p></li>
-<li><p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2021MNRAS.501.2044T/abstract">MNRAS paper detailing Open Universe data simulation methods (Troxel et al 2021)</a></p></li>
-<li><p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.2801T/abstract">MNRAS paper detailing the previewed Open Universe data (Troxel et al 2023)</a></p></li>
+<li><p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2021MNRAS.501.2044T/abstract">MNRAS paper detailing OpenUniverse data simulation methods (Troxel et al 2021)</a></p></li>
+<li><p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.2801T/abstract">MNRAS paper detailing the previewed OpenUniverse data (Troxel et al 2023)</a></p></li>
 </ul>
+<section id="mast-notebooks">
+<h3>MAST notebooks<a class="headerlink" href="#mast-notebooks" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/spacetelescope/mast_notebooks/blob/main/notebooks/interactive_data_exploration/how_to/browse_roman_observations/browse_roman_observations.ipynb">How to Browse Roman Observations</a>: A notebook showing how to query MAST and interact with the results using <code class="docutils literal notranslate"><span class="pre">mast-table</span></code>.</p></li>
+</ul>
+</section>
 </section>
 <hr class="docutils" />
 <section id="about-this-notebook">
-<h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
-<p>The data streaming information from this notebook largely builds off of the TIKE data-acces notebook by Thomas Dutkiewicz.</p>
-<p><strong>Author:</strong> Will C. Schultz, Tyler Desjardins <br />
-<strong>Updated On:</strong> 2025-09-30</p>
+<h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
+<p>The data streaming information from this notebook largely builds on the TIKE data-access notebook by Thomas Dutkiewicz.</p>
+<p><strong>Author:</strong> W. C. Schultz, T. Desjardins, R. Diaz, S. Price  <br />
+<strong>Last Updated:</strong> 2026-12-05</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">
@@ -1282,16 +1259,16 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/data_discovery_and_access"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               
@@ -1304,20 +1281,20 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../catalog_database_access/catalog_database_access.html"
+       href="../crds_reference_files/saturation_reffile.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Roman Research Nexus Catalog Database access</p>
+        <p class="prev-next-title">Understanding the Roman WFI Saturation Reference File</p>
       </div>
     </a>
     <a class="right-next"
-       href="../ccs_simulations/ccs_simulations.html"
+       href="../data_visualization/data_visualization.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Core Community Survey Simulations</p>
+        <p class="prev-next-title">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1342,23 +1319,22 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-information-and-read-only-status">Kernel Information and Read-Only Status</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-terms">Defining terms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-terms">Defining Terms</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-mast-data">Accessing MAST Data</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-cloud-access">Enabling Cloud Access</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-mast">Querying MAST</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-files-directly-into-memory">Streaming files directly into memory</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-from-the-roman-research-nexus-s3-bucket">Streaming from the Roman Research Nexus S3 Bucket</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-roman-i-sim-data">Opening Roman I-Sim Data</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-openuniverse-simulated-data">Opening OpenUniverse Simulated Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-files-from-mast-into-memory">Streaming Files from MAST into Memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-parquet-files">Working with Parquet Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-openuniverse-simulated-data">Opening OpenUniverse Simulated Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-files-not-recommended">Downloading Files (Not Recommended)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mast-notebooks">MAST notebooks</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-files-not-recommended">Downloading Files (not recommended)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
   </nav></div>
 

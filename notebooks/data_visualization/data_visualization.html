@@ -63,8 +63,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/data_visualization/data_visualization';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Understanding CRDS and How to Select Calibration Reference Files" href="../crds_reference_files/crds_reference_files.html" />
-    <link rel="prev" title="How to Open Roman Data Files (ASDF)" href="../working_with_asdf/working_with_asdf.html" />
+    <link rel="next" title="Visualizing Data in Roman ASDF Files with jdaviz" href="jdaviz_data_visualization.html" />
+    <link rel="prev" title="Roman Research Nexus Data Discovery and Access in the Cloud" href="../data_discovery_and_access/data_discovery_and_access.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -169,32 +169,49 @@
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../catalog_database_access/catalog_database_access.html">Roman Research Nexus Catalog Database access</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html">Roman Research Nexus Data Discovery and Access in the Cloud</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ccs_simulations/ccs_simulations.html">Core Community Survey Simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="../crds_reference_files/crds_reference_files.html">Understanding CRDS and How to Select Calibration Reference Files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../romanisim/romanisim.html">Simulating WFI Imaging Data with Roman I-Sim</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../mosaic_pipeline/mosaic_pipeline.html">Making WFI Mosaics with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ground_test_analysis/wfi_tvac_brightstar.html">Diving Into WFI TVAC Bright Star Test Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../aperture_photometry/aperture_photometry.html">Aperture Photometry</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../measuring_galaxy_shapes/measuring_galaxy_shapes.html">Measuring Galaxy Shapes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rist/rist.html">The Roman Interactive Sensitivity Tool (RIST)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../stips/stips.html">STIPS Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../stpsf/stpsf.html">STPSF Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../pandeia/pandeia.html">Pandeia Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../background_visualization_tool/RBVT.html">The Roman Background Visualization Tool (RBVT)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../catalog_database_access/catalog_database_access.html">Roman Research Nexus Catalog Database access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ccs_simulations/ccs_simulations.html">Core Community Survey Simulations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../crds_reference_files/README.html">CRDS Reference Files</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/crds_reference_files.html">Understanding CRDS and How to Select Calibration Reference Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/area_reffile.html">Understanding the Roman WFI Pixel Area Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/bad_pixels_mask_reffile.html">Understanding the Roman WFI Bad Pixels Mask Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/dark_reffile.html">Understanding the Roman WFI Dark Current Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/distortion_reffile.html">Understanding the Roman WFI Distortion Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/flat_reffile.html">Understanding the Roman WFI Flat Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/gain_reffile.html">Understanding the Roman WFI Gain Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/linearity_reffile.html">Understanding the Roman WFI Linearity Reference Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/photom_reffile.html">Understanding the Roman WFI Photometry Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/psf_reffile.html">Understanding the Roman WFI ePSF Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/readnoise_reffile.html">Understanding the Roman WFI Read Noise Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/reference_pixel_reffile.html">Understanding the Roman WFI Reference Pixel Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/saturation_reffile.html">Understanding the Roman WFI Saturation Reference File</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html">Roman Research Nexus Data Discovery and Access in the Cloud</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Kernel Information and Read-Only Status</a></li>
 
 
 
 
-<li class="toctree-l1"><a class="reference internal" href="../background_visualization_tool/RBVT.html">The Roman Background Visualization Tool (RBVT)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ground_test_analysis/wfi_tvac_brightstar.html">Diving Into WFI TVAC Bright Star Test Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guiding_diagnostics_dashboard/guiding_diagnostics_dashboard.html">Guiding Diagnostics Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../measuring_galaxy_shapes/measuring_galaxy_shapes.html">Measuring Galaxy Shapes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mosaic_pipeline/mosaic_pipeline.html">Making WFI Mosaics with RomanCal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pandeia/pandeia.html">Pandeia Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rist/rist.html">The Roman Interactive Sensitivity Tool (RIST)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../romanisim/romanisim.html">Simulating WFI Imaging Data with Roman I-Sim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stips/stips.html">STIPS Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stpsf/stpsf.html">STPSF Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
     </div>
@@ -421,13 +438,13 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-information-and-read-only-status">Kernel Information and Read-Only Status</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-data">Loading data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-data">Loading Data</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-image-display">Static Image Display</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-an-image-with-dynamic-scaling">Plot an Image with Dynamic Scaling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-an-image-with-dynamic-scaling">Plotting an Image with Dynamic Scaling</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
             </nav>
         </div>
@@ -444,98 +461,59 @@
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
-<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g., <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>This tutorial demonstrates how to visualize and explore Roman WFI image data arrays by creating static images with world coordinate system (WCS) overlays in <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.</p>
-<p>We focus on how to visualize WFI Level 2 (L2; calibrated rate image) data in ASDF format. For WFI, L2 indicates that the data have been processed to flag and/or correct for detector-level effects (e.g., saturation, classic non-linearity, etc.) and the resultants fitted into a count rate image. Each L2 ASDF file contains a single WFI detector, thus a complete WFI exposure is made up of 18 L2 files. For more information WFI L2 files, please see the RDox article on <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products#DataLevelsandProducts-Level2-CalibratedExposuresLevel2">Data Levels and Products</a>.</p>
+<p>We focus on how to visualize WFI Level 2 (L2; calibrated rate image) data in ASDF format. For WFI, L2 indicates that the data have been processed to flag and/or correct for detector-level effects (e.g., saturation, classic non-linearity), and the resultants are fit to produce a count rate image. Each L2 ASDF file contains a single WFI detector, thus a complete WFI exposure is made up of 18 L2 files. For more information on WFI L2 files, please see the RDox article on <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products#DataLevelsandProducts-Level2-CalibratedExposuresLevel2">Data Levels and Products</a>.</p>
 </section>
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><em>astropy.visualization.simple_norm</em> for automatically scaling image arrays</p></li>
 <li><p><em>astropy.wcs.WCS</em> to create Astropy WCS objects</p></li>
+<li><p><em>astroquery.mast.MastMissions</em> for searching and retrieving Roman data from MAST</p></li>
 <li><p><em>matplotlib.pyplot</em> for creating static image previews</p></li>
 <li><p><em>numpy</em> for array calculations and manipulation</p></li>
+<li><p><em>os</em> for checking whether the data file already exists locally</p></li>
 <li><p><em>roman_datamodels</em> for opening Roman WFI ASDF files</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Display static plots inline in the notebook</span>
+<span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">simple_norm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.wcs</span><span class="w"> </span><span class="kn">import</span> <span class="n">WCS</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
 <span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
 
 <span class="c1"># Import the MAST missions module from astroquery for accessing mission data</span>
-<span class="c1"># from astroquery.mast import MastMissions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.mast</span><span class="w"> </span><span class="kn">import</span> <span class="n">MastMissions</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
 <section id="loading-data">
-<h2>Loading data<a class="headerlink" href="#loading-data" title="Link to this heading">#</a></h2>
-<p>Note that the static image portions can be used on any <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> object, and the WCS axes may be optionally included with any <code class="docutils literal notranslate"><span class="pre">astropy.wcs.WCS</span></code> object.</p>
+<h2>Loading Data<a class="headerlink" href="#loading-data" title="Link to this heading">#</a></h2>
+<p>Note that the static image portions can be used with any <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> object, and the WCS axes may be optionally included with any <code class="docutils literal notranslate"><span class="pre">astropy.wcs.WCS</span></code> object.</p>
 <p>A complete explanation on how to load and work with Roman ASDF files is provided in the notebook tutorial <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a>. We read in the data using the <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> package:</p>
-<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># import os</span>
-<span class="c1"># from dotenv import load_dotenv</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">missions</span> <span class="o">=</span> <span class="n">MastMissions</span><span class="p">(</span><span class="n">mission</span><span class="o">=</span><span class="s1">'roman'</span><span class="p">)</span>
 
-<span class="c1"># In the case you need a tonken set token to True</span>
-<span class="c1"># from astroquery.mast import MastMissions</span>
+<span class="n">l2_file</span> <span class="o">=</span> <span class="s1">'r0100601001001003001_0001_wfi02_f106_cal.asdf'</span>
 
-<span class="c1"># token = True</span>
-<span class="c1"># if token:</span>
-<span class="c1">#    #We can now load that token and </span>
-<span class="c1">#    _ = load_dotenv(dotenv_path="./myvar")</span>
-
-<span class="c1"># Create MastMissions object and assign mission to 'roman'</span>
-<span class="c1"># missions = MastMissions(mission='roman')</span>
-
-<span class="c1"># if token:</span>
-<span class="c1">#    # Login to search and retrieve Roman data</span>
-<span class="c1">#    token = os.getenv("MAST_API_TOKEN")</span>
-<span class="c1">#    missions.login(token=token)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># l2_file='r0XXXX01001001003001_0001_wfi02_f106_cal.asdf'</span>
-
-<span class="c1"># if not os.path.exists(l2_file):</span>
-<span class="c1">#    af = missions.get_product(l2_file)</span>
-<span class="c1">#    file = rdm.open(af).copy()</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
-<span class="n">file_system</span> <span class="o">=</span> <span class="n">s3fs</span><span class="o">.</span><span class="n">S3FileSystem</span><span class="p">(</span><span class="n">anon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="n">s3_bucket</span> <span class="o">=</span> <span class="s2">"s3://stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.1/"</span>
-<span class="n">image_prefix</span> <span class="o">=</span> <span class="n">s3_bucket</span> <span class="o">+</span> <span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span>
-<span class="n">file</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span>
-    <span class="n">file_system</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">image_prefix</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.30.1), which is not currently installed
-  warnings.warn(msg, AsdfPackageVersionWarning)
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">l2_file</span><span class="p">):</span>
+    <span class="n">af</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">get_product</span><span class="p">(</span><span class="n">l2_file</span><span class="p">)</span>
+    <span class="n">file</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">af</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">file</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">l2_file</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -543,24 +521,23 @@
 </section>
 <section id="static-image-display">
 <h2>Static Image Display<a class="headerlink" href="#static-image-display" title="Link to this heading">#</a></h2>
-<section id="plot-an-image-with-dynamic-scaling">
-<h3>Plot an Image with Dynamic Scaling<a class="headerlink" href="#plot-an-image-with-dynamic-scaling" title="Link to this heading">#</a></h3>
+<section id="plotting-an-image-with-dynamic-scaling">
+<h3>Plotting an Image with Dynamic Scaling<a class="headerlink" href="#plotting-an-image-with-dynamic-scaling" title="Link to this heading">#</a></h3>
 <p>Here we show how to use matplotlib and Astropy to plot the data array from our WFI image and scale the array automatically.</p>
-<p><span style="color:#FFC0CB">Before release. Update the title of image with information of the new dataset.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set the image normalization. Here we use a inverse hyperbolic sine scale </span>
-<span class="c1"># with the minimum and maximum of the range specified as 0.5 to 4 DN/s.</span>
-<span class="c1"># These limits can be adjusted based on examination of the pixel values</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set the image normalization. Here we use an inverse hyperbolic sine scale</span>
+<span class="c1"># with the range set to include the central 95% of the pixel values.</span>
+<span class="c1"># This percentage can be adjusted based on examination of the pixel values</span>
 <span class="c1"># (e.g., a histogram).</span>
-<span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="s1">'asinh'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="s1">'asinh'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mi">95</span><span class="p">)</span>
 
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">sc</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
     <span class="n">xlabel</span><span class="o">=</span><span class="s1">'X Science Axis (pixels)'</span><span class="p">,</span>
     <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Y Science Axis (pixels)'</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s1">'Roman I-Sim Simulation WFI01'</span>
+    <span class="n">title</span><span class="o">=</span><span class="s1">'r0100601001001003001_0001_wfi02_f106_cal.asdf'</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
@@ -568,25 +545,24 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/4670298376b2b4978d01823000511d2849bf550bfad97786fe4189e8e961f5a7.png" src="../../_images/4670298376b2b4978d01823000511d2849bf550bfad97786fe4189e8e961f5a7.png" />
+<img alt="../../_images/b86dca393e454ffb605a43b823e68b08076ce250744c6ab23b0e1bde6ef93f81.png" src="../../_images/b86dca393e454ffb605a43b823e68b08076ce250744c6ab23b0e1bde6ef93f81.png" />
 </div>
 </div>
-<p>We can see a bright, extended source near the center of this image. We isolate and examine that region a little more closely. Based on the image above, let’s isolate science Y coordinates 2600 - 3500 and science X coordinates 3000 - 3950.</p>
-<p><span style="color:#FFC0CB">Before release. Update the title of image with information of the new dataset.</span></p>
+<p>This image shows a crowded star field. To examine it more closely, let’s zoom in on a 500 x 500 pixel section of the image, from 3000 to 3500 in both science X and Y.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Close the previous figure</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-<span class="c1"># Make new figure zoomed in on 3000 &lt;= X &lt;= 3950 and 2600 &lt;= Y &lt;= 3500:</span>
+<span class="c1"># Make new figure zoomed in on 3000 &lt;= X &lt;= 3500 and 3000 &lt;= Y &lt;= 3500:</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">sc</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
     <span class="n">xlabel</span><span class="o">=</span><span class="s1">'X Science Axis (pixels)'</span><span class="p">,</span>
     <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Y Science Axis (pixels)'</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s1">'Roman I-Sim Simulation WFI01'</span><span class="p">,</span>
-    <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">3950</span><span class="p">),</span>
-    <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">2600</span><span class="p">,</span> <span class="mi">3500</span><span class="p">)</span>
+    <span class="n">title</span><span class="o">=</span><span class="s1">'r0100601001001003001_0001_wfi02_f106_cal.asdf'</span><span class="p">,</span>
+    <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">3500</span><span class="p">),</span>
+    <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">3500</span><span class="p">)</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
@@ -594,86 +570,115 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/88e3bd6862d5bbe8dd4717b4368e47b3a0eb6f0b14b5bb72e08bcf5d6fcf77f9.png" src="../../_images/88e3bd6862d5bbe8dd4717b4368e47b3a0eb6f0b14b5bb72e08bcf5d6fcf77f9.png" />
+<img alt="../../_images/70b62f7e7ac1f3d71995567dd8ec5a8bb926fe5dad9cb42e71932ae3573b26bd.png" src="../../_images/70b62f7e7ac1f3d71995567dd8ec5a8bb926fe5dad9cb42e71932ae3573b26bd.png" />
 </div>
 </div>
-<p>We can see some strange features in the right side of this image. They were also in the previous plot, but were not as evident at the previous level of zoom. These features are not some interesting new science, but are actually instrumental artifacts, and we can see in the data quality (DQ) array that they are marked for our reference in any analysis we may perform. Not all artifacts or DQ flags are necessarily bad for analysis, but here we show all pixels with DQ values &gt; 0 (any quality flags; white) compared to pixels with DQ values equal to 0 (good; black). For more information on how to work with DQ flags, see the <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> tutorial. The <a class="reference external" href="https://stsci-docs.stsci.edu/spaces/DRAFTSOC/pages/90800741/WFI+Detectors#WFIDetectors-SummaryofWFIPerformanceContent">Detector Performance</a> article and the articles under it will provide detail on instrumental artifacts and detector performance. Please note that several analyses are still ongoing and RDox will be updated in the future.</p>
-<p><span style="color:#FFC0CB">Before release. Update the title of image with information of the new dataset.</span></p>
+<p>Some WFI detectors show instrumental artifacts. These are flagged in the data quality (DQ) array so that they can be accounted for in any analysis. Not all artifacts or DQ flags are necessarily bad for analysis. For more information on how to work with DQ flags, see the <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> tutorial.</p>
+<p>Let’s examine the DQ array of this file to see what it contains. Here we show all pixels with DQ values &gt; 0 (any quality flags; white) compared to pixels with DQ values equal to 0 (good; black).</p>
+<p>For information on WFI detector performance, including instrumental artifacts, see the RDox article on <a class="reference external" href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/wfi-detectors">WFI Detectors</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Close the previous figure</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
 <span class="c1"># Display the data quality (DQ) array for the same region.</span>
-<span class="c1"># Convert the DQ values to boolean True (bad) and False (good) for simple display.</span>
-<span class="c1"># The binary colormap normally goes from white to black, but we have inverted it</span>
-<span class="c1"># using binary_r to ease visibility of flagged pixels.</span>
+<span class="c1"># Convert the DQ values to boolean True (bad) and False (good) for simple</span>
+<span class="c1"># display. The binary colormap normally goes from white to black, but we</span>
+<span class="c1"># have inverted it using binary_r to ease visibility of flagged pixels.</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">bool</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">dq</span><span class="p">),</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'binary_r'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
     <span class="n">xlabel</span><span class="o">=</span><span class="s1">'X Science Axis (pixels)'</span><span class="p">,</span>
     <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Y Science Axis (pixels)'</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s1">'Roman I-Sim Simulation WFI01'</span><span class="p">,</span>
-    <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">3950</span><span class="p">),</span>
-    <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">2600</span><span class="p">,</span> <span class="mi">3500</span><span class="p">)</span>
+    <span class="n">title</span><span class="o">=</span><span class="s1">'r0100601001001003001_0001_wfi02_f106_cal.asdf'</span><span class="p">,</span>
+    <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">3500</span><span class="p">),</span>
+    <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">3500</span><span class="p">)</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/6dc5322f46e7a8809561c7f0ff5bbc3cf9b4eea87589e207734e7cb4225dab82.png" src="../../_images/6dc5322f46e7a8809561c7f0ff5bbc3cf9b4eea87589e207734e7cb4225dab82.png" />
+<img alt="../../_images/efd252ef5dd07ffc4ad4bab307a86967cd94f93880054e3202fd858cdeececcb.png" src="../../_images/efd252ef5dd07ffc4ad4bab307a86967cd94f93880054e3202fd858cdeececcb.png" />
 </div>
 </div>
-<p>If we want to add information about the sky coordinates rather than displaying the image in pixels, we can use the <code class="docutils literal notranslate"><span class="pre">gwcs.wcs.WCS</span></code> object in the file metadata. To overlay the coordinate grid, however, we will need to transform the WCS to an <code class="docutils literal notranslate"><span class="pre">astropy.wcs.WCS</span></code> object, which needs a FITS Simple Imaging Polynomial (SIP) representation of the WCS.</p>
+<p>If we want to add information about the sky coordinates rather than displaying the image in pixels, we can use the <code class="docutils literal notranslate"><span class="pre">gwcs.wcs.WCS</span></code> object in the file metadata. To overlay the coordinate grid, we will need to transform the WCS to an <code class="docutils literal notranslate"><span class="pre">astropy.wcs.WCS</span></code> object, which needs a FITS Simple Imaging Polynomial (SIP) representation of the WCS.</p>
+<p>The orientation of the detector on the sky depends on the telescope roll angle, so the sky axes may not line up with the image axes. We therefore label each axis by its sky coordinate, and we add compass arrows showing the directions of North (N) and East (E).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Close the previous figure</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-<span class="c1"># Set the matplotlib backend (change this to "%matplotlib widget" for interactive plots)</span>
-<span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="n">wcs</span> <span class="o">=</span> <span class="n">WCS</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">wcs</span><span class="o">.</span><span class="n">to_fits_sip</span><span class="p">())</span>
 
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">subplot_kw</span><span class="o">=</span><span class="p">{</span><span class="s1">'projection'</span><span class="p">:</span> <span class="n">WCS</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">wcs</span><span class="o">.</span><span class="n">to_fits_sip</span><span class="p">())})</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">subplot_kw</span><span class="o">=</span><span class="p">{</span><span class="s1">'projection'</span><span class="p">:</span> <span class="n">wcs</span><span class="p">})</span>
 <span class="n">sc</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 
-<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s1">'Right Ascension (deg)'</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Declination (deg)'</span><span class="p">,</span>
+<span class="c1"># Label the axes by sky coordinate because the WCS may be rotated</span>
+<span class="n">ra</span><span class="p">,</span> <span class="n">dec</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s1">'ra'</span><span class="p">],</span> <span class="n">ax</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s1">'dec'</span><span class="p">]</span>
+<span class="n">ra</span><span class="o">.</span><span class="n">set_axislabel</span><span class="p">(</span><span class="s1">'Right Ascension (deg)'</span><span class="p">)</span>
+<span class="n">dec</span><span class="o">.</span><span class="n">set_axislabel</span><span class="p">(</span><span class="s1">'Declination (deg)'</span><span class="p">)</span>
+<span class="n">ra</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="s1">'d.dd'</span><span class="p">)</span>
+<span class="n">dec</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="s1">'d.dd'</span><span class="p">)</span>
+
+<span class="c1"># Find the pixel directions of North (increasing Dec) and East (increasing</span>
+<span class="c1"># RA) at the center of the image by stepping 10 arcseconds on the sky.</span>
+<span class="n">ny</span><span class="p">,</span> <span class="n">nx</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span>
+<span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">nx</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ny</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="n">ra0</span><span class="p">,</span> <span class="n">dec0</span> <span class="o">=</span> <span class="n">wcs</span><span class="o">.</span><span class="n">all_pix2world</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">step</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">3600</span>
+<span class="n">x_north</span><span class="p">,</span> <span class="n">y_north</span> <span class="o">=</span> <span class="n">wcs</span><span class="o">.</span><span class="n">all_world2pix</span><span class="p">(</span><span class="n">ra0</span><span class="p">,</span> <span class="n">dec0</span> <span class="o">+</span> <span class="n">step</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">x_east</span><span class="p">,</span> <span class="n">y_east</span> <span class="o">=</span> <span class="n">wcs</span><span class="o">.</span><span class="n">all_world2pix</span><span class="p">(</span>
+    <span class="n">ra0</span> <span class="o">+</span> <span class="n">step</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">dec0</span><span class="p">)),</span> <span class="n">dec0</span><span class="p">,</span> <span class="mi">0</span>
 <span class="p">)</span>
+
+<span class="c1"># Draw the compass arrows near the lower left corner of the image</span>
+<span class="n">arrow_length</span> <span class="o">=</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">nx</span>
+<span class="n">x_start</span><span class="p">,</span> <span class="n">y_start</span> <span class="o">=</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">nx</span><span class="p">,</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">ny</span>
+<span class="n">directions</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'N'</span><span class="p">:</span> <span class="p">(</span><span class="n">x_north</span> <span class="o">-</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y_north</span> <span class="o">-</span> <span class="n">y0</span><span class="p">),</span>
+              <span class="s1">'E'</span><span class="p">:</span> <span class="p">(</span><span class="n">x_east</span> <span class="o">-</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y_east</span> <span class="o">-</span> <span class="n">y0</span><span class="p">)}</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span> <span class="ow">in</span> <span class="n">directions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">])</span> <span class="o">*</span> <span class="n">arrow_length</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x_start</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">y_start</span> <span class="o">+</span> <span class="n">dy</span><span class="p">),</span>
+                <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x_start</span><span class="p">,</span> <span class="n">y_start</span><span class="p">),</span>
+                <span class="n">arrowprops</span><span class="o">=</span><span class="p">{</span><span class="s1">'arrowstyle'</span><span class="p">:</span> <span class="s1">'-&gt;'</span><span class="p">,</span> <span class="s1">'color'</span><span class="p">:</span> <span class="s1">'white'</span><span class="p">,</span> <span class="s1">'lw'</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x_start</span> <span class="o">+</span> <span class="mf">1.3</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">y_start</span> <span class="o">+</span> <span class="mf">1.3</span> <span class="o">*</span> <span class="n">dy</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">'bold'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/4436adbfc98f3fdf5a91bd950795e95a2992a92c451add1be181a3ccf130cfc7.png" src="../../_images/4436adbfc98f3fdf5a91bd950795e95a2992a92c451add1be181a3ccf130cfc7.png" />
+<img alt="../../_images/437dc58523aedca6d37300bf4c049cd4bb458cee2088230a1a15a2c1c6bea6cd.png" src="../../_images/437dc58523aedca6d37300bf4c049cd4bb458cee2088230a1a15a2c1c6bea6cd.png" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Close figures before proceeding</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Close all open figures so they do not stay in memory or appear again</span>
+<span class="c1"># when we switch to the interactive backend in the next step</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="s1">'all'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>We can also use <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> to examine the image interactively using the <code class="docutils literal notranslate"><span class="pre">%matplotlib</span> <span class="pre">widget</span></code> magic command. To do this, try re-running the cell above, but replacing <code class="docutils literal notranslate"><span class="pre">%matplotlib</span> <span class="pre">inline</span></code> with <code class="docutils literal notranslate"><span class="pre">%matplotlib</span> <span class="pre">widget</span></code>. If you use this command, you will see some basic icons on the left of the image that allow you to pan, zoom, return to the original display, and save the current view to a file. Notice that the WCS gridlines will adjust for different levels of zoom. You can do this for any of the <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> plots above.</p>
+<p>We can also use <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> to examine the image interactively using the <code class="docutils literal notranslate"><span class="pre">%matplotlib</span> <span class="pre">widget</span></code> magic command. To do this, add <code class="docutils literal notranslate"><span class="pre">%matplotlib</span> <span class="pre">widget</span></code> at the top of the WCS plotting cell above and re-run it. If you use this command, you will see some basic icons on the left of the image that allow you to pan, zoom, return to the original display, and save the current view to a file. Notice that the WCS gridlines will adjust for different levels of zoom. You can do this for any of the <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> plots above.</p>
 </section>
 </section>
 <section id="additional-resources">
 <h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products#DataLevelsandProducts-L2ScienceDataSpecifications">RDox WFI Data Levels and Products</a></p></li>
+<li><p><a class="reference external" href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/wfi-detectors">RDox WFI Detectors</a></p></li>
+<li><p><a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a></p></li>
 </ul>
 </section>
 <section id="about-this-notebook">
-<h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
+<h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p><strong>Author:</strong> Tyler Desjardins, Brett Morris, R. Diaz<br />
-<strong>Updated On:</strong> 2026-11-24</p>
+<strong>Last Updated:</strong> 2026-12-07</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">
@@ -720,20 +725,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../working_with_asdf/working_with_asdf.html"
+       href="../data_discovery_and_access/data_discovery_and_access.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">How to Open Roman Data Files (ASDF)</p>
+        <p class="prev-next-title">Roman Research Nexus Data Discovery and Access in the Cloud</p>
       </div>
     </a>
     <a class="right-next"
-       href="../crds_reference_files/crds_reference_files.html"
+       href="jdaviz_data_visualization.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Understanding CRDS and How to Select Calibration Reference Files</p>
+        <p class="prev-next-title">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -758,13 +763,13 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-information-and-read-only-status">Kernel Information and Read-Only Status</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-data">Loading data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-data">Loading Data</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-image-display">Static Image Display</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-an-image-with-dynamic-scaling">Plot an Image with Dynamic Scaling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-an-image-with-dynamic-scaling">Plotting an Image with Dynamic Scaling</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
   </nav></div>
 
