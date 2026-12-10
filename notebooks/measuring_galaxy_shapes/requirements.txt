@@ -13,6 +13,7 @@ scipy>=1.17.1
 stpsf>=2.3.1
 matplotlib>=3.9
 numpy>=2.5.4
-astroquery>=0.4.12
+# Match the Roman Research Nexus 2026.3 MAST Astroquery build for Parquet support.
+astroquery @ git+https://github.com/snbianco/astroquery.git@69a91a04a7c0994457034e6b08bd0f3cc7eccdd2
 pyarrow>=25.0.0
 pandas>=3.0.3
