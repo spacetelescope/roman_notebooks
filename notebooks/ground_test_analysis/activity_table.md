@@ -1,3 +1,5 @@
+# Ground Test Activity Table
+
 The table below shows the mapping between activity number and type of test data collected. The TARGET name identifies the detector and sometimes a specific region (e.g., BL is 'bottom left'). TARGET TYPE is either point source or dark. DESCRIPTION gives a summary of the activity. NEXP is the number of exposures, and NREADFRAMES is the number of read frames.
 
 | Activity | TARGET | TARGET TYPE | DESCRIPTION | NEXP | NREADFRAMES |
