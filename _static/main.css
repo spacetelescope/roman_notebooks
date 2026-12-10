@@ -5,6 +5,9 @@ table {
   overflow-x: scroll;
 }
 
+.bd-content a.reference.internal {
+  color: #1262d1;
+}
 
 div[class^='highlight'] pre {
     display: block;
