@@ -63,7 +63,7 @@ jobs:
       enable-execution: true
       enable-storage: true                      # Save executed notebooks to gh-storage
       enable-html-build: true                   # Build and publish after merges to main
-      enable-a11y-html-check: true                  # Check generated HTML pages for accessibility issues
+      enable-a11y-html-check: false                 # Pause issue filing until the consolidated scanner is rolled out
       custom-runner-config: true  # Enable ci_config.txt lookup
       crds-server-url: ${{ needs.resolve-crds.outputs.crds_server_url }}
       crds-context: ${{ needs.resolve-crds.outputs.crds_context }}
