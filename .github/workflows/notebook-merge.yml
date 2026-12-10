@@ -17,6 +17,7 @@ on:
       - '*.html'
       - '*.css'
       - '*.js'
+      - '_static/*.js'
 
 jobs:
   resolve-crds:

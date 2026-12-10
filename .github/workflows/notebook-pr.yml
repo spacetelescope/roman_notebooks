@@ -16,6 +16,7 @@ on:
       - '*.html'
       - '*.css'
       - '*.js'
+      - '_static/*.js'
 
 env:
   JDAVIZ_SKIP_DISPLAY: "true"  # prevents nbval timeouts with jdaviz in sidecar
