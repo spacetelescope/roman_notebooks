@@ -3,7 +3,10 @@
     document
       .querySelectorAll(".toctree-l1.has-children > details > summary")
       .forEach((summary) => {
-        if (summary.textContent.trim() || summary.hasAttribute("aria-label")) {
+        if (
+          summary.textContent.trim() ||
+          summary.getAttribute("aria-label")?.trim()
+        ) {
           return;
         }
 
