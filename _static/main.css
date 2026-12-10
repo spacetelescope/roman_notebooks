@@ -5,6 +5,13 @@ table {
   overflow-x: scroll;
 }
 
+.book-primary-sidebar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: inherit;
+}
+
 
 div[class^='highlight'] pre {
     display: block;
