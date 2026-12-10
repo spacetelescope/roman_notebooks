@@ -3,6 +3,9 @@
 # If you wish to continue using _config.yml, make edits to that file and
 # re-generate this one.
 ###############################################################################
+import re
+from pathlib import Path
+
 author = 'Captain Jupyter'
 bibtex_bibfiles = ['references.bib']
 comments_config = {'hypothesis': False, 'utterances': False}
@@ -36,3 +39,22 @@ pygments_style = 'sphinx'
 suppress_warnings = ['myst.domains']
 use_jupyterbook_latex = True
 use_multitoc_numbering = True
+
+
+def _add_heading_to_webpack_macros(app, exception):
+    if exception is not None:
+        return
+
+    macros_path = Path(app.outdir) / '_static' / 'webpack-macros.html'
+    if not macros_path.is_file():
+        return
+
+    content = macros_path.read_text(encoding='utf-8')
+    if re.search(r'<h1(?:\s|>)', content, re.IGNORECASE):
+        return
+
+    macros_path.write_text(f'{content.rstrip()}\n<h1>Page assets</h1>\n', encoding='utf-8')
+
+
+def setup(app):
+    app.connect('build-finished', _add_heading_to_webpack_macros)
