@@ -1,0 +1,30 @@
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        {% if theme_home_page_in_toc == True %}
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1{% if pagename == root_doc %} current active{% endif %}">
+                <a class="reference internal" href="{{ pathto(root_doc) }}">
+                    {{ root_title }}
+                </a>
+            </li>
+        </ul>
+        {% endif -%}
+
+        {% set navigation = generate_toctree_html(
+            startdepth=0,
+            kind="sidebar",
+            maxdepth=theme_max_navbar_depth|int,
+            collapse=theme_collapse_navbar|tobool,
+            includehidden=True,
+            titles_only=True,
+            show_nav_level=theme_show_navbar_depth|int) %}
+        {% for summary in navigation.select("li > details > summary") %}
+            {% if not summary.get_text(strip=True) and not summary.get("aria-label") and not summary.get("aria-labelledby") and not summary.get("title") %}
+                {% set link = summary.parent.find_previous_sibling("a") %}
+                {% set label = "Toggle navigation for " ~ link.get_text(" ", strip=True) if link else "Toggle navigation" %}
+                {% set _ = summary.attrs.update({"aria-label": label}) %}
+            {% endif %}
+        {% endfor %}
+        {{- navigation }}
+    </div>
+</nav>
