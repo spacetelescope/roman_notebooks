@@ -49,3 +49,13 @@ html:
   google_analytics_id:
   use_issues_button: true
   use_repository_button: true
+
+sphinx:
+  config:
+    templates_path: ["_templates"]
+    html_sidebars:
+      "**":
+        - sidebar-logo.html
+        - icon-links.html
+        - search-button-field.html
+        - sbt-sidebar-nav.html
