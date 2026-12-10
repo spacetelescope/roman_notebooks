@@ -45,7 +45,8 @@ def prepare_matplotlib_cache() -> None:
     os.environ.setdefault('MPLCONFIGDIR', str(cache_root))
     os.environ.setdefault('XDG_CACHE_HOME', str(xdg_cache_root))
 
-def figure_to_png_bytes(fig, dpi: int=150, close: bool=False) -> bytes:
+
+def figure_to_png_bytes(fig, dpi: int = 150, close: bool = False) -> bytes:
     """Render a matplotlib figure to PNG bytes, optionally closing the figure."""
     buffer = io.BytesIO()
     fig.savefig(buffer, format='png', dpi=dpi, bbox_inches='tight')
@@ -53,6 +54,7 @@ def figure_to_png_bytes(fig, dpi: int=150, close: bool=False) -> bytes:
         import matplotlib.pyplot as plt
         plt.close(fig)
     return buffer.getvalue()
+
 
 def quantity_series_to_deg(series: pd.Series) -> np.ndarray:
     """Convert a pandas Series of astropy Quantities or floats to a float ndarray in degrees."""
@@ -129,12 +131,14 @@ def check_cvz_status(df: pd.DataFrame, good_angle_threshold: float=0.99) -> tupl
 # ---- rtvt/coords.py ----
 _COORDINATE_SYSTEM_ALIASES = {'equatorial': 'equatorial', 'eq': 'equatorial', 'icrs': 'equatorial', 'radec': 'equatorial', 'ra/dec': 'equatorial', 'galactic': 'galactic', 'gal': 'galactic', 'lb': 'galactic', 'l/b': 'galactic', 'ecliptic': 'ecliptic', 'ecl': 'ecliptic', 'eliptic': 'ecliptic', 'elliptic': 'ecliptic'}
 
+
 def normalize_coordinate_system(value: str) -> str:
     """Resolve an input coord-system label to a supported display coordinate system."""
     normalized = str(value).strip().lower()
     if normalized not in _COORDINATE_SYSTEM_ALIASES:
         raise ValueError("coordinate_system must be 'equatorial', 'galactic', or 'ecliptic'")
     return _COORDINATE_SYSTEM_ALIASES[normalized]
+
 
 def coordinate_labels(coordinate_system: str) -> tuple[str, str, str]:
     """Return ``(lon_label, lat_label, frame_title)`` for the resolved coord system."""
@@ -145,6 +149,7 @@ def coordinate_labels(coordinate_system: str) -> tuple[str, str, str]:
         return ('Ecl lon', 'Ecl lat', 'Ecliptic')
     return ('RA', 'Dec', 'Equatorial')
 
+
 def skycoord_from_lon_lat(lon_deg: float, lat_deg: float, coordinate_system: str) -> SkyCoord:
     """Build a SkyCoord from decimal-degree lon/lat in the requested frame."""
     coordinate_system = normalize_coordinate_system(coordinate_system)
@@ -153,6 +158,7 @@ def skycoord_from_lon_lat(lon_deg: float, lat_deg: float, coordinate_system: str
     if coordinate_system == 'ecliptic':
         return SkyCoord(lon=lon_deg * u.deg, lat=lat_deg * u.deg, frame=BarycentricTrueEcliptic())
     return SkyCoord(ra=lon_deg * u.deg, dec=lat_deg * u.deg, frame='icrs')
+
 
 def display_lon_lat(coord: SkyCoord, coordinate_system: str) -> tuple[float, float]:
     """Project a SkyCoord to the display lon/lat (degrees) for the requested frame."""
@@ -166,10 +172,12 @@ def display_lon_lat(coord: SkyCoord, coordinate_system: str) -> tuple[float, flo
     icrs = coord.icrs
     return (float(icrs.ra.deg), float(icrs.dec.deg))
 
+
 def format_display_coordinate(lon_deg: float, lat_deg: float, coordinate_system: str, precision: int=1) -> str:
     """Format a lon/lat pair in the selected display coordinate system."""
     (lon_label, lat_label, _) = coordinate_labels(coordinate_system)
     return f'{lon_label}={lon_deg:.{precision}f}, {lat_label}={lat_deg:.{precision}f}'
+
 
 def parse_target(ra: str, dec: str, coordinate_system: str='equatorial') -> SkyCoord:
     """Parse CLI/GUI-style string inputs into a SkyCoord.
@@ -187,9 +195,11 @@ def parse_target(ra: str, dec: str, coordinate_system: str='equatorial') -> SkyC
     ra_unit = u.hourangle if _looks_sexagesimal_ra(ra) else u.deg
     return SkyCoord(ra, dec, unit=(ra_unit, u.deg), frame='icrs')
 
+
 def _looks_sexagesimal_ra(value: str) -> bool:
     lowered = value.lower()
     return ':' in value or 'h' in lowered or 'm' in lowered or ('s' in lowered)
+
 
 # ---- rtvt/visibility.py ----
 def normalize_start_time(start_time: Time | str | None) -> Time | None:
@@ -204,6 +214,7 @@ def normalize_start_time(start_time: Time | str | None) -> Time | None:
         return Time(f'{start_time}T00:00:00.0', format='isot', scale='utc')
     raise TypeError('start_time must be None, an astropy Time, or an ISO date string')
 
+
 def sampled_times_for_interval(start_time: Time | str | None=None, duration_days: float=365.0, sampling_days: float=1.0) -> Time:
     """Build the array of sample times used by the visibility computation."""
     t_start = normalize_start_time(start_time)
@@ -215,6 +226,7 @@ def sampled_times_for_interval(start_time: Time | str | None=None, duration_days
 
 class VisibilityCalculator:
     """Compute Roman field-of-regard visibility for one or more fixed targets."""
+
 
     def __init__(self, targets_coordinates, fileout=None, report=False, interval_sampling_days=None, interval_start_time=None, interval_duration_days=None):
         if isinstance(targets_coordinates, list):
@@ -232,12 +244,14 @@ class VisibilityCalculator:
         self.max_sun_angle = (90.0 + 36.0) * u.deg
         self.df_results = self.initialize_dataframe()
 
+
     def compute_and_display(self):
         self.get_good_angles()
         self.get_roll_pa_sunang()
         if self.report:
             self.printout(self.get_preamble())
             self.printout(self.df_results.to_string())
+
 
     def initialize_dataframe(self):
         radec_string = self.target_labels
@@ -247,6 +261,7 @@ class VisibilityCalculator:
         multi_index = pd.MultiIndex.from_product(index_levels, names=index_names)
         column_names = ['Sun_RA', 'Sun_Dec', 'separation', 'good_angles', 'nominal_roll', 'pa_obs_y', 'pa_fpa_local_x', 'pa_fpa_local_y', 'sunang_x', 'sunang_y', 'sunang_z']
         return pd.DataFrame(index=multi_index, columns=column_names).reindex(radec_string, level=0)
+
 
     def _make_unique_target_labels(self, targets_coordinates):
         labels = ['({}, {})'.format(coords.ra.to_string(u.hour), coords.dec.to_string(u.degree, alwayssign=True)) for coords in targets_coordinates]
@@ -263,11 +278,13 @@ class VisibilityCalculator:
                 unique_labels.append(f'{label} #{seen[label]}')
         return unique_labels
 
+
     def format_time(self, time_object):
         """Convert an astropy ``Time`` to the ``YYYY-DOY.fraction`` index string."""
         datetime = time_object.datetime
         decimal_hours = datetime.hour + datetime.minute / 60.0 + datetime.second / 3600
         return datetime.strftime('%Y') + '-' + datetime.strftime('%j') + '.' + '{:7.5f}'.format(decimal_hours / 24)[2:]
+
 
     def printout(self, text):
         if self.fileout is not None:
@@ -298,6 +315,7 @@ class VisibilityCalculator:
             self.df_results.loc[pd.IndexSlice[target_label, :], 'separation'] = sun_angle
             self.df_results.loc[pd.IndexSlice[target_label, :], 'Sun_RA'] = self.sun_coord.ra
             self.df_results.loc[pd.IndexSlice[target_label, :], 'Sun_Dec'] = self.sun_coord.dec
+
 
     def get_roll_pa_sunang(self):
         for (i, target_coordinates) in enumerate(self.targets_coordinates):
@@ -354,6 +372,7 @@ class VisibilityCalculator:
             self.df_results.loc[pd.IndexSlice[target_label, :], 'sunang_y'] = sunang_y
             self.df_results.loc[pd.IndexSlice[target_label, :], 'sunang_z'] = sunang_z
 
+
 # ---- rtvt/sky_grid.py ----
 _SKY_GRID_CACHE: dict = {}
 
@@ -382,6 +401,7 @@ def compute_all_sky_visibility_grid(ra_grid: np.ndarray | None=None, dec_grid: n
     vis_frac = np.mean(good_angles, axis=0)
     return (np.asarray(ra_grid), np.asarray(dec_grid), vis_frac.reshape(ra_mesh.shape))
 
+
 def get_cached_all_sky_visibility_grid(grid_step_deg: float=10, start_time: Time | str | None=None, duration_days: float=365, sampling_days: float=1, coordinate_system: str='equatorial') -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Process-local cache of `compute_all_sky_visibility_grid` keyed on its inputs."""
     coordinate_system = normalize_coordinate_system(coordinate_system)
@@ -392,8 +412,11 @@ def get_cached_all_sky_visibility_grid(grid_step_deg: float=10, start_time: Time
         _SKY_GRID_CACHE[key] = compute_all_sky_visibility_grid(grid_step_deg=grid_step_deg, start_time=t0, duration_days=duration_days, sampling_days=sampling_days, coordinate_system=coordinate_system)
     return _SKY_GRID_CACHE[key]
 
+
 # ---- rtvt/visualization/sky.py ----
-def make_all_sky_mollweide(ra_grid_deg: np.ndarray, dec_grid_deg: np.ndarray, vis_frac_2d: np.ndarray, *, coordinate_system: str='equatorial', test_targets: Iterable | None=None):
+def make_all_sky_mollweide(ra_grid_deg: np.ndarray, dec_grid_deg: np.ndarray,
+                           vis_frac_2d: np.ndarray, *, coordinate_system:
+                           str='equatorial', test_targets: Iterable | None = None):
     """Render a Mollweide projection of the visibility fraction over the sky.
 
     Returns ``(fig, ax, pcm)``. The caller is responsible for displaying,
@@ -427,6 +450,7 @@ def make_all_sky_mollweide(ra_grid_deg: np.ndarray, dec_grid_deg: np.ndarray, vi
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
     return (fig, ax, pcm)
+
 
 # ---- rtvt/visualization/timeseries.py ----
 def make_visibility_plot(dates: Sequence, good_mask: np.ndarray, separation_deg: np.ndarray, *, visibility_title: str, separation_title: str | None=None, color: str='#1f77b4', line_width: float=1.5, fill_color: str='blue'):
@@ -463,6 +487,7 @@ def make_visibility_plot(dates: Sequence, good_mask: np.ndarray, separation_deg:
     fig.tight_layout()
     return fig
 
+
 def plot_visibility_result(result: VisibilityResult, target_name: str | None=None):
     """CLI-style 2-panel plot for a VisibilityResult."""
     title = target_name or result.label
@@ -474,9 +499,11 @@ def plot_visibility_result(result: VisibilityResult, target_name: str | None=Non
 # ---- rtvt/visualization/gantt.py ----
 TARGET_COLOR_PALETTE = ['#1b9e77', '#d95f02', '#7570b3', '#e7298a', '#66a61e', '#e6ab02', '#a6761d', '#1f78b4', '#b2df8a', '#666666']
 
+
 def target_color(index: int) -> str:
     """Pick a deterministic color for the Nth selected target."""
     return TARGET_COLOR_PALETTE[index % len(TARGET_COLOR_PALETTE)]
+
 
 def make_gantt_chart(selected_targets: Sequence[dict]):
     """Render a cumulative Gantt of observable windows; highlight the latest target.
@@ -520,6 +547,7 @@ def make_gantt_chart(selected_targets: Sequence[dict]):
     fig.tight_layout()
     return fig
 
+
 def make_separation_comparison(selected_targets: Sequence[dict]):
     """Render the multi-target Sun-target separation overlay; highlight the latest target.
 
@@ -550,6 +578,7 @@ def make_separation_comparison(selected_targets: Sequence[dict]):
     fig.tight_layout()
     return fig
 
+
 # ---- rtvt/reports.py ----
 def write_csv(result: VisibilityResult, path: str) -> None:
     """Write the sampled visibility table to a CSV file, prepending the ISO timestamp column."""
@@ -557,11 +586,13 @@ def write_csv(result: VisibilityResult, path: str) -> None:
     output.insert(0, 'time_isot', [time.isot for time in result.sampled_times])
     output.to_csv(path, index=True)
 
+
 def figure_img_html(fig, dpi: int=120, close: bool=True) -> str:
     """Encode a matplotlib figure as a self-contained inline ``<img>`` tag."""
     png = figure_to_png_bytes(fig, dpi=dpi, close=close)
     encoded = base64.b64encode(png).decode('ascii')
     return f'<img src="data:image/png;base64,{encoded}" style="max-width: 100%; height: auto;">'
+
 
 def make_html_report(result: VisibilityResult, target_name: str | None=None, plot_png: bytes | None=None) -> str:
     """Build a single-target HTML report (summary + plot + windows + data table)."""
@@ -575,6 +606,7 @@ def make_html_report(result: VisibilityResult, target_name: str | None=None, plo
         plot_png = figure_to_png_bytes(fig, close=True)
     plot_encoded = base64.b64encode(plot_png).decode('ascii')
     return f"""<!doctype html>\n<html>\n<head>\n  <meta charset="utf-8">\n  <title>RTVT Report - {html.escape(title)}</title>\n  <style>\n    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 32px; color: #1f2933; }}\n    h1, h2 {{ color: #1e334c; }}\n    pre {{ background: #f4f6f8; padding: 14px; white-space: pre-wrap; }}\n    table {{ border-collapse: collapse; width: 100%; font-size: 13px; }}\n    th, td {{ border: 1px solid #ddd; padding: 5px; text-align: left; }}\n    th {{ background: #f4f6f8; }}\n    img {{ max-width: 100%; height: auto; }}\n  </style>\n</head>\n<body>\n  <h1>Roman Target Visibility Tool Report</h1>\n  <h2>Summary</h2>\n  <pre>{html.escape(format_summary(result, target_name=target_name))}</pre>\n  <h2>Visibility Plot</h2>\n  <img src="data:image/png;base64,{plot_encoded}">\n  <h2>Observable Windows</h2>\n  {(windows.to_html(index=False) if not windows.empty else '<p>No observable windows found.</p>')}\n  <h2>Sampled Data</h2>\n  {sampled.to_html(index=True)}\n</body>\n</html>\n"""
+
 
 def write_report(result: VisibilityResult, path: str, target_name: str | None=None) -> None:
     """Write the single-target HTML report to ``path``."""
@@ -594,9 +626,11 @@ TARGET_NAME_ALIASES = {'andromeda': 'M31', 'andromeda galaxy': 'M31'}
 
 LOCAL_TARGET_COORDS = {'m31': ('M31', 10.6847083, 41.26875)}
 
+
 def _dataframe_doy_to_datetime(df) -> 'pd.DatetimeIndex':
     import pandas as pd
     return pd.to_datetime(df.index.astype(str), format='%Y-%j.%f')
+
 
 def _resolve_target_name(target_name: str) -> dict:
     cleaned_name = ' '.join(str(target_name).strip().split())
@@ -610,12 +644,14 @@ def _resolve_target_name(target_name: str) -> dict:
     sky = SkyCoord.from_name(lookup_name).icrs
     return {'input_name': cleaned_name, 'lookup_name': lookup_name, 'coord': sky}
 
+
 def _target_name_display_label(resolved_target: dict) -> str:
     input_name = resolved_target['input_name']
     lookup_name = resolved_target['lookup_name']
     if input_name.casefold() == lookup_name.casefold():
         return input_name
     return f'{input_name} ({lookup_name})'
+
 
 def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, test_targets=None, grid_step_deg=10, start_time='2027-01-01', duration_days=365, sampling_days=1, good_angle_threshold=0.99, coordinate_system='equatorial'):
     """Launch the Mollweide picker plus cumulative Gantt + separation comparison.
@@ -931,6 +967,7 @@ def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, 
     display(plots_output)
     display(widgets.HBox([report_button, report_status], layout=widgets.Layout(margin='12px 0 0 0')))
     return {'fig_sky': fig_sky, 'ax_sky': ax_sky, 'status_label': status_label, 'target_name': target_name, 'name_button': name_button, 'name_status': name_status, 'manual_panel': manual_panel, 'manual_lon': manual_lon, 'manual_lat': manual_lat, 'manual_button': manual_button, 'manual_status': manual_status, 'plots_output': plots_output, 'report_button': report_button, 'report_status': report_status, 'selected_targets': selected_targets, 'selected_markers': selected_markers, 'selected_number_labels': selected_number_labels}
+
 
 def launch_interactive_sky_gantt_with_controls(grid_step_deg=10, start_time='2027-01-01', good_angle_threshold=0.99):
     """Wrap `launch_interactive_sky_gantt` with a coordinate-system toggle.
