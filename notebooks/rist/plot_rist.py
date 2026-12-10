@@ -13,7 +13,7 @@ from bokeh.application import Application
 from bokeh.application.handlers import FunctionHandler
 from bokeh.palettes import Sunset
 
-output_notebook()
+output_notebook(hide_banner=True)
 
 # To add or remove any parameter, edit the following functions:
 # lookup_grid, retrieve_grid_properties
