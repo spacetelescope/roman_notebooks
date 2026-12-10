@@ -5,7 +5,7 @@ If you are new to JupyterLab, the **Welcome Tour** provides a helpful orientatio
 
 To create a new notebook, open the **Launcher** by clicking the **+** button in the file browser or opening a new Launcher tab. The Launcher (see figure below) lets you create notebooks, open terminals, and access other tools available in your selected image.
 
-<img src="https://raw.githubusercontent.com/spacetelescope/roman\_notebooks/refs/heads/main/images/Launcher.png" alt="Launcher panel" width="400" />
+<img src="https://raw.githubusercontent.com/spacetelescope/roman_notebooks/refs/heads/main/images/Launcher.png" alt="Launcher panel" width="400" />
 
 When you open a notebook for the first time, you may also see the **Notebook Tour**, which introduces the basic features of notebook editing and execution.
 
