@@ -110,22 +110,17 @@ def format_summary(result: VisibilityResult, target_name: str | None=None) -> st
         lines.append(windows.to_string(index=False))
     return '\n'.join(lines)
 
-def check_cvz_status(df: pd.DataFrame, max_sep_deg: float=126.0, good_angle_threshold: float=0.99) -> tuple[bool, float, str]:
-    """Notebook CVZ heuristic: target is in CVZ if visible most of the year.
+def check_cvz_status(df: pd.DataFrame, good_angle_threshold: float=0.99) -> tuple[bool, float, str]:
+    """Classify annual visibility as CVZ using the configured threshold.
 
     Returns ``(is_cvz, visible_fraction, info_string)``. A target qualifies when
-    visibility fraction meets ``good_angle_threshold``, or when the Sun-target
-    separation is always strictly above ``max_sep_deg``.
+    its fraction of samples with valid Sun-target separation meets
+    ``good_angle_threshold``.
     """
     good = df['good_angles'].astype(bool).values
     vis_frac = float(np.mean(good))
-    separation = quantity_series_to_deg(df['separation'])
-    always_above_max = bool(np.all(separation > max_sep_deg))
-    mostly_good = vis_frac >= good_angle_threshold
-    is_cvz = always_above_max or mostly_good
-    if always_above_max:
-        info_str = f'IN CVZ: Sun-target separation always > {max_sep_deg} deg'
-    elif mostly_good:
+    is_cvz = vis_frac >= good_angle_threshold
+    if is_cvz:
         info_str = f'IN CVZ: Good visibility {vis_frac * 100:.1f}% of the year (>={good_angle_threshold * 100:.0f}%)'
     else:
         info_str = f'NOT in CVZ: Good visibility only {vis_frac * 100:.1f}% of the year'
@@ -677,7 +672,7 @@ def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, 
 
     def _run_parameter_rows():
         sampled_times = sampled_times_for_interval(start_time=start_time, duration_days=duration_days, sampling_days=sampling_days)
-        return [('Display coordinate system', coordinate_title), ('Input longitude label', lon_label), ('Input latitude label', lat_label), ('Interval start', sampled_times[0].isot), ('Interval end', sampled_times[-1].isot), ('Duration', f'{duration_days:g} days'), ('Sampling cadence', f'{sampling_days:g} day(s)'), ('Sample count', str(len(sampled_times))), ('All-sky grid step', f'{grid_step_deg:g} deg'), ('All-sky grid shape', f'{len(ra_grid)} longitude x {len(dec_grid)} latitude samples'), ('Allowed Sun-target separation', f'{SUN_ANGLE_MIN_DEG:g}-{SUN_ANGLE_MAX_DEG:g} deg'), ('CVZ visibility threshold', f'{good_angle_threshold * 100:.1f}%'), ('Visibility engine frame', 'ICRS target positions with ecliptic-frame roll geometry')]
+        return [('Display coordinate system', coordinate_title), ('Input longitude label', lon_label), ('Input latitude label', lat_label), ('Interval start', sampled_times[0].isot), ('Interval end (final sample)', sampled_times[-1].isot), ('Duration', f'{duration_days:g} days'), ('Sampling cadence', f'{sampling_days:g} day(s)'), ('Sample count', str(len(sampled_times))), ('All-sky grid step', f'{grid_step_deg:g} deg'), ('All-sky grid shape', f'{len(ra_grid)} longitude x {len(dec_grid)} latitude samples'), ('Allowed Sun-target separation', f'{SUN_ANGLE_MIN_DEG:g}-{SUN_ANGLE_MAX_DEG:g} deg'), ('CVZ evaluation interval', '365 days from interval start'), ('CVZ sampling cadence', '1 day'), ('CVZ visibility threshold', f'{good_angle_threshold * 100:.1f}%'), ('Visibility engine frame', 'ICRS target positions with ecliptic-frame roll geometry')]
 
     def _run_parameters_dataframe():
         import pandas as pd
@@ -696,7 +691,7 @@ def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, 
             gal_l = float(target_icrs.galactic.l.deg)
             gal_b = float(target_icrs.galactic.b.deg)
             (ecl_lon, ecl_lat) = display_lon_lat(target_icrs, 'ecliptic')
-            rows.append({'target_index': i, 'target': item['display_label'], 'input_system': item['coord_system'], f'{lon_label}_deg': item['coord_lon_deg'], f'{lat_label}_deg': item['coord_lat_deg'], 'ra_deg': item['ra_deg'], 'dec_deg': item['dec_deg'], 'galactic_l_deg': gal_l, 'galactic_b_deg': gal_b, 'ecliptic_lon_deg': ecl_lon, 'ecliptic_lat_deg': ecl_lat, 'visible_samples': item['visible_samples'], 'total_samples': item['total_samples'], 'visible_days': item['visible_days'], 'visible_fraction': item['vis_fraction'], 'window_count': item['window_count'], 'first_visible_date': _format_date(item['first_visible_date']), 'last_visible_date': _format_date(item['last_visible_date']), 'min_separation_deg': item['min_separation_deg'], 'max_separation_deg': item['max_separation_deg'], 'min_nominal_roll_deg': item['min_nominal_roll_deg'], 'max_nominal_roll_deg': item['max_nominal_roll_deg'], 'is_cvz': item['is_cvz']})
+            rows.append({'target_index': i, 'target': item['display_label'], 'input_system': item['coord_system'], f'{lon_label}_deg': item['coord_lon_deg'], f'{lat_label}_deg': item['coord_lat_deg'], 'ra_deg': item['ra_deg'], 'dec_deg': item['dec_deg'], 'galactic_l_deg': gal_l, 'galactic_b_deg': gal_b, 'ecliptic_lon_deg': ecl_lon, 'ecliptic_lat_deg': ecl_lat, 'visible_samples': item['visible_samples'], 'total_samples': item['total_samples'], 'visible_days': item['visible_days'], 'visible_fraction': item['vis_fraction'], 'annual_cvz_visibility_fraction': item['cvz_vis_fraction'], 'window_count': item['window_count'], 'first_visible_date': _format_date(item['first_visible_date']), 'last_visible_date': _format_date(item['last_visible_date']), 'min_separation_deg': item['min_separation_deg'], 'max_separation_deg': item['max_separation_deg'], 'min_nominal_roll_deg': item['min_nominal_roll_deg'], 'max_nominal_roll_deg': item['max_nominal_roll_deg'], 'is_cvz': item['is_cvz']})
         return pd.DataFrame(rows)
 
     def _target_rows_html():
@@ -708,8 +703,8 @@ def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, 
             gal_l = float(target_icrs.galactic.l.deg)
             gal_b = float(target_icrs.galactic.b.deg)
             (ecl_lon, ecl_lat) = display_lon_lat(target_icrs, 'ecliptic')
-            rows.append(f"<tr><td>{i}</td><td><span style='color:{item['color']}; font-weight: 700;'>{html.escape(item['display_label'])}</span></td><td>{html.escape(item['coord_system'])}</td><td>{item['coord_lon_deg']:.6f}</td><td>{item['coord_lat_deg']:.6f}</td><td>{item['ra_deg']:.6f}</td><td>{item['dec_deg']:.6f}</td><td>{gal_l:.6f}</td><td>{gal_b:.6f}</td><td>{ecl_lon:.6f}</td><td>{ecl_lat:.6f}</td><td>{item['visible_samples']}/{item['total_samples']}</td><td>{item['visible_days']:.3f}</td><td>{item['vis_fraction'] * 100:.1f}%</td><td>{item['window_count']}</td><td>{html.escape(_format_date(item['first_visible_date']))}</td><td>{html.escape(_format_date(item['last_visible_date']))}</td><td>{item['min_separation_deg']:.3f}</td><td>{item['max_separation_deg']:.3f}</td><td>{item['min_nominal_roll_deg']:.3f}</td><td>{item['max_nominal_roll_deg']:.3f}</td><td>{('Yes' if item['is_cvz'] else 'No')}</td></tr>")
-        return f"<div style='overflow-x:auto;'><table style='border-collapse: collapse; width: 100%;'><thead><tr><th>#</th><th>Input</th><th>Input system</th><th>{html.escape(lon_label)} deg</th><th>{html.escape(lat_label)} deg</th><th>RA deg</th><th>Dec deg</th><th>Galactic l deg</th><th>Galactic b deg</th><th>Ecliptic lon deg</th><th>Ecliptic lat deg</th><th>Visible samples</th><th>Visible days</th><th>Visible fraction</th><th>Window count</th><th>First visible date</th><th>Last visible date</th><th>Min sep deg</th><th>Max sep deg</th><th>Min nominal roll deg</th><th>Max nominal roll deg</th><th>CVZ flag</th></tr></thead><tbody>" + ''.join(rows) + '</tbody></table></div><style>th,td{border:1px solid #ddd;padding:6px;text-align:left;}th{background:#f4f6f8;}</style>'
+            rows.append(f"<tr><td>{i}</td><td><span style='color:{item['color']}; font-weight: 700;'>{html.escape(item['display_label'])}</span></td><td>{html.escape(item['coord_system'])}</td><td>{item['coord_lon_deg']:.6f}</td><td>{item['coord_lat_deg']:.6f}</td><td>{item['ra_deg']:.6f}</td><td>{item['dec_deg']:.6f}</td><td>{gal_l:.6f}</td><td>{gal_b:.6f}</td><td>{ecl_lon:.6f}</td><td>{ecl_lat:.6f}</td><td>{item['visible_samples']}/{item['total_samples']}</td><td>{item['visible_days']:.3f}</td><td>{item['vis_fraction'] * 100:.1f}%</td><td>{item['cvz_vis_fraction'] * 100:.1f}%</td><td>{item['window_count']}</td><td>{html.escape(_format_date(item['first_visible_date']))}</td><td>{html.escape(_format_date(item['last_visible_date']))}</td><td>{item['min_separation_deg']:.3f}</td><td>{item['max_separation_deg']:.3f}</td><td>{item['min_nominal_roll_deg']:.3f}</td><td>{item['max_nominal_roll_deg']:.3f}</td><td>{('Yes' if item['is_cvz'] else 'No')}</td></tr>")
+        return f"<div style='overflow-x:auto;'><table style='border-collapse: collapse; width: 100%;'><thead><tr><th>#</th><th>Input</th><th>Input system</th><th>{html.escape(lon_label)} deg</th><th>{html.escape(lat_label)} deg</th><th>RA deg</th><th>Dec deg</th><th>Galactic l deg</th><th>Galactic b deg</th><th>Ecliptic lon deg</th><th>Ecliptic lat deg</th><th>Visible samples</th><th>Visible days</th><th>Interval visibility fraction</th><th>Annual CVZ visibility fraction</th><th>Window count</th><th>First visible date</th><th>Last visible date</th><th>Min sep deg</th><th>Max sep deg</th><th>Min nominal roll deg</th><th>Max nominal roll deg</th><th>CVZ flag</th></tr></thead><tbody>" + ''.join(rows) + '</tbody></table></div><style>th,td{border:1px solid #ddd;padding:6px;text-align:left;}th{background:#f4f6f8;}</style>'
 
     def _observable_windows_dataframe():
         import pandas as pd
@@ -841,6 +836,8 @@ def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, 
             warnings.simplefilter('ignore', AstropyWarning)
             vis = VisibilityCalculator(tgt_click, report=False, fileout=None, interval_sampling_days=sampling_days, interval_start_time=t0, interval_duration_days=duration_days)
             vis.compute_and_display()
+            cvz_vis = VisibilityCalculator(tgt_click, report=False, fileout=None, interval_sampling_days=1.0, interval_start_time=t0, interval_duration_days=365.0)
+            cvz_vis.get_good_angles()
         radec_label = vis.df_results.index.levels[0][0]
         df_one = vis.df_results.xs(radec_label, level=0)
         good = df_one['good_angles'].astype(bool).values
@@ -854,19 +851,22 @@ def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, 
             first_visible_date = dates_vis[windows[0][0]]
             (last_window_start, last_window_length) = windows[-1]
             last_visible_date = dates_vis[last_window_start + last_window_length - 1]
-        (is_cvz, vis_fraction, _) = check_cvz_status(df_one, good_angle_threshold=good_angle_threshold)
+        vis_fraction = float(np.mean(good))
+        cvz_radec_label = cvz_vis.df_results.index.levels[0][0]
+        cvz_df = cvz_vis.df_results.xs(cvz_radec_label, level=0)
+        (is_cvz, cvz_vis_fraction, _) = check_cvz_status(cvz_df, good_angle_threshold=good_angle_threshold)
         target_number = len(selected_targets) + 1
         marker_color = target_color(target_number - 1)
         (marker,) = ax_sky.plot([map_lon_rad], [map_lat_rad], marker='x', linestyle='None', color=marker_color, markersize=15, markeredgewidth=3, zorder=10)
         number_label = ax_sky.text(map_lon_rad, map_lat_rad, f' {target_number}', color=marker_color, fontsize=10, fontweight='bold', ha='left', va='bottom', bbox=dict(facecolor='white', alpha=0.75, edgecolor='none', pad=1.5), zorder=11)
         selected_markers.append(marker)
         selected_number_labels.append(number_label)
-        item = dict(label=radec_label, display_label=display_label, coord_system=coordinate_system, coord_lon_deg=float(lon_deg), coord_lat_deg=float(lat_deg), ra_deg=float(tgt_click.icrs.ra.deg), dec_deg=float(tgt_click.icrs.dec.deg), dates=dates_vis, good=good, separation=separation, nominal_roll_deg=nominal_roll, table=df_one.copy(), total_samples=int(len(good)), visible_samples=int(np.sum(good)), visible_days=float(np.sum(good) * sampling_days), window_count=int(len(windows)), first_visible_date=first_visible_date, last_visible_date=last_visible_date, min_separation_deg=float(np.min(separation)), max_separation_deg=float(np.max(separation)), min_nominal_roll_deg=float(np.min(nominal_roll)), max_nominal_roll_deg=float(np.max(nominal_roll)), is_cvz=bool(is_cvz), vis_fraction=float(vis_fraction), color=marker_color)
+        item = dict(label=radec_label, display_label=display_label, coord_system=coordinate_system, coord_lon_deg=float(lon_deg), coord_lat_deg=float(lat_deg), ra_deg=float(tgt_click.icrs.ra.deg), dec_deg=float(tgt_click.icrs.dec.deg), dates=dates_vis, good=good, separation=separation, nominal_roll_deg=nominal_roll, table=df_one.copy(), total_samples=int(len(good)), visible_samples=int(np.sum(good)), visible_days=float(np.sum(good) * sampling_days), window_count=int(len(windows)), first_visible_date=first_visible_date, last_visible_date=last_visible_date, min_separation_deg=float(np.min(separation)), max_separation_deg=float(np.max(separation)), min_nominal_roll_deg=float(np.min(nominal_roll)), max_nominal_roll_deg=float(np.max(nominal_roll)), is_cvz=bool(is_cvz), vis_fraction=vis_fraction, cvz_vis_fraction=float(cvz_vis_fraction), color=marker_color)
         selected_targets.append(item)
         fig_sky.canvas.draw_idle()
         _render_latest_visibility(display_label, radec_label, item)
         _render_selected_gantt()
-        status_label.value = f"Selected {len(selected_targets)} target(s). Latest: {display_label} -- {radec_label} -- Vis: {vis_fraction * 100:.1f}% -- {('CVZ' if is_cvz else 'not CVZ')}"
+        status_label.value = f"Selected {len(selected_targets)} target(s). Latest: {display_label} -- {radec_label} -- Interval vis: {vis_fraction * 100:.1f}% -- Annual vis: {cvz_vis_fraction * 100:.1f}% -- {('CVZ' if is_cvz else 'not CVZ')}"
 
     def _compute_manual_target(_event=None):
         try:
@@ -932,12 +932,13 @@ def launch_interactive_sky_gantt(ra_grid=None, dec_grid=None, vis_frac_2d=None, 
     display(widgets.HBox([report_button, report_status], layout=widgets.Layout(margin='12px 0 0 0')))
     return {'fig_sky': fig_sky, 'ax_sky': ax_sky, 'status_label': status_label, 'target_name': target_name, 'name_button': name_button, 'name_status': name_status, 'manual_panel': manual_panel, 'manual_lon': manual_lon, 'manual_lat': manual_lat, 'manual_button': manual_button, 'manual_status': manual_status, 'plots_output': plots_output, 'report_button': report_button, 'report_status': report_status, 'selected_targets': selected_targets, 'selected_markers': selected_markers, 'selected_number_labels': selected_number_labels}
 
-def launch_interactive_sky_gantt_with_controls(grid_step_deg=10, start_time='2027-01-01', duration_days=365, sampling_days=1, good_angle_threshold=0.99):
+def launch_interactive_sky_gantt_with_controls(grid_step_deg=10, start_time='2027-01-01', good_angle_threshold=0.99):
     """Wrap `launch_interactive_sky_gantt` with a coordinate-system toggle.
 
     Click *Launch / Refresh* after changing the coordinate system. The frame
     controls the map axes and the per-target display coordinates; the
-    underlying Roman visibility math always runs in ICRS.
+    underlying Roman visibility math always runs in ICRS over 365 days with
+    daily sampling.
     """
     coordinate_selector = widgets.ToggleButtons(options=[('Equatorial (RA/Dec)', 'equatorial'), ('Galactic (l/b)', 'galactic'), ('Ecliptic (lon/lat)', 'ecliptic')], value='equatorial', description='Coords:', button_style='')
     launch_button = widgets.Button(description='Launch / Refresh', button_style='primary', tooltip='Create the visibility map with the selected coordinate system.')
@@ -951,7 +952,7 @@ def launch_interactive_sky_gantt_with_controls(grid_step_deg=10, start_time='202
             if previous_viewer is not None:
                 plt.close(previous_viewer['fig_sky'])
             print(f'Preparing {coordinate_selector.value} all-sky map...')
-            state['viewer'] = launch_interactive_sky_gantt(grid_step_deg=grid_step_deg, start_time=start_time, duration_days=duration_days, sampling_days=sampling_days, good_angle_threshold=good_angle_threshold, coordinate_system=coordinate_selector.value)
+            state['viewer'] = launch_interactive_sky_gantt(grid_step_deg=grid_step_deg, start_time=start_time, duration_days=365, sampling_days=1, good_angle_threshold=good_angle_threshold, coordinate_system=coordinate_selector.value)
     coordinate_selector.observe(_launch, names='value')
     launch_button.on_click(_launch)
     display(widgets.VBox([widgets.HBox([coordinate_selector, launch_button]), output]))
