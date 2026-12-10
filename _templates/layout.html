@@ -1,0 +1,9 @@
+{% extends "!layout.html" %}
+
+{% block docs_navbar %}
+{%- if theme_navbar_start or theme_navbar_center or theme_navbar_end or theme_navbar_persistent %}
+<header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none" role="banner">
+  {%- include "sections/header.html" %}
+</header>
+{%- endif %}
+{% endblock docs_navbar %}
