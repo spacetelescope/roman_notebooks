@@ -1,0 +1,4 @@
+{% autoescape false %}
+{% set sidebar %}{% include "!components/sbt-sidebar-nav.html" %}{% endset %}
+{{ sidebar | replace('<summary><span class="toctree-toggle"', '<summary aria-label="Toggle navigation subsections"><span class="toctree-toggle"') | safe }}
+{% endautoescape %}
