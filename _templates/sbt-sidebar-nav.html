@@ -1,0 +1,17 @@
+{%- set navigation = generate_toctree_html(
+    startdepth=0,
+    kind="sidebar",
+    maxdepth=theme_max_navbar_depth|int,
+    collapse=theme_collapse_navbar|tobool,
+    includehidden=True,
+    titles_only=True,
+    show_nav_level=theme_show_navbar_depth|int) -%}
+{%- if navigation -%}
+    {%- for summary in navigation.select("li.has-children > details > summary") -%}
+        {%- set link = summary.parent.parent.select_one(":scope > a.reference") -%}
+        {%- if link and link.get_text(strip=True) and not summary.get_text(strip=True) and not summary.get("aria-label") and not summary.get("aria-labelledby") and not summary.get("title") -%}
+            {%- set _ = summary.attrs.update({"aria-label": _("Toggle navigation for %(title)s") % {"title": link.get_text(" ", strip=True)}}) -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endif -%}
+{% include "!components/sbt-sidebar-nav.html" %}
