@@ -49,3 +49,19 @@ html:
   google_analytics_id:
   use_issues_button: true
   use_repository_button: true
+
+sphinx:
+  config:
+    html_theme_options:
+      extra_footer: |
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          document.querySelectorAll(".bd-sidebar-primary li.has-children > a.reference + details > summary").forEach((summary) => {
+            const title = summary.parentElement.previousElementSibling.textContent.trim();
+            if (title && !summary.textContent.trim() && !summary.hasAttribute("aria-label") &&
+                !summary.hasAttribute("aria-labelledby") && !summary.hasAttribute("title")) {
+              summary.setAttribute("aria-label", `Toggle navigation for ${title}`);
+            }
+          });
+        });
+        </script>
