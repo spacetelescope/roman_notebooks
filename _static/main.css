@@ -5,6 +5,11 @@ table {
   overflow-x: scroll;
 }
 
+html:not([data-theme]) table a.reference.internal:not(:hover),
+html[data-theme="light"] table a.reference.internal:not(:hover) {
+  color: #0755bd;
+}
+
 
 div[class^='highlight'] pre {
     display: block;
