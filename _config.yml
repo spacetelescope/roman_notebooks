@@ -49,3 +49,8 @@ html:
   google_analytics_id:
   use_issues_button: true
   use_repository_button: true
+
+sphinx:
+  config:
+    html_theme_options:
+      show_navbar_depth: 0
