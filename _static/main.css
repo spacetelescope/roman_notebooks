@@ -5,6 +5,9 @@ table {
   overflow-x: scroll;
 }
 
+.alert-warning a {
+  color: #0b51b7;
+}
 
 div[class^='highlight'] pre {
     display: block;
