@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Roman Research Nexus Catalog Database access &#8212; STScI Roman Notebooks</title>
+    <title>Roman Research Nexus Catalog Database Access &#8212; STScI Roman Notebooks</title>
   
   
   
@@ -171,7 +171,7 @@
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../aperture_photometry/aperture_photometry.html">Aperture Photometry</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../background_visualization_tool/RBVT.html">The Roman Background Visualization Tool (RBVT)</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Roman Research Nexus Catalog Database access</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Roman Research Nexus Catalog Database Access</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ccs_simulations/ccs_simulations.html">Core Community Survey Simulations</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../crds_reference_files/README.html">CRDS Reference Files</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/crds_reference_files.html">Understanding CRDS and How to Select Calibration Reference Files</a></li>
@@ -424,7 +424,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Roman Research Nexus Catalog Database access</h1>
+    <h1>Roman Research Nexus Catalog Database Access</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -443,7 +443,8 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-roman-catalogs">Accessing Roman Catalogs</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obtaining-information-about-roman-catalogs">Obtaining information about Roman Catalogs</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-roman-catalogs-using-astroquery">Querying Roman Catalogs using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-roman-catalogs-using-mast-s-tap-service-using-pyvo">Querying Roman Catalogs using MAST’s TAP service using <code class="docutils literal notranslate"><span class="pre">pyvo</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-roman-catalogs-using-mast-s-tap-service-with-pyvo">Querying Roman Catalogs Using MAST’s TAP Service with <code class="docutils literal notranslate"><span class="pre">pyvo</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-querying-observations-of-stars-in-the-lmc-using-astroquery">Example 2: Querying observations of stars in the LMC using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a><ul class="nav section-nav flex-column">
@@ -465,23 +466,24 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="roman-research-nexus-catalog-database-access">
-<h1>Roman Research Nexus Catalog Database access<a class="headerlink" href="#roman-research-nexus-catalog-database-access" title="Link to this heading">#</a></h1>
+  <p><a id="top"></a></p>
+<section id="roman-research-nexus-catalog-database-access">
+<h1>Roman Research Nexus Catalog Database Access<a class="headerlink" href="#roman-research-nexus-catalog-database-access" title="Link to this heading">#</a></h1>
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
-<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+<p>To run this notebook, please select the “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory or to a new folder within your home (e.g., <span style="font-variant:small-caps;">File &gt; Save Notebook As &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>This notebook demonstrates how to access and query Roman catalogs held at the <a class="reference external" href="https://archive.stsci.edu/">Mikulski Archive for Space Telescopes (MAST)</a>, through (1) <a class="reference external" href="https://astroquery.readthedocs.io/en/latest/index.html">astroquery</a> as well as (2) advanced query patterns using <a class="reference external" href="http://www.ivoa.net/documents/latest/ADQL.html">Astronomical Data Query Language (ADQL)</a> queries via a <a class="reference external" href="http://www.ivoa.net/documents/TAP/">Table Access Protocol (TAP)</a> service at MAST.</p>
 <p>MAST will provide access to a range of Roman catalog products
-(such as <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products#WFIDataLevelsandProducts-Level4">multiband photometric source catalogs</a> as detected from WFI imaging;
+(such as <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products#WFIDataLevelsandProducts-Level4">multiband photometric source catalogs</a> as detected from Wide Field Instrument (WFI) imaging;
 <a class="reference external" href="https://roman-docs.ipac.caltech.edu/data-handbook/roman-wfi-data-pipelines/roman-wide-field-spectroscopy-pipelines/science-data-pipelines">spectral catalogs</a> derived from WFI grism and prism spectroscopy;
 <a class="reference external" href="https://roman-docs.ipac.caltech.edu/data-handbook/roman-wfi-data-pipelines/galactic-bulge-survey-pipelines#GalacticBulgeSurveyPipelines-SummaryofDataProducts">microlensing event variability and light curve catalogs</a>;
-and <a class="reference external" href="https://assets.science.nasa.gov/content/dam/science/missions/rst/science/Roman_PIT_Data_Products_User_Documentation_18feb2026.pdf">Project Infrastructure team created catalogs</a>).
-This notebook demonstrates methods of querying these catalogs from MAST databases, enabling efficient filtering and sample selection across both spatial location and miriad other properties.</p>
+and <a class="reference external" href="https://assets.science.nasa.gov/content/dam/science/missions/rst/science/Roman_PIT_Data_Products_User_Documentation_18feb2026.pdf">Project Infrastructure team-created catalogs</a>).
+This notebook demonstrates methods of querying these catalogs from MAST databases, enabling efficient filtering and sample selection across both spatial location and myriad other properties.</p>
 <section id="defining-terms">
 <h3>Defining terms<a class="headerlink" href="#defining-terms" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -489,14 +491,20 @@ This notebook demonstrates methods of querying these catalogs from MAST database
 <li><p><a class="reference external" href="http://www.ivoa.net/documents/latest/ADQL.html"><em>ADQL</em></a>: Astronomical Data Query Language, a SQL-like programming language that includes functionality for spatial searches.</p></li>
 <li><p><a class="reference external" href="http://www.ivoa.net/documents/TAP/"><em>TAP</em></a>: Table Access Protocol, an International Virtual Observatory standard for providing programmatic access to catalogs.</p></li>
 </ul>
-</section>
+<div class="alert alert-warning" style="margin-top: 1.5rem; color:black;">
+<b><i>Note:</i></b> As Roman catalog data will not be available via MAST database access methods until the first Roman catalog data release (anticipated 2027), this notebook currently uses <b>non-Roman catalogs as stand-ins</b>:
+<ol class="arabic simple">
+<li><p>First, queries of PanSTARRS DR2 data near NGC 6535 demonstrate astroquery and TAP catalog access methods that will be available for Roman catalogs.</p></li>
+<li><p>A second example uses astroquery to retrieve Gaia observations of stars in the LMC, centered on the same coordinates used in the next workflow step (<a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a>; showing how to search for and stream file-based Roman products).</p></li>
+</ol>
+</div></section>
 </section>
 <hr class="docutils" />
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
 <p>Here we import the required packages for our catalog database access examples including:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://astroquery.readthedocs.io/en/latest/mast/mast_catalog.html"><em>astroquery.mast Catalogs</em></a> for accessing and querying Roman catalogs</p></li>
+<li><p><a class="reference external" href="https://astroquery.readthedocs.io/en/latest/mast/mast_catalog.html"><em>astroquery.mast Catalogs</em></a> for demonstrating access methods that will be available for Roman catalogs</p></li>
 <li><p><a class="reference external" href="https://pyvo.readthedocs.io/"><em>pyvo</em></a> for accessing and querying catalogs via MAST’s TAP service (Table Access Protocol)</p></li>
 <li><p><a class="reference external" href="https://docs.astropy.org/en/stable/coordinates/skycoord.html"><em>astropy.coordinates SkyCoord</em></a> for defining sky coordinates</p></li>
 <li><p><a class="reference external" href="https://docs.astropy.org/en/stable/units/index.html"><em>astropy.units</em></a> to specify angular units</p></li>
@@ -521,14 +529,14 @@ This notebook demonstrates methods of querying these catalogs from MAST database
 <hr class="docutils" />
 <section id="accessing-roman-catalogs">
 <h2>Accessing Roman Catalogs<a class="headerlink" href="#accessing-roman-catalogs" title="Link to this heading">#</a></h2>
-<p>In this section, we will demonstrate how to obtain information about the catalog schemas (covering descriptions of tables, as well as column units, datatypes, and descriptions), and then methods of connecting to and querying Roman catalogs.</p>
+<p>In this section, we will demonstrate how to obtain information about the catalog schemas (covering descriptions of tables, as well as column units, datatypes, and column descriptions), and then methods of connecting to and querying Roman catalogs.</p>
 <section id="obtaining-information-about-roman-catalogs">
 <h3>Obtaining information about Roman Catalogs<a class="headerlink" href="#obtaining-information-about-roman-catalogs" title="Link to this heading">#</a></h3>
 <p>Roman catalogs are <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products#WFIDataLevelsandProducts-Level4-ExtractedDataLevel4">Level 4 (L4) extracted products</a>, and are produced by multiple Roman data pipelines. For full details about the data processing and detailed contents of Roman catalogs, please see <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines">RDox</a>.</p>
 <p>Users can also search and explore information about Roman catalogs using <strong>MAST’s <a href="https://mast.stsci.edu/schema_browser">Catalog Schema Browser</a></strong>. The schema browser provides searchable listings of column names, units, and descriptions for a number of catalogs available at MAST. As Roman catalogs become available, their schemas will be made available through this Schema Browser.</p>
-<p>The MAST Catalog Schema Browser is <strong>integrated into RRN</strong>, and can be launched from the JupyterLab Launcher:</p>
+<p>The MAST Catalog Schema Browser is <strong>integrated into the Roman Research Nexus (RRN)</strong> and can be launched from the JupyterLab Launcher:</p>
 <p><em>Open the Launcher from the JupyterLab menu using <strong>File -&gt; New Launcher</strong>.</em></p>
-<a class="reference internal image-reference" href="https://raw.githubusercontent.com/spacetelescope/roman_notebooks/refs/heads/main/images/Launcher_SB.jpg"><img alt="Launcher panel" src="https://raw.githubusercontent.com/spacetelescope/roman_notebooks/refs/heads/main/images/Launcher_SB.jpg" style="width: 300px;" />
+<a class="reference internal image-reference" href="images/Launcher_SB.jpg"><img alt="JupyterLab Launcher showing the Catalog Schema Browser tile" src="images/Launcher_SB.jpg" style="width: 300px;" />
 </a>
 <br>
 In the future, user-contributed catalogs (L5) are anticipated to be made available through similar methods; these will be documented separately.</section>
@@ -540,11 +548,11 @@ This PanSTARRS example provides an overview of the access methods that will be a
 <p>In addition to a cone search, we will also filter to select only bright, blue stars.
 The specific selection criteria we will apply are:</p>
 <ul class="simple">
-<li><p>Located within 1.5 arcminutes of the NGC 6535</p></li>
+<li><p>Located within 1.5 arcminutes of NGC 6535</p></li>
 <li><p>Are point sources (not extended objects)</p></li>
 <li><p>Detected flux in the $g$, $i$, $y$ bands (quality cuts)</p></li>
-<li><p>Have $i$ band magnitudes brighter than 18</p></li>
-<li><p>Have $g-y$ colors less than 0.8  (the bluest, reddest filters for PanSTARRS)</p></li>
+<li><p>Have $i$-band magnitudes brighter than 18</p></li>
+<li><p>Have $g-y$ color less than 0.8  (the bluest, reddest filters for PanSTARRS)</p></li>
 </ul>
 <p>Though the specifics of the PanSTARRS and forthcoming Roman catalogs differ (in terms of filters, specific columns stemming from different processing pipelines, etc.), similar queries combining spatial, point vs. resolved source, and multiband color/magnitude criteria will be possible with Roman WFI multiband catalogs.</p>
 <p>Based on documentation about PanSTARRS catalogs — the <a class="reference external" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812351/PS1+Source+extraction+and+catalogs">PanSTARRS DR2 catalogs documentation</a> (and the <a class="reference external" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/442401036/PS1+Migration+guide+from+legacy+TAP+CASJobs+to+TAP+on+Postgres">migration guide for MAST’s new catalog backend</a>), the <code class="docutils literal notranslate"><span class="pre">astroquery.mast</span></code> PanSTARRS <a class="reference external" href="https://catalogs.mast.stsci.edu/docs/panstarrs.html">catalog information</a>, and the <a class="reference external" href="https://mast.stsci.edu/schema_browser/#/ps1_dr2/mean_object">MAST Catalog Schema Browser</a> —
@@ -556,9 +564,9 @@ we will use the <code class="docutils literal notranslate"><span class="pre">mea
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Resolve the position of NGC 6535</span>
 
 <span class="c1"># To retrieve from CDS use</span>
-<span class="c1"># c0 = SkyCoord.from_name("NGC 6535") </span>
+<span class="c1"># c0 = SkyCoord.from_name("NGC 6535")</span>
 <span class="c1"># or directly specify the coordinates</span>
-<span class="n">c0</span> <span class="o">=</span> <span class="n">SkyCoord</span><span class="p">(</span><span class="n">ra</span><span class="o">=</span><span class="mf">270.960458</span><span class="o">*</span><span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">,</span> <span class="n">dec</span><span class="o">=-</span><span class="mf">0.297639</span><span class="o">*</span><span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s1">'icrs'</span><span class="p">)</span>
+<span class="n">c0</span> <span class="o">=</span> <span class="n">SkyCoord</span><span class="p">(</span><span class="n">ra</span><span class="o">=</span><span class="mf">270.960458</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">,</span> <span class="n">dec</span><span class="o">=-</span><span class="mf">0.297639</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s1">'icrs'</span><span class="p">)</span>
 <span class="n">c0</span>
 </pre></div>
 </div>
@@ -572,19 +580,19 @@ we will use the <code class="docutils literal notranslate"><span class="pre">mea
 </div>
 <p>We then extract photometric and position data (by selecting specific columns to return) for all objects
 in the <code class="docutils literal notranslate"><span class="pre">mean_object</span></code> catalog that are within a 1.5 arcminute radius around NGC 6535.
-We also include constraints to limit the results to only objects with measured magnitudes for <code class="docutils literal notranslate"><span class="pre">gmeanpsfmag</span></code>, <code class="docutils literal notranslate"><span class="pre">imeanpsfmag</span></code>, <code class="docutils literal notranslate"><span class="pre">ymeanpsfmag</span></code>, <code class="docutils literal notranslate"><span class="pre">imeankronmag</span></code>.</p>
+We also include constraints to limit the results to only objects with measured magnitudes for <code class="docutils literal notranslate"><span class="pre">gmeanpsfmag</span></code>, <code class="docutils literal notranslate"><span class="pre">imeanpsfmag</span></code>, <code class="docutils literal notranslate"><span class="pre">ymeanpsfmag</span></code>, and <code class="docutils literal notranslate"><span class="pre">imeankronmag</span></code>.</p>
 <p>Next we apply post-processing constraints to refine our sample.</p>
 <p>As we are interested only in stars, we compare the Kron and PSF magnitudes in the $i$ band. Stars (point sources) typically have <code class="docutils literal notranslate"><span class="pre">imeanpsfmag-imeankronmag</span> <span class="pre">&lt;=</span> <span class="pre">0.05</span></code> (as shown in the <a class="reference external" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812369/How+to+separate+stars+and+galaxies#Howtoseparatestarsandgalaxies-PSF-Kron">PanSTARRS documentation</a>).</p>
 <p>Lastly, we apply the color and magnitude cuts, and then display the table with our final sample.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Query MAST for matching observations in </span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Query MAST for matching observations in</span>
 <span class="c1"># the PanSTARRS DR2 Mean catalog</span>
 <span class="n">results_aq</span> <span class="o">=</span> <span class="n">Catalogs</span><span class="o">.</span><span class="n">query_criteria</span><span class="p">(</span>
     <span class="n">collection</span><span class="o">=</span><span class="s2">"ps1_dr2"</span><span class="p">,</span>
     <span class="n">catalog</span><span class="o">=</span><span class="s2">"mean_object"</span><span class="p">,</span>
     <span class="n">coordinates</span><span class="o">=</span><span class="n">c0</span><span class="p">,</span>
-    <span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="o">*</span><span class="n">u</span><span class="o">.</span><span class="n">arcmin</span><span class="p">,</span>
+    <span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">arcmin</span><span class="p">,</span>
     <span class="n">select_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"objid"</span><span class="p">,</span> <span class="s2">"ramean"</span><span class="p">,</span> <span class="s2">"decmean"</span><span class="p">,</span>
                  <span class="s2">"gmeanpsfmag"</span><span class="p">,</span> <span class="s2">"imeanpsfmag"</span><span class="p">,</span> <span class="s2">"ymeanpsfmag"</span><span class="p">,</span>
                  <span class="s2">"imeankronmag"</span><span class="p">],</span>    <span class="c1"># List of columns to return</span>
@@ -602,11 +610,11 @@ We also include constraints to limit the results to only objects with measured m
 <span class="p">]</span>
 
 <span class="c1"># 2. Apply color, magnitude cuts</span>
-<span class="c1"># Copy original catalog for reference:</span>
+<span class="c1"># Preserve the full stellar sample before the color and magnitude cuts:</span>
 <span class="n">results_aq_all</span> <span class="o">=</span> <span class="n">results_aq</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">results_aq</span> <span class="o">=</span> <span class="n">results_aq</span><span class="p">[</span>
-    <span class="p">((</span><span class="n">results_aq</span><span class="p">[</span><span class="s1">'gmeanpsfmag'</span><span class="p">]</span> <span class="o">-</span> <span class="n">results_aq</span><span class="p">[</span><span class="s1">'ymeanpsfmag'</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">0.8</span><span class="p">)</span> 
-    <span class="o">&amp;</span> <span class="p">(</span><span class="n">results_aq</span><span class="p">[</span><span class="s1">'imeanpsfmag'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">)</span>
+    <span class="p">((</span><span class="n">results_aq</span><span class="p">[</span><span class="s1">'gmeanpsfmag'</span><span class="p">]</span> <span class="o">-</span> <span class="n">results_aq</span><span class="p">[</span><span class="s1">'ymeanpsfmag'</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">0.8</span><span class="p">)</span> <span class="o">&amp;</span>
+    <span class="p">(</span><span class="n">results_aq</span><span class="p">[</span><span class="s1">'imeanpsfmag'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">)</span>
 <span class="p">]</span>
 
 <span class="c1"># Final sample selection</span>
@@ -616,24 +624,24 @@ We also include constraints to limit the results to only objects with measured m
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=11</i>
-<table id="table139273650344000" class="table-striped table-bordered table-condensed">
+<table id="table124661766262128" class="table-striped table-bordered table-condensed">
 <thead><tr><th>objid</th><th>ramean</th><th>decmean</th><th>gmeanpsfmag</th><th>imeanpsfmag</th><th>ymeanpsfmag</th><th>imeankronmag</th></tr></thead>
 <thead><tr><th></th><th>deg</th><th>deg</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
-<tr><td>107632709534144766</td><td>270.95338546879503</td><td>-0.3047455642018009</td><td>17.0765</td><td>16.7683</td><td>16.6352</td><td>16.7509</td></tr>
+<tr><td>107642709657944948</td><td>270.9657688899816</td><td>-0.29625281205122417</td><td>16.4413</td><td>16.2274</td><td>16.0394</td><td>16.186</td></tr>
 <tr><td>107662709570245695</td><td>270.9569986424153</td><td>-0.2789625156917366</td><td>16.862</td><td>16.693</td><td>16.6112</td><td>16.7813</td></tr>
 <tr><td>107662709583301962</td><td>270.9583027798802</td><td>-0.28207893918943006</td><td>17.1175</td><td>16.99</td><td>16.9489</td><td>17.0684</td></tr>
-<tr><td>107642709657944948</td><td>270.9657688899816</td><td>-0.29625281205122417</td><td>16.4413</td><td>16.2274</td><td>16.0394</td><td>16.186</td></tr>
+<tr><td>107642709703759594</td><td>270.9703642717264</td><td>-0.2923859347624948</td><td>16.6545</td><td>16.4703</td><td>16.3595</td><td>16.4361</td></tr>
+<tr><td>107652709505976571</td><td>270.95056941908393</td><td>-0.2865710588205479</td><td>16.3664</td><td>16.1027</td><td>15.9214</td><td>16.1581</td></tr>
 <tr><td>107632709733451952</td><td>270.97331765199516</td><td>-0.3070894397722286</td><td>16.9254</td><td>16.7628</td><td>16.7023</td><td>16.8846</td></tr>
 <tr><td>107622709526829524</td><td>270.9526486988225</td><td>-0.30911800835201964</td><td>16.4645</td><td>16.1943</td><td>16.0325</td><td>16.2402</td></tr>
-<tr><td>107642709674579676</td><td>270.9674327466154</td><td>-0.29231323509207785</td><td>16.257</td><td>16.0153</td><td>15.8565</td><td>16.0009</td></tr>
+<tr><td>107632709534144766</td><td>270.95338546879503</td><td>-0.3047455642018009</td><td>17.0765</td><td>16.7683</td><td>16.6352</td><td>16.7509</td></tr>
 <tr><td>107622709573665384</td><td>270.957335353332</td><td>-0.3125668951948708</td><td>17.4472</td><td>17.3332</td><td>17.3366</td><td>17.4682</td></tr>
-<tr><td>107642709703759594</td><td>270.9703642717264</td><td>-0.2923859347624948</td><td>16.6545</td><td>16.4703</td><td>16.3595</td><td>16.4361</td></tr>
+<tr><td>107642709674579676</td><td>270.9674327466154</td><td>-0.29231323509207785</td><td>16.257</td><td>16.0153</td><td>15.8565</td><td>16.0009</td></tr>
 <tr><td>107642709539600777</td><td>270.95393138778394</td><td>-0.2997383831209724</td><td>16.1058</td><td>15.7425</td><td>15.53</td><td>15.7387</td></tr>
-<tr><td>107652709505976571</td><td>270.95056941908393</td><td>-0.2865710588205479</td><td>16.3664</td><td>16.1027</td><td>15.9214</td><td>16.1581</td></tr>
 </table></div></div></div>
 </div>
-<p>We visualize our results by plotting a $g-y$ vs $i$ color-magnitude diagram.</p>
+<p>We visualize our results by plotting $i$ magnitude versus $g-y$ color in a color-magnitude diagram.</p>
 <p>The selected bright, blue stars are shown as large red points, while all stars within 1.5 arcminutes of NGC 6535 are shown in gray for comparison.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -642,24 +650,25 @@ We also include constraints to limit the results to only objects with measured m
 
 <span class="c1"># Stars meeting the color/magnitude cuts</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
-    <span class="n">results_aq</span><span class="p">[</span><span class="s1">'gmeanpsfmag'</span><span class="p">]</span><span class="o">-</span><span class="n">results_aq</span><span class="p">[</span><span class="s1">'ymeanpsfmag'</span><span class="p">],</span>
-    <span class="n">results_aq</span><span class="p">[</span><span class="s1">'imeanpsfmag'</span><span class="p">],</span> 
+    <span class="n">results_aq</span><span class="p">[</span><span class="s1">'gmeanpsfmag'</span><span class="p">]</span> <span class="o">-</span> <span class="n">results_aq</span><span class="p">[</span><span class="s1">'ymeanpsfmag'</span><span class="p">],</span>
+    <span class="n">results_aq</span><span class="p">[</span><span class="s1">'imeanpsfmag'</span><span class="p">],</span>
     <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span>
     <span class="n">label</span><span class="o">=</span><span class="s1">'Bright blue stars'</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># Plot the full set of stars for comparison</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
-    <span class="n">results_aq_all</span><span class="p">[</span><span class="s1">'gmeanpsfmag'</span><span class="p">]</span><span class="o">-</span><span class="n">results_aq_all</span><span class="p">[</span><span class="s1">'ymeanpsfmag'</span><span class="p">],</span>
-    <span class="n">results_aq_all</span><span class="p">[</span><span class="s1">'imeanpsfmag'</span><span class="p">],</span> 
+    <span class="n">results_aq_all</span><span class="p">[</span><span class="s1">'gmeanpsfmag'</span><span class="p">]</span> <span class="o">-</span> <span class="n">results_aq_all</span><span class="p">[</span><span class="s1">'ymeanpsfmag'</span><span class="p">],</span>
+    <span class="n">results_aq_all</span><span class="p">[</span><span class="s1">'imeanpsfmag'</span><span class="p">],</span>
     <span class="n">s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">,</span>
     <span class="n">label</span><span class="o">=</span><span class="s1">'All stars in region'</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"g-y, PSF Mag"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"i, PSF Mag"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Bright Blue Stars Near NGC 6535"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"$g-y$ PSF color (mag)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"$i$-band PSF magnitude"</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>    <span class="c1"># Invert for correct magnitude order</span>
 </pre></div>
@@ -669,20 +678,20 @@ We also include constraints to limit the results to only objects with measured m
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(21.140229082107545, 12.911569738388062)
 </pre></div>
 </div>
-<img alt="../../_images/1f3a5c6c65f7329be4ee8b2069a600fc3a3b1bd912292b3d86dc0ede367956b5.png" src="../../_images/1f3a5c6c65f7329be4ee8b2069a600fc3a3b1bd912292b3d86dc0ede367956b5.png" />
+<img alt="../../_images/de699d641818f90cc1c4b83411903ec26fcecd6c23b7be48c4d308cebabb18bb.png" src="../../_images/de699d641818f90cc1c4b83411903ec26fcecd6c23b7be48c4d308cebabb18bb.png" />
 </div>
 </div>
 </section>
-<section id="querying-roman-catalogs-using-mast-s-tap-service-using-pyvo">
-<h3>Querying Roman Catalogs using MAST’s TAP service using <code class="docutils literal notranslate"><span class="pre">pyvo</span></code><a class="headerlink" href="#querying-roman-catalogs-using-mast-s-tap-service-using-pyvo" title="Link to this heading">#</a></h3>
-<p>It is also possible to access Roman catalogs via a TAP service at MAST, by submitting queries written in <a class="reference external" href="http://www.ivoa.net/documents/latest/ADQL.html">ADQL</a>. A benefit of constructing queries in the SQL-like language ADQL is that we can specify advanced query patterns, such as comparison constraints and derived constraints (i.e., as needed to apply the star/resolved and color criteria in this example), directly in the query. This makes it possible get the sample of interest in one query, avoiding a two step process where we load a larger sample into memory and then perform final cuts in our notebook.</p>
+<section id="querying-roman-catalogs-using-mast-s-tap-service-with-pyvo">
+<h3>Querying Roman Catalogs Using MAST’s TAP Service with <code class="docutils literal notranslate"><span class="pre">pyvo</span></code><a class="headerlink" href="#querying-roman-catalogs-using-mast-s-tap-service-with-pyvo" title="Link to this heading">#</a></h3>
+<p>It is also possible to access Roman catalogs via a TAP service at MAST, by submitting queries written in <a class="reference external" href="http://www.ivoa.net/documents/latest/ADQL.html">ADQL</a>. A benefit of constructing queries in the SQL-like language ADQL is that we can specify advanced query patterns, such as comparison constraints and derived constraints (i.e., as needed to apply the star/resolved and color criteria in this example), directly in the query. This makes it possible to get the sample of interest in one query, avoiding a two-step process where we load a larger sample into memory and then perform final cuts in our notebook.</p>
 <p>For this second demonstration, we will apply the same selection criteria as above to select bright, blue stars near NGC 6535 from the PanSTARRS DR2 catalog.</p>
 <p>First, we connect to the MAST PanSTARRS DR2 TAP service.</p>
 <p><em>(Note: A full list of MAST TAP services is available via <a class="reference external" href="https://mast.stsci.edu/vo-tap/">https://mast.stsci.edu/vo-tap/</a>.)</em></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use `pyvo` to connect to the MAST PanSTARRS TAP service:</span>
-<span class="n">TAP_service</span> <span class="o">=</span> <span class="n">vo</span><span class="o">.</span><span class="n">dal</span><span class="o">.</span><span class="n">TAPService</span><span class="p">(</span>
+<span class="n">tap_service</span> <span class="o">=</span> <span class="n">vo</span><span class="o">.</span><span class="n">dal</span><span class="o">.</span><span class="n">TAPService</span><span class="p">(</span>
     <span class="s2">"https://mast.stsci.edu/vo-tap/api/v0.1/mast_catalogs/"</span>
 <span class="p">)</span>
 </pre></div>
@@ -691,7 +700,7 @@ We also include constraints to limit the results to only objects with measured m
 </div>
 <p>Again, we will access the mean object catalog (<code class="docutils literal notranslate"><span class="pre">mean_object</span></code> here; see the <a class="reference external" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812351/PS1+Source+extraction+and+catalogs">PanSTARRS DR2 catalogs documentation</a>, the <a class="reference external" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/442401036/PS1+Migration+guide+from+legacy+TAP+CASJobs+to+TAP+on+Postgres">migration guide for MAST’s new catalog backend</a> and <a class="reference external" href="https://mast.stsci.edu/schema_browser/#/ps1_dr2/mean_object">MAST Catalog Schema Browser</a>), which contains all the columns we will need.</p>
 <p><em>Note:</em> As a reference when constructing queries, an overview description of methods, capabilities, and maximum result set sizes is available via:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">TAP_service</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tap_service</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>We now construct our query, including the color/magnitude constraints and
@@ -710,30 +719,33 @@ This includes:</p>
 <p><em>(Note: This MAST PanSTARRS TAP service, and the Roman catalog TAP service, are case-insensitive for column names.)</em></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Query MAST for matching observations in </span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Query MAST for matching observations in</span>
 <span class="c1"># the PanSTARRS DR2 mean catalog</span>
 
 <span class="c1"># Note: ADQL comments are preceded by "--"</span>
 <span class="n">adql_query</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
-<span class="s2">SELECT objid, ramean, decmean, </span>
-<span class="s2">    gmeanpsfmag, imeanpsfmag, ymeanpsfmag, </span>
+<span class="s2">SELECT objid, ramean, decmean,</span>
+<span class="s2">    gmeanpsfmag, imeanpsfmag, ymeanpsfmag,</span>
 <span class="s2">    imeankronmag</span>
 <span class="s2">FROM mean_object</span>
 <span class="s2">WHERE CONTAINS(</span>
 <span class="s2">    POINT('ICRS', ramean, decmean),</span>
-<span class="s2">    CIRCLE('ICRS',</span><span class="si">{</span><span class="n">c0</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">deg</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">c0</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">deg</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="p">(</span><span class="mf">1.5</span><span class="o">*</span><span class="n">u</span><span class="o">.</span><span class="n">arcmin</span><span class="p">)</span><span class="o">.</span><span class="n">to_value</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">)</span><span class="si">}</span><span class="s2">)          </span>
-<span class="s2">)=1                                       -- 1.5 arcmin around NGC 6535</span>
-<span class="s2">AND gmeanpsfmag &gt; -999                    -- mag &gt; -999; missing magnitudes are -999</span>
-<span class="s2">AND imeanpsfmag &gt; -999                    -- mag &gt; -999; missing magnitudes are -999</span>
-<span class="s2">AND ymeanpsfmag &gt; -999                    -- mag &gt; -999; missing magnitudes are -999</span>
-<span class="s2">AND imeankronmag &gt; -999                   -- mag &gt; -999; missing magnitudes are -999</span>
-<span class="s2">AND (imeanpsfmag - imeankronmag) &lt;= 0.05  -- distinguish stars from extended objects</span>
-<span class="s2">AND (gmeanpsfmag-ymeanpsfmag) &lt; 0.8       -- color cut</span>
-<span class="s2">AND imeanpsfmag &lt; 18                      -- magnitude cut</span>
+<span class="s2">    CIRCLE('ICRS',</span><span class="si">{</span><span class="n">c0</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">deg</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">c0</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">deg</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="p">(</span><span class="mf">1.5</span><span class="o">*</span><span class="n">u</span><span class="o">.</span><span class="n">arcmin</span><span class="p">)</span><span class="o">.</span><span class="n">to_value</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">)</span><span class="si">}</span><span class="s2">)</span>
+<span class="s2">)=1  -- 1.5 arcmin around NGC 6535</span>
+<span class="s2">-- Exclude missing magnitudes, represented by -999</span>
+<span class="s2">AND gmeanpsfmag &gt; -999</span>
+<span class="s2">AND imeanpsfmag &gt; -999</span>
+<span class="s2">AND ymeanpsfmag &gt; -999</span>
+<span class="s2">AND imeankronmag &gt; -999</span>
+<span class="s2">-- Distinguish stars from extended objects</span>
+<span class="s2">AND (imeanpsfmag - imeankronmag) &lt;= 0.05</span>
+<span class="s2">-- Apply the color and magnitude cuts</span>
+<span class="s2">AND (gmeanpsfmag-ymeanpsfmag) &lt; 0.8</span>
+<span class="s2">AND imeanpsfmag &lt; 18</span>
 <span class="s2">"""</span>
 
 <span class="c1"># Submit query to the MAST TAP service:</span>
-<span class="n">job</span> <span class="o">=</span> <span class="n">TAP_service</span><span class="o">.</span><span class="n">run_async</span><span class="p">(</span><span class="n">adql_query</span><span class="p">)</span>
+<span class="n">job</span> <span class="o">=</span> <span class="n">tap_service</span><span class="o">.</span><span class="n">run_async</span><span class="p">(</span><span class="n">adql_query</span><span class="p">)</span>
 
 <span class="c1"># Retrieve results:</span>
 <span class="n">results_tap</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">to_table</span><span class="p">()</span>
@@ -749,25 +761,25 @@ This includes:</p>
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=11</i>
-<table id="table139273650352880" class="table-striped table-bordered table-condensed">
+<table id="table124660842044768" class="table-striped table-bordered table-condensed">
 <thead><tr><th>objid</th><th>ramean</th><th>decmean</th><th>gmeanpsfmag</th><th>imeanpsfmag</th><th>ymeanpsfmag</th><th>imeankronmag</th></tr></thead>
 <thead><tr><th></th><th>deg</th><th>deg</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
 <tr><td>107632709534144766</td><td>270.95338546879503</td><td>-0.3047455642018009</td><td>17.0765</td><td>16.7683</td><td>16.6352</td><td>16.7509</td></tr>
-<tr><td>107662709583301962</td><td>270.9583027798802</td><td>-0.28207893918943006</td><td>17.1175</td><td>16.99</td><td>16.9489</td><td>17.0684</td></tr>
-<tr><td>107642709657944948</td><td>270.9657688899816</td><td>-0.29625281205122417</td><td>16.4413</td><td>16.2274</td><td>16.0394</td><td>16.186</td></tr>
 <tr><td>107662709570245695</td><td>270.9569986424153</td><td>-0.2789625156917366</td><td>16.862</td><td>16.693</td><td>16.6112</td><td>16.7813</td></tr>
+<tr><td>107642709657944948</td><td>270.9657688899816</td><td>-0.29625281205122417</td><td>16.4413</td><td>16.2274</td><td>16.0394</td><td>16.186</td></tr>
 <tr><td>107622709573665384</td><td>270.957335353332</td><td>-0.3125668951948708</td><td>17.4472</td><td>17.3332</td><td>17.3366</td><td>17.4682</td></tr>
-<tr><td>107632709733451952</td><td>270.97331765199516</td><td>-0.3070894397722286</td><td>16.9254</td><td>16.7628</td><td>16.7023</td><td>16.8846</td></tr>
-<tr><td>107622709526829524</td><td>270.9526486988225</td><td>-0.30911800835201964</td><td>16.4645</td><td>16.1943</td><td>16.0325</td><td>16.2402</td></tr>
-<tr><td>107642709674579676</td><td>270.9674327466154</td><td>-0.29231323509207785</td><td>16.257</td><td>16.0153</td><td>15.8565</td><td>16.0009</td></tr>
-<tr><td>107642709539600777</td><td>270.95393138778394</td><td>-0.2997383831209724</td><td>16.1058</td><td>15.7425</td><td>15.53</td><td>15.7387</td></tr>
-<tr><td>107642709703759594</td><td>270.9703642717264</td><td>-0.2923859347624948</td><td>16.6545</td><td>16.4703</td><td>16.3595</td><td>16.4361</td></tr>
 <tr><td>107652709505976571</td><td>270.95056941908393</td><td>-0.2865710588205479</td><td>16.3664</td><td>16.1027</td><td>15.9214</td><td>16.1581</td></tr>
+<tr><td>107632709733451952</td><td>270.97331765199516</td><td>-0.3070894397722286</td><td>16.9254</td><td>16.7628</td><td>16.7023</td><td>16.8846</td></tr>
+<tr><td>107662709583301962</td><td>270.9583027798802</td><td>-0.28207893918943006</td><td>17.1175</td><td>16.99</td><td>16.9489</td><td>17.0684</td></tr>
+<tr><td>107642709703759594</td><td>270.9703642717264</td><td>-0.2923859347624948</td><td>16.6545</td><td>16.4703</td><td>16.3595</td><td>16.4361</td></tr>
+<tr><td>107622709526829524</td><td>270.9526486988225</td><td>-0.30911800835201964</td><td>16.4645</td><td>16.1943</td><td>16.0325</td><td>16.2402</td></tr>
+<tr><td>107642709539600777</td><td>270.95393138778394</td><td>-0.2997383831209724</td><td>16.1058</td><td>15.7425</td><td>15.53</td><td>15.7387</td></tr>
+<tr><td>107642709674579676</td><td>270.9674327466154</td><td>-0.29231323509207785</td><td>16.257</td><td>16.0153</td><td>15.8565</td><td>16.0009</td></tr>
 </table></div></div></div>
 </div>
-<p>By leveraging the advanced usage patterns possible with AQDL, this single TAP query returns the same results as our two-step <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> example where we first queried and then applied the final cuts.</p>
-<p>(For this simple example, applying such cuts in memory are not prohibitive, but for cases where the selected sample may be large, performing all cuts server-side can be much more performant.)</p>
+<p>By leveraging the advanced usage patterns possible with ADQL, this single TAP query returns the same results as our two-step <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> example where we first queried and then applied the final cuts.</p>
+<p>(For this simple example, applying such cuts in memory is not prohibitive, but for cases where the selected sample may be large, performing all cuts server-side can be much more performant.)</p>
 <p>We confirm that both methods yield the same set of objects by sorting the two result tables by object ID, and checking that all object IDs are the same.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -775,7 +787,7 @@ This includes:</p>
 <span class="n">results_aq</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s1">'objid'</span><span class="p">)</span>
 <span class="n">results_tap</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s1">'objid'</span><span class="p">)</span>
 <span class="c1"># Check the ID lists are the same:</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">results_aq</span><span class="p">[</span><span class="s1">'objid'</span><span class="p">]</span> <span class="o">==</span> <span class="n">results_tap</span><span class="p">[</span><span class="s1">'objid'</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">results_aq</span><span class="p">[</span><span class="s1">'objid'</span><span class="p">],</span> <span class="n">results_tap</span><span class="p">[</span><span class="s1">'objid'</span><span class="p">]))</span>
 </pre></div>
 </div>
 </div>
@@ -786,6 +798,133 @@ This includes:</p>
 </div>
 </div>
 </section>
+<hr class="docutils" />
+<section id="example-2-querying-observations-of-stars-in-the-lmc-using-astroquery">
+<h3>Example 2: Querying observations of stars in the LMC using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code><a class="headerlink" href="#example-2-querying-observations-of-stars-in-the-lmc-using-astroquery" title="Link to this heading">#</a></h3>
+<p>As a second example, we will demonstrate an <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> search of stars in the LMC.  As PanSTARRS does not have coverage at declinations below approximately $-30^{\circ}$, here we will use the Gaia DR3 source catalog for demonstration purposes.</p>
+<p>For this query, we will perform a cone search in the LMC, applying additional cuts to restrict our sample to single stars with colors approximately associated with spectral type K2 or later.
+Our specific sample criteria are:</p>
+<ul class="simple">
+<li><p>Cone search of radius 10 arcmin centered on <code class="docutils literal notranslate"><span class="pre">RA=79.9819249843682</span></code> deg, <code class="docutils literal notranslate"><span class="pre">Dec=-69.39447902417125</span></code> deg.</p></li>
+<li><p>Color cut of BP - RP &gt; 1.2 (selecting sources with colors approximately associated with K2 and later spectral types)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">classprob_dsc_combmod_star&gt;0.9</span></code> (objects that are classified as single stars with high probability)</p></li>
+</ul>
+<p>In this case, the Gaia source catalog includes the BP-RP color as a column, <code class="docutils literal notranslate"><span class="pre">bp_rp</span></code>, so we can apply all constraints directly in our astroquery search (without needing post-processing as in the last example).</p>
+<p>We query MAST for all stars matching our criteria from the Gaia DR3 source catalog below.  Here, we increase our results limit to 20,000 rows, as this is a much larger search area.</p>
+<p>We then display the table with the resulting sample.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Query MAST for matching observations in</span>
+<span class="c1"># the Gaia DR3 source catalog</span>
+<span class="n">results_aq_gaia</span> <span class="o">=</span> <span class="n">Catalogs</span><span class="o">.</span><span class="n">query_criteria</span><span class="p">(</span>
+    <span class="n">collection</span><span class="o">=</span><span class="s2">"gaiadr3"</span><span class="p">,</span>
+    <span class="n">catalog</span><span class="o">=</span><span class="s2">"gaia_source"</span><span class="p">,</span>
+    <span class="n">coordinates</span><span class="o">=</span><span class="n">SkyCoord</span><span class="p">(</span>
+        <span class="n">ra</span><span class="o">=</span><span class="mf">79.9819249843682</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">,</span>
+        <span class="n">dec</span><span class="o">=-</span><span class="mf">69.39447902417125</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">,</span>
+        <span class="n">frame</span><span class="o">=</span><span class="s1">'icrs'</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">radius</span><span class="o">=</span><span class="mi">10</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">arcmin</span><span class="p">,</span>
+    <span class="n">select_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"source_id"</span><span class="p">,</span> <span class="s2">"ra"</span><span class="p">,</span> <span class="s2">"dec"</span><span class="p">,</span>
+                 <span class="s2">"phot_g_mean_mag"</span><span class="p">,</span>
+                 <span class="s2">"bp_rp"</span><span class="p">,</span> <span class="s2">"classprob_dsc_combmod_star"</span><span class="p">],</span>
+    <span class="n">bp_rp</span><span class="o">=</span><span class="s2">"&gt;1.2"</span><span class="p">,</span>   <span class="c1"># BP - RP color &gt; 1.2</span>
+    <span class="c1"># Single-star classification probability &gt; 0.9</span>
+    <span class="n">classprob_dsc_combmod_star</span><span class="o">=</span><span class="s2">"&gt;0.9"</span><span class="p">,</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">20000</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Display sample</span>
+<span class="n">results_aq_gaia</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div><i>Table length=12617</i>
+<table id="table124661766054304" class="table-striped table-bordered table-condensed">
+<thead><tr><th>source_id</th><th>ra</th><th>dec</th><th>phot_g_mean_mag</th><th>bp_rp</th><th>classprob_dsc_combmod_star</th></tr></thead>
+<thead><tr><th></th><th>deg</th><th>deg</th><th>mag</th><th>mag</th><th></th></tr></thead>
+<thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
+<tr><td>4658175775272489728</td><td>80.26196711589382</td><td>-69.4734159290355</td><td>19.04823</td><td>1.3802338</td><td>0.99858284</td></tr>
+<tr><td>4658173851094077184</td><td>80.13079894433768</td><td>-69.53563163503662</td><td>16.931013</td><td>1.5354004</td><td>0.9999991</td></tr>
+<tr><td>4658174297765803264</td><td>80.16308068741193</td><td>-69.51333637385409</td><td>16.865105</td><td>1.5280704</td><td>0.99998844</td></tr>
+<tr><td>4658175878318962048</td><td>80.2193192779631</td><td>-69.47725500791617</td><td>16.181059</td><td>1.5714188</td><td>0.9999871</td></tr>
+<tr><td>4658174439569732096</td><td>80.17179357375589</td><td>-69.48247140186372</td><td>17.964584</td><td>1.3094769</td><td>0.9999809</td></tr>
+<tr><td>4658176221948937600</td><td>80.26668381251196</td><td>-69.43180120676388</td><td>18.73548</td><td>1.2454758</td><td>0.9999949</td></tr>
+<tr><td>4658270264545545728</td><td>80.36564843653667</td><td>-69.39617977632541</td><td>16.815186</td><td>1.4109678</td><td>0.99999964</td></tr>
+<tr><td>4658082630365187584</td><td>80.382080346815</td><td>-69.37945649407285</td><td>16.602312</td><td>1.7394133</td><td>0.99999166</td></tr>
+<tr><td>4658270195797456000</td><td>80.28675934417858</td><td>-69.4038026606708</td><td>17.67884</td><td>1.4881592</td><td>0.9999899</td></tr>
+<tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+<tr><td>4658179559173456512</td><td>79.74147905334219</td><td>-69.38557336611687</td><td>19.411234</td><td>1.2404537</td><td>0.9999908</td></tr>
+<tr><td>4658179627892378752</td><td>79.72156835295122</td><td>-69.38247757031021</td><td>18.200434</td><td>1.4356422</td><td>0.9999979</td></tr>
+<tr><td>4658179593532653696</td><td>79.75077945155324</td><td>-69.3709776511953</td><td>17.700966</td><td>1.2969112</td><td>0.9999909</td></tr>
+<tr><td>4658181169771296256</td><td>79.72807254588274</td><td>-69.34879439246974</td><td>19.16386</td><td>1.220808</td><td>0.999993</td></tr>
+<tr><td>4658179868410357504</td><td>79.64321970483032</td><td>-69.34650837244838</td><td>18.027842</td><td>1.3621883</td><td>0.9999972</td></tr>
+<tr><td>4658274868721941120</td><td>79.85916629795948</td><td>-69.28173878477891</td><td>17.912981</td><td>1.487278</td><td>0.99999887</td></tr>
+<tr><td>4658181478956610560</td><td>79.68989239229325</td><td>-69.31473898740374</td><td>18.012968</td><td>1.2236748</td><td>0.999997</td></tr>
+<tr><td>4658181375937817728</td><td>79.65986415710437</td><td>-69.32436456570615</td><td>17.085358</td><td>1.3922462</td><td>0.9999987</td></tr>
+<tr><td>4658193298766090496</td><td>79.5977589983104</td><td>-69.30037265893638</td><td>19.622667</td><td>2.1315975</td><td>0.9332364</td></tr>
+</table></div></div></div>
+</div>
+<p>Our selection criteria result in a sample of 12,617 stars.</p>
+<p>We visualize this sample below, showing on the left a simple scatter plot of the stars’ positions colored by their BP-RP color, and on the right a BP-RP vs G color-magnitude diagram (as a binned histogram).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+    <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">width_ratios</span><span class="o">=</span><span class="p">[</span><span class="mf">1.25</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">layout</span><span class="o">=</span><span class="s1">'tight'</span>
+<span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">((</span><span class="mi">9</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="c1"># Left: RA/Dec scatter colored by BP-RP color</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+    <span class="n">results_aq_gaia</span><span class="p">[</span><span class="s1">'ra'</span><span class="p">],</span>
+    <span class="n">results_aq_gaia</span><span class="p">[</span><span class="s1">'dec'</span><span class="p">],</span>
+    <span class="n">c</span><span class="o">=</span><span class="n">results_aq_gaia</span><span class="p">[</span><span class="s1">'bp_rp'</span><span class="p">],</span>
+    <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">vmax</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"YlOrRd"</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s1">'Single K2+ redder stars'</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">f</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Gaia BP-RP color (mag)'</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.02</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"LMC Sample Positions"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"RA (deg)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Dec (deg)"</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>    <span class="c1"># Invert for correct RA order</span>
+
+
+<span class="c1"># Right: BP-RP color vs. G magnitude diagram as a hex-binned histogram</span>
+<span class="n">hexbin</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hexbin</span><span class="p">(</span>
+    <span class="n">results_aq_gaia</span><span class="p">[</span><span class="s1">'bp_rp'</span><span class="p">],</span>
+    <span class="n">results_aq_gaia</span><span class="p">[</span><span class="s1">'phot_g_mean_mag'</span><span class="p">],</span>
+    <span class="n">bins</span><span class="o">=</span><span class="s2">"log"</span>
+<span class="p">)</span>
+
+<span class="n">f</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span>
+    <span class="n">hexbin</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Sources per bin (log scale)"</span>
+<span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Gaia Color-Magnitude Diagram"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Gaia BP-RP color (mag)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Gaia G magnitude (mag)"</span><span class="p">)</span>
+
+<span class="c1"># Invert for correct magnitude order</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(21.191937017440797, 9.566109132766723)
+</pre></div>
+</div>
+<img alt="../../_images/8e916d38307575772bbf88ecbe05d8628bd29bb3dcd4f42fa26bd617e70fc128.png" src="../../_images/8e916d38307575772bbf88ecbe05d8628bd29bb3dcd4f42fa26bd617e70fc128.png" />
+</div>
+</div>
+<p>Note that this search radius is large enough to cover the footprint of multiple Roman WFI SCAs!</p>
+</section>
 </section>
 <hr class="docutils" />
 <section id="additional-resources">
@@ -794,7 +933,7 @@ This includes:</p>
 <section id="other-rrn-notebooks">
 <h3>Other RRN notebooks<a class="headerlink" href="#other-rrn-notebooks" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access:</span></a> The next step in this workflow, covering how to search for and access (particularly cloud streaming access) of file-based Roman products.</p></li>
+<li><p><a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access:</span></a> The next step in this workflow, covering how to search for and access file-based Roman products (particularly through cloud streaming).</p></li>
 </ul>
 </section>
 <section id="mast-notebooks">
@@ -828,17 +967,17 @@ This includes:</p>
 <h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>The information about TAP access is based on the TIKE MAST PanSTARRS DR2 TAP notebook by Rick White &amp; Theresa Dower, with edits from T. Dutkiewicz.</p>
 <p><strong>Author:</strong>  Sedona Price<br />
-<strong>Updated On:</strong> 2026-10-21</p>
+<strong>Updated On:</strong> 2026-12-01</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">
        <a href="#top" style="text-decoration:none; color:#0066cc;"> Top of page</a>
     </td>
     <td style="border:none; text-align:center;">
-        <img src="https://raw.githubusercontent.com/spacetelescope/roman_notebooks/refs/heads/main/roman_logo.png" alt="roman_logo" width="50px">
+        <img src="../../roman_logo.png" alt="Nancy Grace Roman Space Telescope logo" width="50px">
     </td>
     <td style="border:none; text-align:right;">
-       <img src="https://raw.githubusercontent.com/spacetelescope/roman_notebooks/refs/heads/main/stsci_logo2.png" width="90">
+       <img src="../../stsci_logo2.png" alt="Space Telescope Science Institute logo" width="90">
     </td>
   </tr>
 </table></section>
@@ -919,7 +1058,8 @@ This includes:</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-roman-catalogs">Accessing Roman Catalogs</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obtaining-information-about-roman-catalogs">Obtaining information about Roman Catalogs</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-roman-catalogs-using-astroquery">Querying Roman Catalogs using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-roman-catalogs-using-mast-s-tap-service-using-pyvo">Querying Roman Catalogs using MAST’s TAP service using <code class="docutils literal notranslate"><span class="pre">pyvo</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-roman-catalogs-using-mast-s-tap-service-with-pyvo">Querying Roman Catalogs Using MAST’s TAP Service with <code class="docutils literal notranslate"><span class="pre">pyvo</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-querying-observations-of-stars-in-the-lmc-using-astroquery">Example 2: Querying observations of stars in the LMC using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a><ul class="nav section-nav flex-column">
