@@ -49,3 +49,7 @@ html:
   google_analytics_id:
   use_issues_button: true
   use_repository_button: true
+
+sphinx:
+  local_extensions:
+    accessible_navigation: .
