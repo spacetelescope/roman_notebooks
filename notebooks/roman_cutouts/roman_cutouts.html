@@ -1,0 +1,1536 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Creating Cutouts of Roman Data with Astrocut &#8212; STScI Roman Notebooks</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/roman_cutouts/roman_cutouts';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Simulating WFI Imaging Data with Roman I-Sim" href="../romanisim/romanisim.html" />
+    <link rel="prev" title="The Roman Interactive Sensitivity Tool (RIST)" href="../rist/rist.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/stsci_logo2.png" class="logo__image only-light" alt="STScI Roman Notebooks - Home"/>
+    <img src="../../_static/stsci_logo2.png" class="logo__image only-dark pst-js-only" alt="STScI Roman Notebooks - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../README.html">
+                    Nancy Grace Roman Space Telescope Notebooks
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../aperture_photometry/aperture_photometry.html">Aperture Photometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../background_visualization_tool/RBVT.html">The Roman Background Visualization Tool (RBVT)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../catalog_database_access/catalog_database_access.html">Roman Research Nexus Catalog Database access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ccs_simulations/ccs_simulations.html">Core Community Survey Simulations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../crds_reference_files/README.html">CRDS Reference Files</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/crds_reference_files.html">Understanding CRDS and How to Select Calibration Reference Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/area_reffile.html">Understanding the Roman WFI Pixel Area Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/bad_pixels_mask_reffile.html">Understanding the Roman WFI Bad Pixels Mask Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/dark_reffile.html">Understanding the Roman WFI Dark Current Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/distortion_reffile.html">Understanding the Roman WFI Distortion Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/flat_reffile.html">Understanding the Roman WFI Flat Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/gain_reffile.html">Understanding the Roman WFI Gain Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/linearity_reffile.html">Understanding the Roman WFI Linearity Reference Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/photom_reffile.html">Understanding the Roman WFI Photometry Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/psf_reffile.html">Understanding the Roman WFI ePSF Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/readnoise_reffile.html">Understanding the Roman WFI Read Noise Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/reference_pixel_reffile.html">Understanding the Roman WFI Reference Pixel Reference File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../crds_reference_files/saturation_reffile.html">Understanding the Roman WFI Saturation Reference File</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html">Roman Research Nexus Data Discovery and Access in the Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ground_test_analysis/wfi_tvac_brightstar.html">Diving Into WFI TVAC Bright Star Test Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guiding_diagnostics_dashboard/guiding_diagnostics_dashboard.html">Guiding Diagnostics Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../measuring_galaxy_shapes/measuring_galaxy_shapes.html">Measuring Galaxy Shapes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mosaic_pipeline/mosaic_pipeline.html">Making WFI Mosaics with RomanCal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pandeia/pandeia.html">Pandeia Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rist/rist.html">The Roman Interactive Sensitivity Tool (RIST)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Creating Cutouts of Roman Data with Astrocut</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../romanisim/romanisim.html">Simulating WFI Imaging Data with Roman I-Sim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stips/stips.html">STIPS Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stpsf/stpsf.html">STPSF Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/spacetelescope/roman_notebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/spacetelescope/roman_notebooks/issues/new?title=Issue%20on%20page%20%2Fnotebooks/roman_cutouts/roman_cutouts.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/roman_cutouts/roman_cutouts.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Creating Cutouts of Roman Data with Astrocut</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-information-and-read-only-status">Kernel Information and Read-Only Status</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#disclaimer">Disclaimer</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examine-coordinates">Examine Coordinates</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gwcs">GWCS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coordinate-analysis">Coordinate Analysis</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-asdf-image-cutout">Creating the ASDF Image Cutout</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-the-asdf-cutout-object">Inspecting the ASDF Cutout Object</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-cutouts-in-pixel-coordinates">Plot Cutouts in Pixel Coordinates</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-cutouts-in-sky-coordinates">Plot Cutouts in Sky Coordinates</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#partial-image-cutouts">Partial Image Cutouts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-best-practices">Performance Best Practices</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-code">Example Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-1">Example 1</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2">Example 2</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="creating-cutouts-of-roman-data-with-astrocut">
+<h1>Creating Cutouts of Roman Data with Astrocut<a class="headerlink" href="#creating-cutouts-of-roman-data-with-astrocut" title="Link to this heading">#</a></h1>
+<hr class="docutils" />
+<section id="kernel-information-and-read-only-status">
+<h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+</section>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://astrocut.readthedocs.io/en/latest/"><code class="docutils literal notranslate"><span class="pre">astrocut</span></code></a> tool allows users to create cutouts from large astronomical images. In this tutorial, we demonstrate how to use <code class="docutils literal notranslate"><span class="pre">astrocut</span></code> to create cutouts from a Roman Wide Field Instrument (WFI) Level 2 (L2) calibrated detector rate image. We will use <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> to search for and access the Roman product URI needed for this tutorial. Then we will explore the coordinate system and the cutout we expect to get with <code class="docutils literal notranslate"><span class="pre">astrocut</span></code>. Finally, we will create cutouts with <code class="docutils literal notranslate"><span class="pre">ASDFCutout</span></code>, examine the results, and create a partial cutout near an image boundary.</p>
+<section id="disclaimer">
+<h3>Disclaimer<a class="headerlink" href="#disclaimer" title="Link to this heading">#</a></h3>
+<p>This notebook provides an introductory demonstration of the <code class="docutils literal notranslate"><span class="pre">astrocut</span></code> <strong>ASDFCutout</strong> class. The examples create a small number of cutouts from a single image. For production workflows involving many cutouts, follow the <a class="reference internal" href="#Performance-Best-Practices"><span class="xref myst">Performance Best Practices</span></a> below.</p>
+</section>
+</section>
+<section id="imports">
+<h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
+<p>The following packages are used for these reasons:</p>
+<ul class="simple">
+<li><p><em>roman_datamodels</em> - To read Roman WFI ASDF files</p></li>
+<li><p><em>matplotlib</em> - The plotting package used for demonstrating the cutout</p></li>
+<li><p><em>astrocut</em> - The main package import, used to generate the cutouts from the input file</p></li>
+<li><p><em>astropy</em> - To manage the output FITS data file type and handle input sky coordinates</p></li>
+<li><p><em>astroquery</em> - To query and access the Roman data products</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">astropy.units</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">u</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rectangle</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astrocut</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_center_pixel</span><span class="p">,</span> <span class="n">ASDFCutout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.mast</span><span class="w"> </span><span class="kn">import</span> <span class="n">MastMissions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astropy.coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="n">SkyCoord</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astropy.nddata</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cutout2D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astropy.utils.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">AstropyDeprecationWarning</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
+
+<span class="c1"># Ignore warnings from the 'astropy.wcs' module</span>
+<span class="c1"># When creating cutouts -&gt; WARNING: Polynomial distortion is not implemented.</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">'ignore'</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">'astropy.wcs'</span><span class="p">)</span>
+
+<span class="c1"># Ignore AstropyDeprecationWarning.</span>
+<span class="c1"># When creating cutouts, the class "Fits" warning notes that it was renamed</span>
+<span class="c1"># to "FITS" in version 7.0 and may be removed in a future version.</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">'ignore'</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">AstropyDeprecationWarning</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<p>The first step of the analysis is to read the Roman WFI image data, which are stored in Advanced Scientific Data Format (<a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products/asdf-format-information">ASDF</a>) files. For this example, we start with a calibrated L2 image. For more information about Roman’s data products, check the <a class="reference external" href="https://roman-docs.stsci.edu/">Roman User Documentation</a>.</p>
+<p>For an introduction to ASDF files, please see the <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> tutorial. Roman data are available through the <a class="reference external" href="https://archive.stsci.edu/">Mikulski Archive for Space Telescopes (MAST)</a>. We recommend using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> to find and access Roman data. Here, we use <code class="docutils literal notranslate"><span class="pre">astroquery</span></code>’s <a class="reference external" href="https://docs.astropy.org/projects/astroquery/en/latest/mast/mast_missions.html">Mission-Specific Query</a> module to search for and access the Roman L2 image used in this tutorial.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_roman_uri</span><span class="p">(</span><span class="n">fileset</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return a presigned URL for a Roman WFI dataset.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fileset : str</span>
+<span class="sd">        The fileSetName for the Roman WFI observation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        Temporary presigned HTTPS URL for the dataset.</span>
+<span class="sd">    """</span>
+    <span class="n">mm</span> <span class="o">=</span> <span class="n">MastMissions</span><span class="p">(</span><span class="n">mission</span><span class="o">=</span><span class="s1">'roman'</span><span class="p">)</span>
+    <span class="c1"># Retrieve the calibrated L2 image</span>
+    <span class="n">dataset</span> <span class="o">=</span> <span class="n">mm</span><span class="o">.</span><span class="n">query_criteria</span><span class="p">(</span><span class="n">fileSetName</span><span class="o">=</span><span class="n">fileset</span><span class="p">)</span>
+    <span class="n">products</span> <span class="o">=</span> <span class="n">mm</span><span class="o">.</span><span class="n">get_unique_product_list</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
+    <span class="c1"># Filter the products to just the calibration image</span>
+    <span class="n">filtered_prods</span> <span class="o">=</span> <span class="n">mm</span><span class="o">.</span><span class="n">filter_products</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">file_suffix</span><span class="o">=</span><span class="s1">'_cal'</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">filtered_prods</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Expected one _cal product for </span><span class="si">{</span><span class="n">fileset</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">filtered_prods</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+
+    <span class="n">url_map</span> <span class="o">=</span> <span class="n">mm</span><span class="o">.</span><span class="n">get_cloud_uri_map</span><span class="p">(</span>
+        <span class="n">filtered_prods</span><span class="p">,</span>
+        <span class="n">full_url</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">include_bucket</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">url_map</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+
+
+<span class="c1"># Get the temporary presigned HTTPS URL for the Roman ASDF product</span>
+<span class="n">asdf_file_uri</span> <span class="o">=</span> <span class="n">get_roman_uri</span><span class="p">(</span><span class="s2">"r0100601001001003001_0001_wfi02_f106"</span><span class="p">)</span>
+
+<span class="c1"># retrieve the science pixel data and the wcs coordinate info</span>
+<span class="k">with</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">asdf_file_uri</span><span class="p">)</span> <span class="k">as</span> <span class="n">dm</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># Loads the WFI data into memory</span>
+    <span class="n">gwcs</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">wcs</span><span class="p">)</span>  <span class="c1"># Loads the WCS information into memory</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="examine-coordinates">
+<h2>Examine Coordinates<a class="headerlink" href="#examine-coordinates" title="Link to this heading">#</a></h2>
+<p>In this section we briefly explore the GWCS coordinate system of the Roman image, and perform some sanity checks when converting between pixel and sky coordinates.</p>
+<section id="gwcs">
+<h3>GWCS<a class="headerlink" href="#gwcs" title="Link to this heading">#</a></h3>
+<p>Roman ASDF images use a <a class="reference external" href="https://gwcs.readthedocs.io/en/latest/index.html">Generalized World Coordinate System (GWCS)</a> object to handle coordinate transformations, as opposed to the <a class="reference external" href="https://fits.gsfc.nasa.gov/fits_primer.html">Flexible Image Transport System (FITS)</a> <a class="reference external" href="https://fits.gsfc.nasa.gov/fits_wcs.html">WCS standard</a>. GWCS is more flexible than FITS WCS, and contains a compound model of transformations from detector to world coordinates. Let’s examine the sky and pixel coordinates of our image:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print the GWCS Info:</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== WCS Information ==="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Input frame : </span><span class="si">{</span><span class="n">gwcs</span><span class="o">.</span><span class="n">input_frame</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Output frame: </span><span class="si">{</span><span class="n">gwcs</span><span class="o">.</span><span class="n">output_frame</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">bb</span> <span class="o">=</span> <span class="n">gwcs</span><span class="o">.</span><span class="n">bounding_box</span>
+<span class="k">if</span> <span class="n">bb</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Bounding box : &lt;none&gt;"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="c1"># Iterate over intervals of bb  ModelBoundingBox</span>
+    <span class="n">intervals</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">ivl</span> <span class="ow">in</span> <span class="n">bb</span><span class="o">.</span><span class="n">intervals</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">intervals</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">ivl</span><span class="o">.</span><span class="n">lower</span><span class="p">,</span> <span class="n">ivl</span><span class="o">.</span><span class="n">upper</span><span class="p">)</span>
+
+    <span class="c1"># Roman WFI uses (x0, x1) = (col, row)</span>
+    <span class="k">if</span> <span class="s1">'x0'</span> <span class="ow">in</span> <span class="n">intervals</span><span class="p">:</span>
+        <span class="n">x0_low</span><span class="p">,</span> <span class="n">x0_high</span> <span class="o">=</span> <span class="n">intervals</span><span class="p">[</span><span class="s1">'x0'</span><span class="p">]</span>
+        <span class="n">x1_low</span><span class="p">,</span> <span class="n">x1_high</span> <span class="o">=</span> <span class="n">intervals</span><span class="p">[</span><span class="s1">'x1'</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">x0_low</span><span class="p">,</span> <span class="n">x0_high</span> <span class="o">=</span> <span class="n">intervals</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">x1_low</span><span class="p">,</span> <span class="n">x1_high</span> <span class="o">=</span> <span class="n">intervals</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="n">bbox_width</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x0_high</span> <span class="o">-</span> <span class="n">x0_low</span><span class="p">)</span>
+    <span class="n">bbox_height</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x1_high</span> <span class="o">-</span> <span class="n">x1_low</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Pixel bounding box (inclusive half-pixel convention):"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  x0 (columns) : [</span><span class="si">{</span><span class="n">x0_low</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">x0_high</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  x1 (rows)    : [</span><span class="si">{</span><span class="n">x1_low</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">x1_high</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Shape        : </span><span class="si">{</span><span class="n">bbox_width</span><span class="si">}</span><span class="s2"> × </span><span class="si">{</span><span class="n">bbox_height</span><span class="si">}</span><span class="s2"> pixels"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Order        : </span><span class="si">{</span><span class="n">bb</span><span class="o">.</span><span class="n">order</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Sky footprint</span>
+<span class="n">footprint</span> <span class="o">=</span> <span class="n">gwcs</span><span class="o">.</span><span class="n">footprint</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sky footprint (RA, Dec in degrees):"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">ra</span><span class="p">,</span> <span class="n">dec</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">footprint</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Corner </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: RA = </span><span class="si">{</span><span class="n">ra</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2">°, Dec = </span><span class="si">{</span><span class="n">dec</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2">°"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== WCS Information ===
+Input frame : detector
+Output frame: world
+
+Pixel bounding box (inclusive half-pixel convention):
+  x0 (columns) : [-0.5, 4087.5]
+  x1 (rows)    : [-0.5, 4087.5]
+  Shape        : 4088 × 4088 pixels
+  Order        : 'F'
+
+Sky footprint (RA, Dec in degrees):
+  Corner 0: RA =  79.82249°, Dec = -69.46715°
+  Corner 1: RA =  80.16172°, Dec = -69.45116°
+  Corner 2: RA =  80.11502°, Dec = -69.32760°
+  Corner 3: RA =  79.77818°, Dec = -69.34435°
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="coordinate-analysis">
+<h3>Coordinate Analysis<a class="headerlink" href="#coordinate-analysis" title="Link to this heading">#</a></h3>
+<p>We will analyze the coordinates of three points in the image.</p>
+<p>First we will define some helper functions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define some helper functions</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_sep</span><span class="p">(</span><span class="n">coord1</span><span class="p">,</span> <span class="n">coord2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute the separation between two sky coordinates."""</span>
+    <span class="k">return</span> <span class="n">coord1</span><span class="o">.</span><span class="n">separation</span><span class="p">(</span><span class="n">coord2</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">arcsec</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_pix_info</span><span class="p">(</span><span class="n">xx</span><span class="p">,</span> <span class="n">coord</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Print pixel-coordinate information."""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Pixel Coord:'</span><span class="p">,</span> <span class="n">xx</span><span class="p">)</span>
+    <span class="n">ss</span> <span class="o">=</span> <span class="n">gwcs</span><span class="o">.</span><span class="n">pixel_to_world</span><span class="p">(</span><span class="o">*</span><span class="n">xx</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="s2">"Computed Sky Coord RA, Dec = "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ss</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">°, </span><span class="si">{</span><span class="n">ss</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">°"</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Separation:'</span><span class="p">,</span> <span class="n">get_sep</span><span class="p">(</span><span class="n">coord</span><span class="p">,</span> <span class="n">ss</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">print_coord_info</span><span class="p">(</span><span class="n">coord</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Print sky-coordinate information."""</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Input Sky Coord: RA, Dec = </span><span class="si">{</span><span class="n">coord</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">°, "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">coord</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">°"</span>
+    <span class="p">)</span>
+    <span class="c1"># angular distance between known and WCS-computed position</span>
+    <span class="n">xx</span> <span class="o">=</span> <span class="n">gwcs</span><span class="o">.</span><span class="n">world_to_pixel</span><span class="p">(</span><span class="n">coord</span><span class="p">)</span>
+    <span class="n">get_pix_info</span><span class="p">(</span><span class="n">xx</span><span class="p">,</span> <span class="n">coord</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Next, we will derive the coordinates for the center, the far upper-right corner, and the far lower-left corner in the image. Once derived we will compute the pixel coordinates, the computed sky coordinates, and the separation between the input and computed sky coordinates.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sky coord of central pixel</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Center pixel:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'-------------'</span><span class="p">)</span>
+<span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span>
+
+<span class="c1"># center pixel</span>
+<span class="n">center_row</span> <span class="o">=</span> <span class="n">nrows</span> <span class="o">//</span> <span class="mi">2</span>
+<span class="n">center_col</span> <span class="o">=</span> <span class="n">ncols</span> <span class="o">//</span> <span class="mi">2</span>
+<span class="n">center_coord</span> <span class="o">=</span> <span class="n">gwcs</span><span class="o">.</span><span class="n">pixel_to_world</span><span class="p">(</span><span class="n">center_col</span><span class="p">,</span> <span class="n">center_row</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Center pixel: (</span><span class="si">{</span><span class="n">center_col</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">center_row</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="n">print_coord_info</span><span class="p">(</span><span class="n">center_coord</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="c1"># Sky coord near the upper-right edge</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Right upper corner pixel:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'-------------------------'</span><span class="p">)</span>
+<span class="n">edge_offset</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">upper_right_col</span> <span class="o">=</span> <span class="n">ncols</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">edge_offset</span>
+<span class="n">upper_right_row</span> <span class="o">=</span> <span class="n">nrows</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">edge_offset</span>
+<span class="n">ss</span> <span class="o">=</span> <span class="n">gwcs</span><span class="o">.</span><span class="n">pixel_to_world</span><span class="p">(</span><span class="n">upper_right_col</span><span class="p">,</span> <span class="n">upper_right_row</span><span class="p">)</span>
+<span class="n">print_coord_info</span><span class="p">(</span><span class="n">ss</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="c1"># Sky coord at far edge (lower left)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Left lower corner pixel:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'------------------------'</span><span class="p">)</span>
+<span class="n">ss</span> <span class="o">=</span> <span class="n">gwcs</span><span class="o">.</span><span class="n">pixel_to_world</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">print_coord_info</span><span class="p">(</span><span class="n">ss</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="c1"># Get computed pixel coordinates from world coordinates with get_center_pixel()</span>
+<span class="c1"># Try other sky coordinates here as needed.</span>
+<span class="n">test_coord</span> <span class="o">=</span> <span class="n">SkyCoord</span><span class="p">(</span><span class="s1">'79.92345 -69.357647'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'deg'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Get the closest pixel location for a given set of coordinates:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'--------------------------------------------------------------'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s1">'Sky Coord: </span><span class="si">{</span><span class="n">test_coord</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">°, '</span>
+    <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">test_coord</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">°'</span>
+<span class="p">)</span>
+<span class="n">pc</span> <span class="o">=</span> <span class="n">get_center_pixel</span><span class="p">(</span><span class="n">gwcs</span><span class="p">,</span> <span class="n">test_coord</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">test_coord</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span class="n">get_pix_info</span><span class="p">(</span><span class="n">pc</span><span class="p">,</span> <span class="n">test_coord</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Center pixel:
+-------------
+Center pixel: (2044, 2044)
+Input Sky Coord: RA, Dec = 79.968190°, -69.397643°
+Pixel Coord: (np.float64(2043.9999998573408), np.float64(2043.9999998320282))
+Computed Sky Coord RA, Dec = 79.968190°, -69.397643°
+Separation: 2.37311e-08 arcsec
+
+
+Right upper corner pixel:
+-------------------------
+Input Sky Coord: RA, Dec = 80.114262°, -69.327956°
+Pixel Coord: (np.float64(4076.9992194827655), np.float64(4076.9970758504383))
+Computed Sky Coord RA, Dec = 80.114262°, -69.327956°
+Separation: 0.000324861 arcsec
+
+
+Left lower corner pixel:
+------------------------
+Input Sky Coord: RA, Dec = 79.822671°, -69.467069°
+Pixel Coord: (np.float64(1.9998808519053455), np.float64(1.9981731833272534))
+Computed Sky Coord RA, Dec = 79.822671°, -69.467069°
+Separation: 0.000191593 arcsec
+
+
+Get the closest pixel location for a given set of coordinates:
+--------------------------------------------------------------
+Sky Coord: 79.923450°, -69.357647°
+Pixel Coord: (3419.644021117915, 1684.9301841757197)
+Computed Sky Coord RA, Dec = 79.923450°, -69.357647°
+Separation: 1.50941e-05 arcsec
+</pre></div>
+</div>
+</div>
+</div>
+<p>We have compared three points in the image: the center and two edge cases, and verified that the differences between the input sky coordinate and computed sky coordinate from pixel coordinates are within reasonable tolerances. We also defined a second sky coordinate, <code class="docutils literal notranslate"><span class="pre">test_coord</span></code>, to be used for the cutouts below.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="creating-the-asdf-image-cutout">
+<h2>Creating the ASDF Image Cutout<a class="headerlink" href="#creating-the-asdf-image-cutout" title="Link to this heading">#</a></h2>
+<p>In this section, we will create cutouts of the ASDF image using two different coordinates.</p>
+<p>First, for illustrative purposes, we plot the expected cutouts onto the original image using red squares.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">coords</span> <span class="o">=</span> <span class="p">[</span><span class="n">center_coord</span><span class="p">,</span> <span class="n">test_coord</span><span class="p">]</span>
+<span class="n">cutout_size</span> <span class="o">=</span> <span class="mi">200</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s1">'Expected Cutout Positions'</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">coord</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coords</span><span class="p">):</span>
+    <span class="n">pix_coord</span> <span class="o">=</span> <span class="n">get_center_pixel</span><span class="p">(</span><span class="n">gwcs</span><span class="p">,</span> <span class="n">coord</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">coord</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="c1"># Plot image at expected cutout position</span>
+    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span>
+        <span class="n">data</span><span class="p">,</span>
+        <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">vmax</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span>
+        <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Signal (DN/s)'</span><span class="p">)</span>
+
+    <span class="c1"># Plot the expected cutout with red square</span>
+    <span class="n">tmp</span> <span class="o">=</span> <span class="n">Cutout2D</span><span class="p">(</span>
+        <span class="n">data</span><span class="p">,</span>
+        <span class="n">position</span><span class="o">=</span><span class="n">pix_coord</span><span class="p">,</span>
+        <span class="n">size</span><span class="o">=</span><span class="n">cutout_size</span><span class="p">,</span>
+        <span class="n">mode</span><span class="o">=</span><span class="s1">'partial'</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">tmp</span><span class="o">.</span><span class="n">plot_on_original</span><span class="p">(</span><span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="c1"># Zoom in around the cutout center</span>
+    <span class="n">padding</span> <span class="o">=</span> <span class="mi">500</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">pix_coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">pix_coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">padding</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">pix_coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">pix_coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">padding</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Column (pixel)'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Row (pixel)'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'Cutout around </span><span class="si">{</span><span class="n">coord</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">value</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">coord</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">value</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span>
+    <span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/a4815eb36c65e56417664552708acda2909af559e06dbeebb044fa514c1a406f.png" src="../../_images/a4815eb36c65e56417664552708acda2909af559e06dbeebb044fa514c1a406f.png" />
+</div>
+</div>
+<p>Now, we will use <code class="docutils literal notranslate"><span class="pre">astrocut</span></code> to create cutouts of our data file. To make a cutout from an ASDF file or files, we use the <code class="docutils literal notranslate"><span class="pre">ASDFCutout</span></code> class.
+The <code class="docutils literal notranslate"><span class="pre">ASDFCutout</span></code> class takes several parameters, including:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">input_files</span></code>: The ASDF file or list of ASDF files from which to create cutouts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">coordinates</span></code>: The coordinates or a list of coordinates around which to create cutouts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cutout_size</span></code>: The size of the cutout around the specified coordinates.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fill_value</span></code>: The value to use for pixels outside the original image when creating the cutout. Default is <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lite</span></code>: If True, the cutout will be created in “lite” mode, which means that it will only contain the data and an updated world coordinate system. If False, cutouts will be made from all applicable arrays in the input file and preserve all of the metadata from the input file. Default is True.</p></li>
+</ul>
+<p><strong>Note:</strong> These examples use even cutout sizes to produce round-number dimensions. An even-sized pixel grid does not have a single central pixel; when precise centering on the requested coordinate is important, Astrocut recommends using an odd <code class="docutils literal notranslate"><span class="pre">cutout_size</span></code>.</p>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">ASDFCutout</span></code> accepts a file path (local disk) or a URI (e.g. an S3 or HTTPS location returned by MAST). It does not accept an already-open <code class="docutils literal notranslate"><span class="pre">AsdfFile</span></code> or other in-memory object; the file must be referenced by path or URI.</p>
+<p>Below, we demonstrate how to create cutouts from our single input file and two coordinates.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create the image cutout</span>
+<span class="n">asdf_cutout</span> <span class="o">=</span> <span class="n">ASDFCutout</span><span class="p">(</span><span class="n">asdf_file_uri</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">cutout_size</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The resulting <code class="docutils literal notranslate"><span class="pre">ASDFCutout</span></code> object can be used to access the cutout’s science data and metadata. It contains the following attributes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cutouts</span></code>: an <code class="docutils literal notranslate"><span class="pre">astropy.table.Table</span></code> containing the input file, coordinate, and <code class="docutils literal notranslate"><span class="pre">astropy.nddata.Cutout2D</span></code> object for each cutout.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">asdf_cutouts</span></code>: an <code class="docutils literal notranslate"><span class="pre">astropy.table.Table</span></code> containing the input file, coordinate, and <code class="docutils literal notranslate"><span class="pre">asdf.AsdfFile</span></code> object for each cutout.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fits_cutouts</span></code>: an <code class="docutils literal notranslate"><span class="pre">astropy.table.Table</span></code> containing the input file, coordinate, and <code class="docutils literal notranslate"><span class="pre">astropy.io.fits.HDUList</span></code> object for each cutout.</p></li>
+</ul>
+<p>Below, let’s print out the <code class="docutils literal notranslate"><span class="pre">cutouts</span></code> table.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Display the cutouts table</span>
+<span class="n">asdf_cutout</span><span class="o">.</span><span class="n">cutouts</span><span class="p">[[</span><span class="s1">'coordinate'</span><span class="p">,</span> <span class="s1">'cutout'</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div><i>Table length=2</i>
+<table id="table135092641320640" class="table-striped table-bordered table-condensed">
+<thead><tr><th>coordinate</th><th>cutout</th></tr></thead>
+<thead><tr><th>deg,deg</th><th></th></tr></thead>
+<thead><tr><th>SkyCoord</th><th>object</th></tr></thead>
+<tr><td>79.96818985,-69.39764325</td><td>&lt;astropy.nddata.utils.Cutout2D object at 0x7add7208a710&gt;</td></tr>
+<tr><td>79.92345,-69.357647</td><td>&lt;astropy.nddata.utils.Cutout2D object at 0x7add7220cb00&gt;</td></tr>
+</table></div></div></div>
+</div>
+<p>We can access the cutout objects through the <code class="docutils literal notranslate"><span class="pre">cutout</span></code> column.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check the first cutout shape and position</span>
+<span class="n">cutout</span> <span class="o">=</span> <span class="n">asdf_cutout</span><span class="o">.</span><span class="n">cutouts</span><span class="p">[</span><span class="s1">'cutout'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Cutout Data Shape:'</span><span class="p">,</span> <span class="n">cutout</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Cutout Original Position:'</span><span class="p">,</span> <span class="n">cutout</span><span class="o">.</span><span class="n">position_original</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Cutout Position:'</span><span class="p">,</span> <span class="n">cutout</span><span class="o">.</span><span class="n">position_cutout</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Cutout Data Shape: (200, 200)
+Cutout Original Position: (2044, 2044)
+Cutout Position: (100, 100)
+</pre></div>
+</div>
+</div>
+</div>
+<section id="inspecting-the-asdf-cutout-object">
+<h3>Inspecting the ASDF Cutout Object<a class="headerlink" href="#inspecting-the-asdf-cutout-object" title="Link to this heading">#</a></h3>
+<p>Let’s inspect the <code class="docutils literal notranslate"><span class="pre">ASDFCutout</span></code> tree structure and <code class="docutils literal notranslate"><span class="pre">HDUList</span></code> object using the <code class="docutils literal notranslate"><span class="pre">info</span></code> method.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print info about the first `AsdfFile` cutout object</span>
+<span class="n">cutout_asdf</span> <span class="o">=</span> <span class="n">asdf_cutout</span><span class="o">.</span><span class="n">asdf_cutouts</span><span class="p">[</span><span class="s1">'cutout'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">cutout_asdf</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>root (AsdfObject)
+├─roman (dict)
+│ ├─meta (dict)
+│ │ ├─wcs (WCS)
+│ │ ├─orig_file (str): https://stpubdata.s3.us-east-1.amazonaws.com:443/roman/public/1006/L2/r01006010010010 (truncated)
+│ │ └─coordinate (str): 79.96818985 -69.39764325
+│ └─data (ndarray)
+│   ├─shape (tuple)
+│   │ ├─[0] (int): 200
+│   │ └─[1] (int): 200
+│   └─dtype (Float32DType): float32
+└─history (dict)
+  └─entries (list)
+    └─[0] (HistoryEntry)
+      ├─description (str): Cutout of size (200, 200) at sky coordinates (79.96818985, -69.39764325)
+      ├─time (datetime): 2026-12-10 05:49:57+00:00
+      └─software (Software)
+        ├─name (str): astrocut
+        ├─author (str): Space Telescope Science Institute
+        ├─version (str): 1.5.1
+        └─homepage (str): https://astrocut.readthedocs.io/en/latest/
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that this <code class="docutils literal notranslate"><span class="pre">AsdfFile</span></code> object only contains a cutout array for the science data and a limited metadata dictionary. This is because our cutouts were made in <code class="docutils literal notranslate"><span class="pre">lite</span></code> mode for a more lightweight output. To include all applicable arrays and preserve the original metadata, create the cutouts with <code class="docutils literal notranslate"><span class="pre">lite=False</span></code>. Cutouts created with <code class="docutils literal notranslate"><span class="pre">lite=False</span></code> generally require more memory and take longer to produce than lite cutouts.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print info about the first `HDUList` cutout object</span>
+<span class="n">cutout_fits</span> <span class="o">=</span> <span class="n">asdf_cutout</span><span class="o">.</span><span class="n">fits_cutouts</span><span class="p">[</span><span class="s1">'cutout'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">cutout_fits</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Filename: (No file associated with this HDUList)
+No.    Name      Ver    Type      Cards   Dimensions   Format
+  0  PRIMARY       1 PrimaryHDU       9   ()      
+  1  CUTOUT        1 ImageHDU        65   (200, 200)   float32   
+  2  ASDF          1 BinTableHDU     11   1R x 1C   ['25447B']   
+</pre></div>
+</div>
+</div>
+</div>
+<section id="plot-cutouts-in-pixel-coordinates">
+<h4>Plot Cutouts in Pixel Coordinates<a class="headerlink" href="#plot-cutouts-in-pixel-coordinates" title="Link to this heading">#</a></h4>
+<p>In this section, we’ll plot each of the cutouts in pixel coordinates. The pixel coordinates are shown along the axes, and the cutout is a 200 x 200 pixel square.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_cutout_pixel</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">coords</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Display a cutout in pixel coordinates."""</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Signal (DN/s)'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'Cutout at RA=</span><span class="si">{</span><span class="n">coords</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">°, '</span>
+        <span class="sa">f</span><span class="s1">'Dec=</span><span class="si">{</span><span class="n">coords</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">°'</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Column (pixel)'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Row (pixel)'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+
+<span class="c1"># Loop through each cutout and plot it in pixel coordinates</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">asdf_cutout</span><span class="o">.</span><span class="n">cutouts</span><span class="p">:</span>
+    <span class="n">cutout</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s1">'cutout'</span><span class="p">]</span>
+    <span class="n">cutout_data</span> <span class="o">=</span> <span class="n">cutout</span><span class="o">.</span><span class="n">data</span>
+    <span class="n">plot_cutout_pixel</span><span class="p">(</span><span class="n">cutout_data</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s1">'coordinate'</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/3d336b84cfdce2b9e3e9d65b7689ead16883a58d194344e370248bab0e0325ca.png" src="../../_images/3d336b84cfdce2b9e3e9d65b7689ead16883a58d194344e370248bab0e0325ca.png" />
+<img alt="../../_images/6dba32b41451d34bb9b853ce142fb3861a28b68a1114e9cca939c5c3c42be29a.png" src="../../_images/6dba32b41451d34bb9b853ce142fb3861a28b68a1114e9cca939c5c3c42be29a.png" />
+</div>
+</div>
+</section>
+<section id="plot-cutouts-in-sky-coordinates">
+<h4>Plot Cutouts in Sky Coordinates<a class="headerlink" href="#plot-cutouts-in-sky-coordinates" title="Link to this heading">#</a></h4>
+<p>Now we will plot the cutout in sky coordinates using the projection defined by the WCS object.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We create a convenience function</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_cutout_world</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">coord</span><span class="p">,</span> <span class="n">wcs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Display a cutout in sky coordinates."""</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+        <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+        <span class="n">subplot_kw</span><span class="o">=</span><span class="p">{</span><span class="s1">'projection'</span><span class="p">:</span> <span class="n">wcs</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Signal (DN/s)'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'Cutout at RA=</span><span class="si">{</span><span class="n">coord</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">°, '</span>
+        <span class="sa">f</span><span class="s1">'Dec=</span><span class="si">{</span><span class="n">coord</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">deg</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">°'</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axislabel</span><span class="p">(</span><span class="s1">'Right Ascension'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_axislabel</span><span class="p">(</span><span class="s1">'Declination'</span><span class="p">)</span>
+
+    <span class="c1"># Add grid lines</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'solid'</span><span class="p">)</span>
+
+    <span class="c1"># Overplot the original sky coordinate in cyan</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter_coord</span><span class="p">(</span><span class="n">coord</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'cyan'</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">)</span>
+
+    <span class="c1"># Plot central pixel in white</span>
+    <span class="n">center_y</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">center_x</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">center_x</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">center_y</span><span class="p">],</span>
+        <span class="n">s</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Plot sky coord of central pixel in red</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">wcs</span><span class="p">,</span> <span class="s1">'all_pix2world'</span><span class="p">):</span>
+        <span class="c1"># WCS case</span>
+        <span class="n">ra</span><span class="p">,</span> <span class="n">dec</span> <span class="o">=</span> <span class="n">wcs</span><span class="o">.</span><span class="n">all_pix2world</span><span class="p">(</span><span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># GWCS case</span>
+        <span class="n">ra</span><span class="p">,</span> <span class="n">dec</span> <span class="o">=</span> <span class="n">wcs</span><span class="p">(</span><span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">)</span>
+    <span class="n">cc</span> <span class="o">=</span> <span class="n">SkyCoord</span><span class="p">(</span><span class="n">ra</span><span class="p">,</span> <span class="n">dec</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'deg'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter_coord</span><span class="p">(</span>
+        <span class="n">cc</span><span class="p">,</span>
+        <span class="n">s</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+
+<span class="c1"># Loop through each cutout and plot it in world coordinates</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">asdf_cutout</span><span class="o">.</span><span class="n">cutouts</span><span class="p">:</span>
+    <span class="n">cutout</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s1">'cutout'</span><span class="p">]</span>
+    <span class="n">cutout_data</span> <span class="o">=</span> <span class="n">cutout</span><span class="o">.</span><span class="n">data</span>
+    <span class="n">cutout_wcs</span> <span class="o">=</span> <span class="n">cutout</span><span class="o">.</span><span class="n">wcs</span>
+    <span class="n">cutout_coord</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s1">'coordinate'</span><span class="p">]</span>
+
+    <span class="c1"># Print the cutout wcs</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cutout_wcs</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="c1"># Print FITS WCS position of various sky coordinates</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"SkyCoords Info:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Input Requested'</span><span class="p">,</span> <span class="n">cutout_coord</span><span class="p">)</span>
+
+    <span class="c1"># Plot the cutout in world coordinates</span>
+    <span class="n">plot_cutout_world</span><span class="p">(</span><span class="n">cutout_data</span><span class="p">,</span> <span class="n">cutout_coord</span><span class="p">,</span> <span class="n">cutout_wcs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>WCS Keywords
+
+Number of WCS axes: 2
+CTYPE : 'RA---TAN-SIP' 'DEC--TAN-SIP'
+CUNIT : 'deg' 'deg'
+CRVAL : 79.968154056233 -69.397660325295
+CRPIX : 100.5 100.5
+CD1_1 CD1_2  : -3.9165910110871e-06 2.9108158633136e-05
+CD2_1 CD2_2  : 3.0144418223215e-05 4.0084433759351e-06
+NAXIS : 200  200 
+
+SkyCoords Info:
+Input Requested &lt;SkyCoord (ICRS): (ra, dec) in deg
+    (79.96818985, -69.39764325)&gt;
+</pre></div>
+</div>
+<img alt="../../_images/fa6a7f20b3d3abda8fc2bfd1d77d299317f9ab9546591dcaffcb53100ec7b495.png" src="../../_images/fa6a7f20b3d3abda8fc2bfd1d77d299317f9ab9546591dcaffcb53100ec7b495.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>WCS Keywords
+
+Number of WCS axes: 2
+CTYPE : 'RA---TAN-SIP' 'DEC--TAN-SIP'
+CUNIT : 'deg' 'deg'
+CRVAL : 79.968154056233 -69.397660325295
+CRPIX : -1275.5 459.5
+CD1_1 CD1_2  : -3.9165910110871e-06 2.9108158633136e-05
+CD2_1 CD2_2  : 3.0144418223215e-05 4.0084433759351e-06
+NAXIS : 200  200 
+
+SkyCoords Info:
+Input Requested &lt;SkyCoord (ICRS): (ra, dec) in deg
+    (79.92345, -69.357647)&gt;
+</pre></div>
+</div>
+<img alt="../../_images/42f01251755e46ea25d1e776a8406c711b81e57b4d1f3714a9b45b64abae0d40.png" src="../../_images/42f01251755e46ea25d1e776a8406c711b81e57b4d1f3714a9b45b64abae0d40.png" />
+</div>
+</div>
+<p>Notice we plot three circles for the original input cutout sky coordinate (cyan), the central pixel of the image (white), and the sky coordinate of the central pixel (red). This highlights subtleties in the definition of the “central pixel coordinate” that arise from the coordinate system used and from conversions between coordinate systems. As we demonstrated earlier, the input and computed coordinates can differ when roundtripping between pixel and sky coordinates in GWCS, when converting between FITS WCS and GWCS, due to WCS polynomial distortions. Be mindful of your input coordinates and their locations on the source images when making cutouts. Note that while the distortion will be larger at the edges than the center, they are well within the tolerance of Roman’s astrometric accuracy.</p>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="partial-image-cutouts">
+<h2>Partial Image Cutouts<a class="headerlink" href="#partial-image-cutouts" title="Link to this heading">#</a></h2>
+<p>Sometimes, cutouts are made near the edge of Roman images. In these cases, part of the cutout may fall outside of the original image.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ASDFCutout</span></code> class takes an optional <code class="docutils literal notranslate"><span class="pre">fill_value</span></code> parameter for this circumstance. It describes the value that should be given to any pixels in the cutout that fall outside of the input image. The default value is <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>.</p>
+<p>To illustrate this, we will take a cutout from the upper-right corner of the image. The cutout will be 300 pixels on each side.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Choose a center near the upper-right edge so that part of the</span>
+<span class="c1"># 300-pixel cutout footprint extends beyond the image</span>
+<span class="n">cutout_size</span> <span class="o">=</span> <span class="mi">300</span>
+<span class="n">edge_x</span><span class="p">,</span> <span class="n">edge_y</span> <span class="o">=</span> <span class="mi">4000</span><span class="p">,</span> <span class="mi">4000</span>
+
+<span class="c1"># Convert to sky coordinates</span>
+<span class="n">edge_coord</span> <span class="o">=</span> <span class="n">gwcs</span><span class="o">.</span><span class="n">pixel_to_world</span><span class="p">(</span><span class="n">edge_x</span><span class="p">,</span> <span class="n">edge_y</span><span class="p">)</span>
+
+<span class="c1"># Plot the expected cutout with red square</span>
+<span class="n">tmp</span> <span class="o">=</span> <span class="n">Cutout2D</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">,</span>
+    <span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="n">edge_x</span><span class="p">,</span> <span class="n">edge_y</span><span class="p">),</span>
+    <span class="n">size</span><span class="o">=</span><span class="n">cutout_size</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s1">'partial'</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Input position:"</span><span class="p">,</span> <span class="n">tmp</span><span class="o">.</span><span class="n">input_position_original</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Center original:"</span><span class="p">,</span> <span class="n">tmp</span><span class="o">.</span><span class="n">center_original</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Valid bounding box:"</span><span class="p">,</span> <span class="n">tmp</span><span class="o">.</span><span class="n">bbox_original</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original image shape:"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="c1"># Plot the cutout on the original image</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Signal (DN/s)'</span><span class="p">)</span>
+
+<span class="c1"># Full requested footprint, centered on the requested position</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">(</span>
+    <span class="p">(</span><span class="n">edge_x</span> <span class="o">-</span> <span class="n">cutout_size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">edge_y</span> <span class="o">-</span> <span class="n">cutout_size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">cutout_size</span><span class="p">,</span>
+    <span class="n">cutout_size</span><span class="p">,</span>
+    <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"Requested footprint"</span><span class="p">,</span>
+<span class="p">))</span>
+
+<span class="c1"># Astropy's valid, in-bounds portion</span>
+<span class="n">tmp</span><span class="o">.</span><span class="n">plot_on_original</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"cyan"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Valid region"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">edge_x</span> <span class="o">-</span> <span class="mi">500</span><span class="p">,</span> <span class="n">edge_x</span> <span class="o">+</span> <span class="mi">500</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">edge_y</span> <span class="o">-</span> <span class="mi">500</span><span class="p">,</span> <span class="n">edge_y</span> <span class="o">+</span> <span class="mi">500</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Partial Cutout Footprint Near the Image Edge'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Column (pixel)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Row (pixel)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Input position: (4000, 4000)
+Center original: (3968.5, 3968.5)
+Valid bounding box: ((3850, 4087), (3850, 4087))
+Original image shape: (4088, 4088)
+</pre></div>
+</div>
+<img alt="../../_images/3239b6e95d3a7fc61b2a225096fba10e313435a6c959fdec0bd734e0689865bd.png" src="../../_images/3239b6e95d3a7fc61b2a225096fba10e313435a6c959fdec0bd734e0689865bd.png" />
+</div>
+</div>
+<p>Notice how the top and right side of the requested footprint are outside of the image. We can assign the value of these pixels in our cutout using the <code class="docutils literal notranslate"><span class="pre">fill_value</span></code> parameter. Let’s set the <code class="docutils literal notranslate"><span class="pre">fill_value</span></code> to 0.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create the partial image cutout with fill_value = 0</span>
+<span class="n">asdf_cutout_partial</span> <span class="o">=</span> <span class="n">ASDFCutout</span><span class="p">(</span>
+    <span class="n">asdf_file_uri</span><span class="p">,</span>
+    <span class="n">edge_coord</span><span class="p">,</span>
+    <span class="n">cutout_size</span><span class="p">,</span>
+    <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Get Cutout2D object</span>
+<span class="n">cutout_partial</span> <span class="o">=</span> <span class="n">asdf_cutout_partial</span><span class="o">.</span><span class="n">cutouts</span><span class="p">[</span><span class="s1">'cutout'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Cutout Data Shape:'</span><span class="p">,</span> <span class="n">cutout_partial</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Cutout Original Position:'</span><span class="p">,</span> <span class="n">cutout_partial</span><span class="o">.</span><span class="n">position_original</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Cutout Position:'</span><span class="p">,</span> <span class="n">cutout_partial</span><span class="o">.</span><span class="n">position_cutout</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Cutout Data Shape: (300, 300)
+Cutout Original Position: (4000, 4000)
+Cutout Position: (150, 150)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let’s inspect the cutout object and display it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot cutout in pixel coordinates</span>
+<span class="n">plot_cutout_pixel</span><span class="p">(</span><span class="n">cutout_partial</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">edge_coord</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/02ad5a3bc0af622ef6833260c0a777a9c7337f5b35d45d195b4ead7bbc14e51d.png" src="../../_images/02ad5a3bc0af622ef6833260c0a777a9c7337f5b35d45d195b4ead7bbc14e51d.png" />
+</div>
+</div>
+<p>Now we will plot the cutout in sky coordinates.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print the cutout wcs</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cutout_partial</span><span class="o">.</span><span class="n">wcs</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="c1"># Print FITS WCS position of various sky coordinates</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SkyCoords Info:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Input Requested'</span><span class="p">,</span> <span class="n">edge_coord</span><span class="p">)</span>
+
+<span class="c1"># Plot the figure with wcs</span>
+<span class="n">plot_cutout_world</span><span class="p">(</span><span class="n">cutout_partial</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">edge_coord</span><span class="p">,</span> <span class="n">cutout_partial</span><span class="o">.</span><span class="n">wcs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>WCS Keywords
+
+Number of WCS axes: 2
+CTYPE : 'RA---TAN-SIP' 'DEC--TAN-SIP'
+CUNIT : 'deg' 'deg'
+CRVAL : 79.968154056233 -69.397660325295
+CRPIX : -1805.5 -1805.5
+CD1_1 CD1_2  : -3.9165910110871e-06 2.9108158633136e-05
+CD2_1 CD2_2  : 3.0144418223215e-05 4.0084433759351e-06
+NAXIS : 300  300 
+
+SkyCoords Info:
+Input Requested &lt;SkyCoord (ICRS): (ra, dec) in deg
+    (80.1087114, -69.33060461)&gt;
+</pre></div>
+</div>
+<img alt="../../_images/e25e4c6bb274758275af1399bbdfba222aef254c3f38fd10f995ad843bab2e6d.png" src="../../_images/e25e4c6bb274758275af1399bbdfba222aef254c3f38fd10f995ad843bab2e6d.png" />
+</div>
+</div>
+<p>As expected, the pixels that fall outside of the original image have been assigned a value of 0.</p>
+</section>
+<section id="performance-best-practices">
+<h2>Performance Best Practices<a class="headerlink" href="#performance-best-practices" title="Link to this heading">#</a></h2>
+<p>File access is the largest performance bottleneck when creating ASDF cutouts because each cloud product must be opened and its ASDF structure read. <code class="docutils literal notranslate"><span class="pre">ASDFCutout</span></code> accepts a list of coordinates and processes them while each input file is open, so coordinates for the same file should be submitted together. The <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-research-nexus/accounts-and-credit-allocations/computational-benchmarks">Roman Research Nexus computational benchmarks</a> report approximately 5 seconds to generate a batch of 100 cutouts on a Small server. Actual runtime depends on file size, cache and network conditions, and the selected compute resources. For interactive use within a notebook in the RRN, follow these guidelines:</p>
+<ol class="arabic simple">
+<li><p><strong>Use <code class="docutils literal notranslate"><span class="pre">lite=True</span></code> unless additional arrays or metadata are required:</strong> Lite cutouts are the default and contain the science data and updated world coordinate system. Cutouts created with <code class="docutils literal notranslate"><span class="pre">lite=False</span></code> generally require more memory and take longer to produce.</p></li>
+<li><p><strong>Use a smaller cutout size:</strong> Astrocut stores one in-memory cutout for each valid file-coordinate pair, so memory use increases with both the cutout dimensions and the number of results. Smaller cutouts reduce memory consumption and allow more results to be processed in one call.</p></li>
+<li><p><strong>Pass all requested coordinates in one call:</strong> Once the file is open, Astrocut can create cutouts for all requested coordinates without reopening the file.</p></li>
+<li><p><strong>Pre-filter the file list:</strong> When possible, restrict the input files to those likely to contain the requested coordinates. Astrocut determines which coordinates overlap each image, but it must open every input file to perform that lookup and evaluates every requested coordinate against every file.</p></li>
+<li><p><strong>Keep cutouts in memory when appropriate:</strong> Avoid writing each cutout to disk unless persistent output files are required. Disk usage and write time increase with the number and size of the cutouts, and persistent EFS storage consumes Nexus credits.</p></li>
+<li><p><strong>Iterate over downstream results:</strong> Astrocut creates the base <code class="docutils literal notranslate"><span class="pre">Cutout2D</span></code> objects during initialization. When processing those cutouts sequentially, use iterator methods such as <code class="docutils literal notranslate"><span class="pre">iter_cutouts()</span></code>, <code class="docutils literal notranslate"><span class="pre">iter_asdf_cutouts()</span></code>, or <code class="docutils literal notranslate"><span class="pre">iter_fits_cutouts()</span></code> to avoid additionally materializing an output table and, for ASDF or FITS conversions, an entire converted collection.</p></li>
+</ol>
+<p>As a conservative starting point for interactive Nexus sessions, use <code class="docutils literal notranslate"><span class="pre">lite=True</span></code>, a small cutout size such as 25 pixels, no more than 1,000 coordinates in a call, and no more than 50 input files. Keep the total returned-pixel budget—number of valid file-coordinate pairs × cutout height × cutout width—below 100 million pixels. Because Astrocut evaluates every coordinate against every input file, pre-filter the files and coordinates whenever possible. Adjust these values based on the selected server, the input products, and measured memory use.</p>
+<section id="example-code">
+<h3>Example Code<a class="headerlink" href="#example-code" title="Link to this heading">#</a></h3>
+<section id="example-1">
+<h4>Example 1<a class="headerlink" href="#example-1" title="Link to this heading">#</a></h4>
+<p>This example creates 100 cutouts, each 25 × 25 pixels, from coordinates that form an evenly spaced grid in a single image. This produces a <code class="docutils literal notranslate"><span class="pre">cut.cutouts</span></code> Astropy table containing 100 cutouts.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sources</span> <span class="o">=</span> <span class="p">[</span><span class="n">get_roman_uri</span><span class="p">(</span><span class="s2">"r0100601001001003001_0001_wfi02_f106"</span><span class="p">)]</span>
+<span class="n">coords</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'79.8268 -69.46511'</span><span class="p">,</span> <span class="s1">'79.8631 -69.46342'</span><span class="p">,</span> <span class="s1">'79.8996 -69.46172'</span><span class="p">,</span> <span class="s1">'79.9360 -69.46001'</span><span class="p">,</span>
+    <span class="s1">'79.9726 -69.45829'</span><span class="p">,</span> <span class="s1">'80.0091 -69.45656'</span><span class="p">,</span> <span class="s1">'80.0458 -69.45483'</span><span class="p">,</span> <span class="s1">'80.0824 -69.45309'</span><span class="p">,</span>
+    <span class="s1">'80.1192 -69.45133'</span><span class="p">,</span> <span class="s1">'80.1559 -69.44957'</span><span class="p">,</span> <span class="s1">'79.8217 -69.45187'</span><span class="p">,</span> <span class="s1">'79.8581 -69.45017'</span><span class="p">,</span>
+    <span class="s1">'79.8945 -69.44846'</span><span class="p">,</span> <span class="s1">'79.9309 -69.44674'</span><span class="p">,</span> <span class="s1">'79.9674 -69.44501'</span><span class="p">,</span> <span class="s1">'80.0040 -69.44328'</span><span class="p">,</span>
+    <span class="s1">'80.0406 -69.44154'</span><span class="p">,</span> <span class="s1">'80.0772 -69.43978'</span><span class="p">,</span> <span class="s1">'80.1139 -69.43802'</span><span class="p">,</span> <span class="s1">'80.1506 -69.43626'</span><span class="p">,</span>
+    <span class="s1">'79.8168 -69.43863'</span><span class="p">,</span> <span class="s1">'79.8531 -69.43692'</span><span class="p">,</span> <span class="s1">'79.8895 -69.43520'</span><span class="p">,</span> <span class="s1">'79.9259 -69.43347'</span><span class="p">,</span>
+    <span class="s1">'79.9623 -69.43174'</span><span class="p">,</span> <span class="s1">'79.9989 -69.42999'</span><span class="p">,</span> <span class="s1">'80.0354 -69.42824'</span><span class="p">,</span> <span class="s1">'80.0720 -69.42648'</span><span class="p">,</span>
+    <span class="s1">'80.1087 -69.42471'</span><span class="p">,</span> <span class="s1">'80.1454 -69.42294'</span><span class="p">,</span> <span class="s1">'79.8119 -69.42539'</span><span class="p">,</span> <span class="s1">'79.8482 -69.42367'</span><span class="p">,</span>
+    <span class="s1">'79.8845 -69.42194'</span><span class="p">,</span> <span class="s1">'79.9209 -69.42021'</span><span class="p">,</span> <span class="s1">'79.9573 -69.41846'</span><span class="p">,</span> <span class="s1">'79.9938 -69.41671'</span><span class="p">,</span>
+    <span class="s1">'80.0304 -69.41495'</span><span class="p">,</span> <span class="s1">'80.0669 -69.41318'</span><span class="p">,</span> <span class="s1">'80.1036 -69.41140'</span><span class="p">,</span> <span class="s1">'80.1403 -69.40962'</span><span class="p">,</span>
+    <span class="s1">'79.8070 -69.41215'</span><span class="p">,</span> <span class="s1">'79.8433 -69.41042'</span><span class="p">,</span> <span class="s1">'79.8796 -69.40868'</span><span class="p">,</span> <span class="s1">'79.9160 -69.40694'</span><span class="p">,</span>
+    <span class="s1">'79.9524 -69.40518'</span><span class="p">,</span> <span class="s1">'79.9888 -69.40342'</span><span class="p">,</span> <span class="s1">'80.0254 -69.40165'</span><span class="p">,</span> <span class="s1">'80.0619 -69.39988'</span><span class="p">,</span>
+    <span class="s1">'80.0985 -69.39809'</span><span class="p">,</span> <span class="s1">'80.1352 -69.39630'</span><span class="p">,</span> <span class="s1">'79.8023 -69.39890'</span><span class="p">,</span> <span class="s1">'79.8385 -69.39717'</span><span class="p">,</span>
+    <span class="s1">'79.8748 -69.39542'</span><span class="p">,</span> <span class="s1">'79.9111 -69.39367'</span><span class="p">,</span> <span class="s1">'79.9475 -69.39191'</span><span class="p">,</span> <span class="s1">'79.9839 -69.39014'</span><span class="p">,</span>
+    <span class="s1">'80.0204 -69.38836'</span><span class="p">,</span> <span class="s1">'80.0569 -69.38657'</span><span class="p">,</span> <span class="s1">'80.0935 -69.38478'</span><span class="p">,</span> <span class="s1">'80.1301 -69.38297'</span><span class="p">,</span>
+    <span class="s1">'79.7975 -69.38566'</span><span class="p">,</span> <span class="s1">'79.8337 -69.38391'</span><span class="p">,</span> <span class="s1">'79.8700 -69.38216'</span><span class="p">,</span> <span class="s1">'79.9063 -69.38040'</span><span class="p">,</span>
+    <span class="s1">'79.9427 -69.37863'</span><span class="p">,</span> <span class="s1">'79.9791 -69.37685'</span><span class="p">,</span> <span class="s1">'80.0155 -69.37506'</span><span class="p">,</span> <span class="s1">'80.0520 -69.37327'</span><span class="p">,</span>
+    <span class="s1">'80.0886 -69.37146'</span><span class="p">,</span> <span class="s1">'80.1252 -69.36965'</span><span class="p">,</span> <span class="s1">'79.7929 -69.37242'</span><span class="p">,</span> <span class="s1">'79.8291 -69.37066'</span><span class="p">,</span>
+    <span class="s1">'79.8653 -69.36890'</span><span class="p">,</span> <span class="s1">'79.9016 -69.36713'</span><span class="p">,</span> <span class="s1">'79.9379 -69.36535'</span><span class="p">,</span> <span class="s1">'79.9743 -69.36356'</span><span class="p">,</span>
+    <span class="s1">'80.0107 -69.36177'</span><span class="p">,</span> <span class="s1">'80.0472 -69.35996'</span><span class="p">,</span> <span class="s1">'80.0837 -69.35815'</span><span class="p">,</span> <span class="s1">'80.1203 -69.35633'</span><span class="p">,</span>
+    <span class="s1">'79.7883 -69.35917'</span><span class="p">,</span> <span class="s1">'79.8244 -69.35741'</span><span class="p">,</span> <span class="s1">'79.8606 -69.35564'</span><span class="p">,</span> <span class="s1">'79.8969 -69.35386'</span><span class="p">,</span>
+    <span class="s1">'79.9332 -69.35207'</span><span class="p">,</span> <span class="s1">'79.9695 -69.35027'</span><span class="p">,</span> <span class="s1">'80.0059 -69.34847'</span><span class="p">,</span> <span class="s1">'80.0424 -69.34666'</span><span class="p">,</span>
+    <span class="s1">'80.0789 -69.34483'</span><span class="p">,</span> <span class="s1">'80.1154 -69.34301'</span><span class="p">,</span> <span class="s1">'79.7837 -69.34593'</span><span class="p">,</span> <span class="s1">'79.8199 -69.34415'</span><span class="p">,</span>
+    <span class="s1">'79.8560 -69.34237'</span><span class="p">,</span> <span class="s1">'79.8923 -69.34058'</span><span class="p">,</span> <span class="s1">'79.9285 -69.33879'</span><span class="p">,</span> <span class="s1">'79.9649 -69.33698'</span><span class="p">,</span>
+    <span class="s1">'80.0012 -69.33517'</span><span class="p">,</span> <span class="s1">'80.0376 -69.33335'</span><span class="p">,</span> <span class="s1">'80.0741 -69.33152'</span><span class="p">,</span> <span class="s1">'80.1106 -69.32968'</span>
+<span class="p">]</span>
+<span class="n">cut</span> <span class="o">=</span> <span class="n">ASDFCutout</span><span class="p">(</span><span class="n">sources</span><span class="p">,</span> <span class="n">coords</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="example-2">
+<h4>Example 2<a class="headerlink" href="#example-2" title="Link to this heading">#</a></h4>
+<p>This example passes one list containing 150 coordinates with two input files: 100 coordinates overlap the first image, and 50 overlap the second. This produces a <code class="docutils literal notranslate"><span class="pre">cut.cutouts</span></code> Astropy table containing 150 cutouts.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sources</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">get_roman_uri</span><span class="p">(</span><span class="s2">"r0100601001001003001_0001_wfi02_f106"</span><span class="p">),</span>
+    <span class="n">get_roman_uri</span><span class="p">(</span><span class="s2">"r0108403001001001001_0009_wfi06_f129"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">coords</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'79.8268 -69.46511'</span><span class="p">,</span> <span class="s1">'79.8631 -69.46342'</span><span class="p">,</span> <span class="s1">'79.8996 -69.46172'</span><span class="p">,</span> <span class="s1">'79.9360 -69.46001'</span><span class="p">,</span>
+    <span class="s1">'79.9726 -69.45829'</span><span class="p">,</span> <span class="s1">'80.0091 -69.45656'</span><span class="p">,</span> <span class="s1">'80.0458 -69.45483'</span><span class="p">,</span> <span class="s1">'80.0824 -69.45309'</span><span class="p">,</span>
+    <span class="s1">'80.1192 -69.45133'</span><span class="p">,</span> <span class="s1">'80.1559 -69.44957'</span><span class="p">,</span> <span class="s1">'79.8217 -69.45187'</span><span class="p">,</span> <span class="s1">'79.8581 -69.45017'</span><span class="p">,</span>
+    <span class="s1">'79.8945 -69.44846'</span><span class="p">,</span> <span class="s1">'79.9309 -69.44674'</span><span class="p">,</span> <span class="s1">'79.9674 -69.44501'</span><span class="p">,</span> <span class="s1">'80.0040 -69.44328'</span><span class="p">,</span>
+    <span class="s1">'80.0406 -69.44154'</span><span class="p">,</span> <span class="s1">'80.0772 -69.43978'</span><span class="p">,</span> <span class="s1">'80.1139 -69.43802'</span><span class="p">,</span> <span class="s1">'80.1506 -69.43626'</span><span class="p">,</span>
+    <span class="s1">'79.8168 -69.43863'</span><span class="p">,</span> <span class="s1">'79.8531 -69.43692'</span><span class="p">,</span> <span class="s1">'79.8895 -69.43520'</span><span class="p">,</span> <span class="s1">'79.9259 -69.43347'</span><span class="p">,</span>
+    <span class="s1">'79.9623 -69.43174'</span><span class="p">,</span> <span class="s1">'79.9989 -69.42999'</span><span class="p">,</span> <span class="s1">'80.0354 -69.42824'</span><span class="p">,</span> <span class="s1">'80.0720 -69.42648'</span><span class="p">,</span>
+    <span class="s1">'80.1087 -69.42471'</span><span class="p">,</span> <span class="s1">'80.1454 -69.42294'</span><span class="p">,</span> <span class="s1">'79.8119 -69.42539'</span><span class="p">,</span> <span class="s1">'79.8482 -69.42367'</span><span class="p">,</span>
+    <span class="s1">'79.8845 -69.42194'</span><span class="p">,</span> <span class="s1">'79.9209 -69.42021'</span><span class="p">,</span> <span class="s1">'79.9573 -69.41846'</span><span class="p">,</span> <span class="s1">'79.9938 -69.41671'</span><span class="p">,</span>
+    <span class="s1">'80.0304 -69.41495'</span><span class="p">,</span> <span class="s1">'80.0669 -69.41318'</span><span class="p">,</span> <span class="s1">'80.1036 -69.41140'</span><span class="p">,</span> <span class="s1">'80.1403 -69.40962'</span><span class="p">,</span>
+    <span class="s1">'79.8070 -69.41215'</span><span class="p">,</span> <span class="s1">'79.8433 -69.41042'</span><span class="p">,</span> <span class="s1">'79.8796 -69.40868'</span><span class="p">,</span> <span class="s1">'79.9160 -69.40694'</span><span class="p">,</span>
+    <span class="s1">'79.9524 -69.40518'</span><span class="p">,</span> <span class="s1">'79.9888 -69.40342'</span><span class="p">,</span> <span class="s1">'80.0254 -69.40165'</span><span class="p">,</span> <span class="s1">'80.0619 -69.39988'</span><span class="p">,</span>
+    <span class="s1">'80.0985 -69.39809'</span><span class="p">,</span> <span class="s1">'80.1352 -69.39630'</span><span class="p">,</span> <span class="s1">'79.8023 -69.39890'</span><span class="p">,</span> <span class="s1">'79.8385 -69.39717'</span><span class="p">,</span>
+    <span class="s1">'79.8748 -69.39542'</span><span class="p">,</span> <span class="s1">'79.9111 -69.39367'</span><span class="p">,</span> <span class="s1">'79.9475 -69.39191'</span><span class="p">,</span> <span class="s1">'79.9839 -69.39014'</span><span class="p">,</span>
+    <span class="s1">'80.0204 -69.38836'</span><span class="p">,</span> <span class="s1">'80.0569 -69.38657'</span><span class="p">,</span> <span class="s1">'80.0935 -69.38478'</span><span class="p">,</span> <span class="s1">'80.1301 -69.38297'</span><span class="p">,</span>
+    <span class="s1">'79.7975 -69.38566'</span><span class="p">,</span> <span class="s1">'79.8337 -69.38391'</span><span class="p">,</span> <span class="s1">'79.8700 -69.38216'</span><span class="p">,</span> <span class="s1">'79.9063 -69.38040'</span><span class="p">,</span>
+    <span class="s1">'79.9427 -69.37863'</span><span class="p">,</span> <span class="s1">'79.9791 -69.37685'</span><span class="p">,</span> <span class="s1">'80.0155 -69.37506'</span><span class="p">,</span> <span class="s1">'80.0520 -69.37327'</span><span class="p">,</span>
+    <span class="s1">'80.0886 -69.37146'</span><span class="p">,</span> <span class="s1">'80.1252 -69.36965'</span><span class="p">,</span> <span class="s1">'79.7929 -69.37242'</span><span class="p">,</span> <span class="s1">'79.8291 -69.37066'</span><span class="p">,</span>
+    <span class="s1">'79.8653 -69.36890'</span><span class="p">,</span> <span class="s1">'79.9016 -69.36713'</span><span class="p">,</span> <span class="s1">'79.9379 -69.36535'</span><span class="p">,</span> <span class="s1">'79.9743 -69.36356'</span><span class="p">,</span>
+    <span class="s1">'80.0107 -69.36177'</span><span class="p">,</span> <span class="s1">'80.0472 -69.35996'</span><span class="p">,</span> <span class="s1">'80.0837 -69.35815'</span><span class="p">,</span> <span class="s1">'80.1203 -69.35633'</span><span class="p">,</span>
+    <span class="s1">'79.7883 -69.35917'</span><span class="p">,</span> <span class="s1">'79.8244 -69.35741'</span><span class="p">,</span> <span class="s1">'79.8606 -69.35564'</span><span class="p">,</span> <span class="s1">'79.8969 -69.35386'</span><span class="p">,</span>
+    <span class="s1">'79.9332 -69.35207'</span><span class="p">,</span> <span class="s1">'79.9695 -69.35027'</span><span class="p">,</span> <span class="s1">'80.0059 -69.34847'</span><span class="p">,</span> <span class="s1">'80.0424 -69.34666'</span><span class="p">,</span>
+    <span class="s1">'80.0789 -69.34483'</span><span class="p">,</span> <span class="s1">'80.1154 -69.34301'</span><span class="p">,</span> <span class="s1">'79.7837 -69.34593'</span><span class="p">,</span> <span class="s1">'79.8199 -69.34415'</span><span class="p">,</span>
+    <span class="s1">'79.8560 -69.34237'</span><span class="p">,</span> <span class="s1">'79.8923 -69.34058'</span><span class="p">,</span> <span class="s1">'79.9285 -69.33879'</span><span class="p">,</span> <span class="s1">'79.9649 -69.33698'</span><span class="p">,</span>
+    <span class="s1">'80.0012 -69.33517'</span><span class="p">,</span> <span class="s1">'80.0376 -69.33335'</span><span class="p">,</span> <span class="s1">'80.0741 -69.33152'</span><span class="p">,</span> <span class="s1">'80.1106 -69.32968'</span><span class="p">,</span>
+    <span class="s1">'264.5686 73.13382'</span><span class="p">,</span> <span class="s1">'264.5950 73.13676'</span><span class="p">,</span> <span class="s1">'264.5300 73.13816'</span><span class="p">,</span> <span class="s1">'264.5925 73.12086'</span><span class="p">,</span>
+    <span class="s1">'264.5823 73.14971'</span><span class="p">,</span> <span class="s1">'264.5149 73.12429'</span><span class="p">,</span> <span class="s1">'264.6383 73.12967'</span><span class="p">,</span> <span class="s1">'264.5208 73.15160'</span><span class="p">,</span>
+    <span class="s1">'264.5632 73.11046'</span><span class="p">,</span> <span class="s1">'264.6310 73.15007'</span><span class="p">,</span> <span class="s1">'264.4773 73.13453'</span><span class="p">,</span> <span class="s1">'264.6403 73.11458'</span><span class="p">,</span>
+    <span class="s1">'264.5577 73.16249'</span><span class="p">,</span> <span class="s1">'264.5071 73.11054'</span><span class="p">,</span> <span class="s1">'264.6741 73.13828'</span><span class="p">,</span> <span class="s1">'264.4729 73.15178'</span><span class="p">,</span>
+    <span class="s1">'264.6008 73.10144'</span><span class="p">,</span> <span class="s1">'264.6210 73.16367'</span><span class="p">,</span> <span class="s1">'264.4544 73.12261'</span><span class="p">,</span> <span class="s1">'264.6854 73.11895'</span><span class="p">,</span>
+    <span class="s1">'264.5113 73.16781'</span><span class="p">,</span> <span class="s1">'264.5317 73.09777'</span><span class="p">,</span> <span class="s1">'264.6838 73.15227'</span><span class="p">,</span> <span class="s1">'264.4326 73.14337'</span><span class="p">,</span>
+    <span class="s1">'264.6520 73.09976'</span><span class="p">,</span> <span class="s1">'264.5839 73.17473'</span><span class="p">,</span> <span class="s1">'264.4580 73.10737'</span><span class="p">,</span> <span class="s1">'264.7179 73.13065'</span><span class="p">,</span>
+    <span class="s1">'264.4578 73.16557'</span><span class="p">,</span> <span class="s1">'264.5790 73.08899'</span><span class="p">,</span> <span class="s1">'264.6669 73.16777'</span><span class="p">,</span> <span class="s1">'264.4095 73.12882'</span><span class="p">,</span>
+    <span class="s1">'264.7039 73.10572'</span><span class="p">,</span> <span class="s1">'264.5286 73.18051'</span><span class="p">,</span> <span class="s1">'264.4880 73.09238'</span><span class="p">,</span> <span class="s1">'264.7294 73.14723'</span><span class="p">,</span>
+    <span class="s1">'264.4095 73.15583'</span><span class="p">,</span> <span class="s1">'264.6395 73.08652'</span><span class="p">,</span> <span class="s1">'264.6249 73.18133'</span><span class="p">,</span> <span class="s1">'264.4106 73.11085'</span><span class="p">,</span>
+    <span class="s1">'264.7451 73.11876'</span><span class="p">,</span> <span class="s1">'264.4651 73.17917'</span><span class="p">,</span> <span class="s1">'264.5407 73.08090'</span><span class="p">,</span> <span class="s1">'264.7150 73.16572'</span><span class="p">,</span>
+    <span class="s1">'264.3770 73.13972'</span><span class="p">,</span> <span class="s1">'264.7024 73.09163'</span><span class="p">,</span> <span class="s1">'264.5632 73.18995'</span><span class="p">,</span> <span class="s1">'264.4386 73.09258'</span><span class="p">,</span>
+    <span class="s1">'264.7662 73.13723'</span><span class="p">,</span> <span class="s1">'264.4046 73.17004'</span>
+<span class="p">]</span>
+<span class="n">cut</span> <span class="o">=</span> <span class="n">ASDFCutout</span><span class="p">(</span><span class="n">sources</span><span class="p">,</span> <span class="n">coords</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For coordinates that do not overlap within an image, <code class="docutils literal notranslate"><span class="pre">astrocut</span></code> will issue a <code class="docutils literal notranslate"><span class="pre">DataWarning</span></code>, e.g.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">WARNING</span><span class="p">:</span> <span class="n">DataWarning</span><span class="p">:</span> <span class="n">Cutout</span> <span class="n">of</span> <span class="n">r0100601001001003001_0001_wfi02_f106_cal</span><span class="o">.</span><span class="n">asdf</span> <span class="n">at</span> <span class="o">&lt;</span><span class="n">SkyCoord</span> <span class="p">(</span><span class="n">ICRS</span><span class="p">):</span> <span class="p">(</span><span class="n">ra</span><span class="p">,</span> <span class="n">dec</span><span class="p">)</span> <span class="ow">in</span> <span class="n">deg</span>
+    <span class="p">(</span><span class="mf">264.5686</span><span class="p">,</span> <span class="mf">73.13382</span><span class="p">)</span><span class="o">&gt;</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">overlap</span> <span class="n">the</span> <span class="n">image</span><span class="o">.</span> <span class="n">Skipping</span> <span class="n">this</span> <span class="n">coordinate</span> <span class="k">for</span> <span class="n">this</span> <span class="n">file</span><span class="o">.</span> <span class="p">[</span><span class="n">astrocut</span><span class="o">.</span><span class="n">asdf_cutout</span><span class="p">]</span>    
+</pre></div>
+</div>
+<p>To suppress these warnings, you can do the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astrocut</span><span class="w"> </span><span class="kn">import</span> <span class="n">ASDFCutout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astrocut.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataWarning</span>
+
+<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s1">'ignore'</span><span class="p">,</span> <span class="n">DataWarning</span><span class="p">)</span>
+    <span class="n">cut2</span> <span class="o">=</span> <span class="n">ASDFCutout</span><span class="p">(</span><span class="n">sources</span><span class="p">,</span> <span class="n">coords</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="additional-resources">
+<h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://astrocut.readthedocs.io">Astrocut Documentation</a></p></li>
+<li><p><a class="reference external" href="https://asdf.readthedocs.io/en/latest/">Advanced Scientific Data Format Documentation</a></p></li>
+</ul>
+</section>
+<section id="about-this-notebook">
+<h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
+<p><strong>Authors</strong>: T. Dutkiewicz, B. Cherinka, S. Bianco, R. Diaz</p>
+<p><strong>Last Updated</strong>: 2026-12-09</p>
+<table width="100%" style="border:none; border-collapse:collapse;">
+  <tr style="border:none;">
+    <td style="border:none; width:180px; white-space:nowrap;">
+       <a href="#top" style="text-decoration:none; color:#0066cc;"> Top of page</a>
+    </td>
+    <td style="border:none; text-align:center;">
+        <img src="https://raw.githubusercontent.com/spacetelescope/roman_notebooks/refs/heads/main/roman_logo.png" alt="Nancy Grace Roman Space Telescope logo" width="50px">
+    </td>
+    <td style="border:none; text-align:right;">
+       <img src="https://raw.githubusercontent.com/spacetelescope/roman_notebooks/refs/heads/main/stsci_logo2.png" alt="Space Telescope Science Institute logo" width="90">
+    </td>
+  </tr>
+</table></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "spacetelescope/roman_notebooks",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "roman_cal"
+        },
+        kernelOptions: {
+            name: "roman_cal",
+            path: "./notebooks/roman_cutouts"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'roman_cal'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../rist/rist.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">The Roman Interactive Sensitivity Tool (RIST)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../romanisim/romanisim.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Simulating WFI Imaging Data with Roman I-Sim</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-information-and-read-only-status">Kernel Information and Read-Only Status</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#disclaimer">Disclaimer</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examine-coordinates">Examine Coordinates</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gwcs">GWCS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coordinate-analysis">Coordinate Analysis</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-asdf-image-cutout">Creating the ASDF Image Cutout</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-the-asdf-cutout-object">Inspecting the ASDF Cutout Object</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-cutouts-in-pixel-coordinates">Plot Cutouts in Pixel Coordinates</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-cutouts-in-sky-coordinates">Plot Cutouts in Sky Coordinates</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#partial-image-cutouts">Partial Image Cutouts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-best-practices">Performance Best Practices</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-code">Example Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-1">Example 1</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2">Example 2</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By STScI
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
