@@ -336,8 +336,6 @@ class VisibilityCalculator:
             sin_dec_s = np.sin(self.sun_coord.dec.radian)
             cc_s = cos_ra_s * cos_dec_s
             sc_s = sin_ra_s * cos_dec_s
-            cs_s = cos_ra_s * sin_dec_s
-            ss_s = sin_ra_s * sin_dec_s
             cc_t = cos_ra_t * cos_dec_t
             sc_t = sin_ra_t * cos_dec_t
             cs_t = cos_ra_t * sin_dec_t
