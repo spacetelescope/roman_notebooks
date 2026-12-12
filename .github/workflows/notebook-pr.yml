@@ -8,6 +8,9 @@ on:
     branches: [ main ]
     paths:
       - 'notebooks/**'
+      - '.github/workflows/notebook-pr.yml'
+      - 'scripts/collect_pr_links.py'
+      - 'scripts/test_collect_pr_links.py'
       - 'requirements.txt'
       - 'pyproject.toml'
       - '*.yml'
@@ -57,6 +60,7 @@ jobs:
     uses: spacetelescope/notebook-ci-actions/.github/workflows/notebook-ci-unified.yml@v1
     with:
       execution-mode: 'pr'
+      enable-link-check: false                  # Roman checks only new links below.
       python-version: '3.13'                    # Adjust as needed
       # conda-environment: 'hstcal'             # Uncomment and adjust for custom conda env
       # custom-requirements: 'custom-reqs.txt'  # Uncomment for custom requirements
@@ -75,7 +79,55 @@ jobs:
       CASJOBS_USERID: ${{ secrets.CASJOBS_USERID }}
       CASJOBS_PW: ${{ secrets.CASJOBS_PW }}
 
+  link-check-pr:
+    name: Link Check (new PR links)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
 
+      - name: Collect new links
+        id: links
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python -m pip install "markdown-it-py==3.0.0" "linkify-it-py==2.2.0"
+          python -m unittest discover -s scripts -p test_collect_pr_links.py
+          # The containerized checker can read files in the checkout.
+          manifest="$(mktemp .pr-links-XXXXXXXX.md)"
+          python scripts/collect_pr_links.py "$BASE_SHA" "$PR_HEAD_SHA" "$manifest"
+          if [ -s "$manifest" ]; then
+            printf 'manifest=%s\n' "$manifest" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No new or changed external links."
+          fi
 
-
+      - name: Verify external links
+        if: steps.links.outputs.manifest != ''
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --scheme http
+            --scheme https
+            --method get
+            --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/151 Safari/537.36"
+            --header "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+            --max-concurrency 16
+            --host-concurrency 2
+            --host-request-interval 500ms
+            --max-retries 3
+            --accept "100..=103,200..=299,403,405"
+            "${{ steps.links.outputs.manifest }}"
+          token: ${{ github.token }}
+          fail: true
+          jobSummary: true
