@@ -7,4 +7,4 @@ jobs:
   Scheduled:
    uses: spacetelescope/notebook-ci-actions/.github/workflows/broken_link_checker.yml@v1
    with:
-     website_url: "https://spacetelescope.github.io/roman_notebooks/intro.html"
+     website_url: "https://spacetelescope.github.io/roman_notebooks/README.html"
