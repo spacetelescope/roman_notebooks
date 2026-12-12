@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -461,7 +462,7 @@
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-next">What is next</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
             </nav>
         </div>
@@ -478,8 +479,8 @@
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
-<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+<p>To run this notebook, please select the “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g., <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
@@ -489,10 +490,10 @@
 </section>
 <section id="reference-data">
 <h2>Reference Data<a class="headerlink" href="#reference-data" title="Link to this heading">#</a></h2>
-<p>The cell below will check to ensure ancillary reference files for <code class="docutils literal notranslate"><span class="pre">pandeia</span></code> package are installed. If not, it will download the ancillary reference files and install them under your home directory (i.e., <code class="docutils literal notranslate"><span class="pre">${HOME}/refdata/</span></code>).</p>
+<p>The cell below will check to ensure ancillary reference files for the <code class="docutils literal notranslate"><span class="pre">pandeia</span></code> package are installed. If not, it will download the ancillary reference files and install them under your home directory (i.e., <code class="docutils literal notranslate"><span class="pre">${HOME}/refdata/</span></code>).</p>
 <section id="local-run-settings">
 <h3>Local Run Settings<a class="headerlink" href="#local-run-settings" title="Link to this heading">#</a></h3>
-<p>If you want to run the notebook in your local machine, refer to the information in <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation</span></a> instructions before proceeding with the notebook. The instructions provide inportant information about setting up your environment, installing dependnecies, and adding to your working directory scripts to help with the reference data installation.</p>
+<p>If you want to run the notebook on your local machine, refer to the <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation instructions</span></a> before proceeding with the notebook. The instructions provide important information about setting up your environment, installing dependencies, and adding to your working directory scripts to help with the reference data installation.</p>
 <p>Depending on which (if any) reference data are missing, this cell may take several minutes to execute.</p>
 </section>
 <section id="on-the-roman-research-nexus">
@@ -600,10 +601,10 @@ Reference data paths set to:
 </div>
 </div>
 </div>
-<p>We set <code class="docutils literal notranslate"><span class="pre">FILTER</span></code> as global variable before beginning since all examples make use of the same F129 imaging filter. Please note that a filter definition in <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> is case-sensitive and will only take lower-case letters for filter names.</p>
+<p>We set <code class="docutils literal notranslate"><span class="pre">FILTER</span></code> as a global variable before beginning since all examples make use of the same F129 imaging filter. Please note that a filter definition in <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> is case-sensitive and will only take lower-case letters for filter names.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pandeia's filter definitaion is case-sensitive and will only take lower-case letters for filter names </span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pandeia's filter definition is case-sensitive and will only take lower-case letters for filter names </span>
 <span class="n">FILTER</span> <span class="o">=</span> <span class="s1">'f129'</span>
 </pre></div>
 </div>
@@ -619,7 +620,7 @@ Reference data paths set to:
 <p>We first create a default calculation using Pandeia’s built-in function <code class="docutils literal notranslate"><span class="pre">build_default_calc(&lt;telescope&gt;,</span> <span class="pre">&lt;instrument&gt;,</span> <span class="pre">&lt;mode&gt;)</span></code>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a default calculation using Roman's WFI with an imaing mode</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a default calculation using Roman's WFI with an imaging mode</span>
 <span class="n">calc</span> <span class="o">=</span> <span class="n">build_default_calc</span><span class="p">(</span><span class="s1">'roman'</span><span class="p">,</span> <span class="s1">'wfi'</span><span class="p">,</span> <span class="s1">'imaging'</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -726,14 +727,14 @@ Reference data paths set to:
 </div>
 </div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">build_default_calc</span></code> created a scene with a single point source to observe with SCA01, F158 filter, “im_135_8” MA table, with no truncatation, and with a single exposure. With the WFI, an exposure refers to a single multi-accum sequence of the detector array at a single dither point in the dither pattern.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">build_default_calc</span></code> created a scene with a single point source to observe with SCA01, F158 filter, “im_135_8” MA table, with no truncation, and with a single exposure. With the WFI, an exposure refers to a single multi-accum sequence of the detector array at a single dither point in the dither pattern.</p>
 <p>Next, we define the observing setup and make some changes to the default setting. In this case, we will set up an observation with 3 exposures that is truncated after 6 resultants.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Editing the configuration file</span>
 <span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'instrument'</span><span class="p">][</span><span class="s1">'filter'</span><span class="p">]</span> <span class="o">=</span> <span class="n">FILTER</span>  <span class="c1"># Setting the filter to F129</span>
 <span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'detector'</span><span class="p">][</span><span class="s1">'nexp'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># Taking three exposures of multi-accum sequence</span>
-<span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'detector'</span><span class="p">][</span><span class="s1">'nresultants'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">6</span>  <span class="c1"># Truncate after 6 resultant</span>
+<span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'detector'</span><span class="p">][</span><span class="s1">'nresultants'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">6</span>  <span class="c1"># Truncate after 6 resultants</span>
 </pre></div>
 </div>
 </div>
@@ -755,7 +756,7 @@ Reference data paths set to:
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Perform the calculation</span>
 <span class="n">report</span> <span class="o">=</span> <span class="n">perform_calculation</span><span class="p">(</span><span class="n">calc</span><span class="p">)</span>
 
-<span class="c1"># Extract the S/N vallue</span>
+<span class="c1"># Extract the S/N value</span>
 <span class="n">sn</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s1">'scalar'</span><span class="p">][</span><span class="s1">'sn'</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Estimated S/N: </span><span class="si">{</span><span class="n">sn</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
@@ -851,7 +852,7 @@ Reference data paths set to:
 </div>
 </div>
 </div>
-<p>Now we can estimate the magnitude of the star that in 10 exposures reaches an S/N = 5</p>
+<p>Now we can estimate the magnitude of the star that in 10 exposures reaches an S/N = 5.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SN</span> <span class="o">=</span> <span class="mi">5</span>
@@ -874,7 +875,7 @@ Reference data paths set to:
 <section id="step-2-determining-optimal-number-of-exposures">
 <h4>Step 2: Determining Optimal Number of Exposures<a class="headerlink" href="#step-2-determining-optimal-number-of-exposures" title="Link to this heading">#</a></h4>
 <p>With the magnitude determined, we then calculate the optimal number of exposures required to achieve a specified S/N for a known flux. This is done by simulating observations with varying numbers of exposures, identifying the minimum exposure count necessary to meet or exceed the target S/N. This ensures efficient use of telescope time while maintaining data quality.</p>
-<p>The following helper functions use <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> to simulate a range of scenes with different numbers of exposures in order to estimate the optimal observing time to reach the expected limiting magnitude for a source with a given flux. As above, we assume a point source with a flat spetrum, and the MA table is set to the “c2a_img_hlwas” table, truncated to 6 resultants.</p>
+<p>The following helper functions use <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> to simulate a range of scenes with different numbers of exposures in order to estimate the optimal observing time to reach the expected limiting magnitude for a source with a given flux. As above, we assume a point source with a flat spectrum, and the MA table is set to the “c2a_img_hlwas” table, truncated to 6 resultants.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_nexp2sn_</span><span class="p">(</span><span class="n">nexp</span><span class="p">,</span> <span class="n">calc</span><span class="p">,</span> <span class="n">sntarget</span><span class="p">):</span>
@@ -911,7 +912,7 @@ Reference data paths set to:
 <span class="sd">        AB Magnitude of source</span>
 <span class="sd">    bracket : tuple, default (1, 1000)</span>
 <span class="sd">        Range of magnitudes to test</span>
-<span class="sd">    xtold: float, default 0.1</span>
+<span class="sd">    xtol: float, default 0.1</span>
 <span class="sd">        Target tolerance for minimizer</span>
 
 <span class="sd">    Returns</span>
@@ -998,7 +999,7 @@ Exposure time: 31956.76
 </section>
 <section id="modifying-the-spectral-energy-distribution">
 <h3>Modifying the Spectral Energy Distribution<a class="headerlink" href="#modifying-the-spectral-energy-distribution" title="Link to this heading">#</a></h3>
-<p>While previous examples assume a point source with a flat SED, <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> also offers the ability to use a a variety of different shapes and spectral inputs. In the example below, we calculate the SNR for an A0V star (Phoenix model) of magnitude 25 AB, observed in the F129 band, with 3 exposures of the default MA table (“im_135_8”, with no truncation). For more information on how to implement complex scenes with a variety of shapes and SEDs, please refer to the <a class="reference external" href="https://jwst-docs.stsci.edu/jwst-exposure-time-calculator-overview/jwst-etc-pandeia-engine-tutorial/pandeia-quickstart#PandeiaQuickstart-Samplecode">JWST Tutorials</a>.</p>
+<p>While previous examples assume a point source with a flat SED, <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> also offers the ability to use a variety of different shapes and spectral inputs. In the example below, we calculate the SNR for an A0V star (Phoenix model) of magnitude 25 AB, observed in the F129 band, with 3 exposures of the default MA table (“im_135_8”, with no truncation). For more information on how to implement complex scenes with a variety of shapes and SEDs, please refer to the <a class="reference external" href="https://jwst-docs.stsci.edu/jwst-exposure-time-calculator-overview/jwst-etc-pandeia-engine-tutorial/pandeia-quickstart#PandeiaQuickstart-Samplecode">JWST Tutorials</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define the default observation</span>
@@ -1045,12 +1046,12 @@ Exposure time: 31956.76
 <p>In this example, we show a real science case using NGC2506-G31, a G1V standard star that is used as a cross-mission calibration standard for both JWST and HST observations. We would like to see if Roman can observe the same star and if so, with which observing setup. We are interested in placing the star on SCA11.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a default calculation using Roman's WFI with an imaing mode</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a default calculation using Roman's WFI with an imaging mode</span>
 <span class="n">calc</span> <span class="o">=</span> <span class="n">build_default_calc</span><span class="p">(</span><span class="s1">'roman'</span><span class="p">,</span> <span class="s1">'wfi'</span><span class="p">,</span> <span class="s1">'imaging'</span><span class="p">)</span>
 
 <span class="c1"># Update the observation parameters</span>
 <span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'instrument'</span><span class="p">][</span><span class="s1">'filter'</span><span class="p">]</span> <span class="o">=</span> <span class="n">FILTER</span>  <span class="c1"># Setting the filter to F129</span>
-<span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'instrument'</span><span class="p">][</span><span class="s1">'detector'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'wfi11'</span>  <span class="c1"># Setting the detector fo WFI11</span>
+<span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'instrument'</span><span class="p">][</span><span class="s1">'detector'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'wfi11'</span>  <span class="c1"># Setting the detector to WFI11</span>
 <span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'detector'</span><span class="p">][</span><span class="s1">'nexp'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># Taking one exposure of multi-accum sequence</span>
 <span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'detector'</span><span class="p">][</span><span class="s1">'ma_table_name'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'im_135_8'</span>  <span class="c1"># Using the default MA table</span>
 <span class="n">calc</span><span class="p">[</span><span class="s1">'configuration'</span><span class="p">][</span><span class="s1">'detector'</span><span class="p">][</span><span class="s1">'nresultants'</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>  <span class="c1"># No truncation of the MA table</span>
@@ -1071,7 +1072,7 @@ Exposure time: 31956.76
 </div>
 </div>
 </div>
-<p>With the calculation ran, we would like to check to see if there are any warning messages from the report. You can access the warnings through the the “warnings” dictionary.</p>
+<p>With the calculation run, we would like to check to see if there are any warning messages from the report. You can access the warnings through the “warnings” dictionary.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># print warnings in a list</span>
@@ -1100,7 +1101,7 @@ Exposure time: 31956.76
 </div>
 </div>
 </div>
-<p>We see that there is a pixel that is partially saturated. If you are concerned that there is a partially saturated pixel, you can check the report to see what the maximum number of resultants is to avoid having the brighest pixel on the detector getting saturated. You can access this information through the “sat_nresultants” key within the “scalar” dictionary.</p>
+<p>We see that there is a pixel that is partially saturated. If you are concerned that there is a partially saturated pixel, you can check the report to see what the maximum number of resultants is to avoid having the brightest pixel on the detector getting saturated. You can access this information through the “sat_nresultants” key within the “scalar” dictionary.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s1">'scalar'</span><span class="p">][</span><span class="s1">'sat_nresultants'</span><span class="p">])</span>
@@ -1140,7 +1141,7 @@ Exposure time: 31956.76
 </div>
 </div>
 <p>The answer turns out to be 4.</p>
-<p>Although we know the actual coordinate of this star, <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> engine does not support a simulation at a specific location or time, as the engine comes with canned backgrounds at the locations that are representative locations for the footprints of three Core Community Surveys (see the <a class="reference external" href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/assessing-background-levels-for-wfi-observations#AssessingBackgroundLevelsforWFIObservations-Fig-Background">Background Models in the Roman WFI ETC</a> section in RDox for more details).</p>
+<p>Although we know the actual coordinate of this star, the <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> engine does not support a simulation at a specific location or time, as the engine comes with canned backgrounds at the locations that are representative locations for the footprints of three Core Community Surveys (see the <a class="reference external" href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/assessing-background-levels-for-wfi-observations#AssessingBackgroundLevelsforWFIObservations-Fig-Background">Background Models in the Roman WFI ETC</a> section in RDox for more details).</p>
 <p>If you would like to see how the SNR changes with time at the specific location of this star, you have to use the web application of the ETC that is available at the <a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools/roman-wfi-exposure-time-calculator">Roman WFI ETC</a>.</p>
 </section>
 <section id="modifying-the-background">
@@ -1148,7 +1149,7 @@ Exposure time: 31956.76
 <p><code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> defines the background using 2 values in the configuration dictionary: <code class="docutils literal notranslate"><span class="pre">background</span></code> and <code class="docutils literal notranslate"><span class="pre">background_level</span></code>. Combination of these two values determines whether a pre-computed background data (the canned background) or a user-supplied background data (custom background) is used. As of <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> version 2025.9, the default values used by the engine are <code class="docutils literal notranslate"><span class="pre">hlwas-medium_field1</span></code> for the background and <code class="docutils literal notranslate"><span class="pre">medium</span></code> for the background_level.</p>
 <section id="canned-backgrounds">
 <h4>Canned Backgrounds<a class="headerlink" href="#canned-backgrounds" title="Link to this heading">#</a></h4>
-<p>The <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> engine is shipped with a set of pre-computed backgrounds that are generated by the Roman Backgrounds Tool (RBT) at various locations within the 3 Core Community Surveys (CCS). Please refer to the <a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools-handbook-home/roman-wfi-exposure-time-calculator/roman-interactive-sensitivity-tool">Pandeia Engine &amp; Roman Interactive Sensitivity Tool (RIST)</a> section “Tunable Parameters of RIST” for the details. The followings are valid values for the background configuration dictionaries:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Pandeia</span></code> engine is shipped with a set of pre-computed backgrounds that are generated by the Roman Backgrounds Tool (RBT) at various locations within the 3 Core Community Surveys (CCS). Please refer to the <a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools-handbook-home/roman-wfi-exposure-time-calculator/roman-interactive-sensitivity-tool">Pandeia Engine &amp; Roman Interactive Sensitivity Tool (RIST)</a> section “Tunable Parameters of RIST” for the details. The following are valid values for the background configuration dictionaries:</p>
 <ul class="simple">
 <li><p>calc[‘background’]</p>
 <ul>
@@ -1170,7 +1171,7 @@ Exposure time: 31956.76
 </ul>
 </li>
 </ul>
-<p>In the code below, we show how to set up the imaging observation and change the background and level to <code class="docutils literal notranslate"><span class="pre">hltds</span></code> and  <code class="docutils literal notranslate"><span class="pre">medium</span></code>, respectively.</p>
+<p>In the code below, we show how to set up the imaging observation and change the background and level to <code class="docutils literal notranslate"><span class="pre">hltds</span></code> and <code class="docutils literal notranslate"><span class="pre">medium</span></code>, respectively.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get Default Parameters</span>
@@ -1270,10 +1271,10 @@ Exposure time: 31956.76
 <p>For calculations that completed successfully, the Web ETC provides a downloadable tar file in the <em><strong>Downloads</strong></em> tab in the <em><strong>Reports</strong></em> pane that contains useful products for additional offline analysis. One of the files contains the input configurations for the calculation in a json file (input.json). In this example, we show how to read in the input.json file in Pandeia and re-run the calculation again.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Defining file wit ETC configuration</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Defining file with ETC configuration</span>
 <span class="n">calculation</span> <span class="o">=</span> <span class="s2">"/your_dir/input.json"</span>
 
-<span class="c1"># load the JSON file if exists, ortherwise uses previous scene</span>
+<span class="c1"># load the JSON file if exists, otherwise uses previous scene</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">calculation</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">calcfile</span><span class="p">:</span>
         <span class="n">calc</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">calcfile</span><span class="p">)</span>
@@ -1384,7 +1385,7 @@ Average Number of Cosmic Ray Events
 <ul class="simple">
 <li><p>The Roman User Documentation’s <a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools-handbook-home/pandeia-for-roman">“Pandeia for Roman”</a> page and associated overview.</p></li>
 <li><p>Full API references for <a class="reference external" href="https://outerspace.stsci.edu/display/PEN/Pandeia+Engine+Input+API">Pandeia Engine inputs</a> and <a class="reference external" href="https://outerspace.stsci.edu/display/PEN/Pandeia+Engine+Output+API">Pandeia Engine outputs</a>.</p></li>
-<li><p>The <a class="reference external" href="https://roman-docs.stsci.edu/roman-help-desk-at-stsci">Roman Help Desk</a>, an official outlet for user questions about Pandeia.</p></li>
+<li><p>The <a class="reference external" href="https://romanhelp.stsci.edu">Roman Help Desk</a>, an official outlet for user questions about Pandeia.</p></li>
 <li><p><a class="reference external" href="https://jwst-docs.stsci.edu/jwst-exposure-time-calculator-overview/jwst-etc-pandeia-engine-tutorial/pandeia-quickstart#PandeiaQuickstart-Samplecode">Pandeia JWST Tutorials</a></p></li>
 </ul>
 </section>
@@ -1392,17 +1393,17 @@ Average Number of Cosmic Ray Events
 <section id="what-is-next">
 <h2>What is next<a class="headerlink" href="#what-is-next" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Estimate the SNR for a variety of target brightnesses and filters using <a class="reference internal" href="../rist/rist.html"><span class="std std-doc">RIST</span></a> a simplified, interactive version of Pandeia.</p></li>
+<li><p>Estimate the SNR for a variety of target brightnesses and filters using <a class="reference internal" href="../rist/rist.html"><span class="std std-doc">RIST</span></a>, a simplified, interactive version of Pandeia.</p></li>
 <li><p>Estimate the brightness of sources observed with Roman WFI using <a class="reference internal" href="../synphot/synphot.html"><span class="std std-doc">Synphot</span></a>, the Synthetic photometry software.</p></li>
-<li><p>Generate WFI simulated Point Spread Functions using <a class="reference internal" href="../stpsf/stpsf.html"><span class="std std-doc">STPSF</span></a></p></li>
+<li><p>Generate WFI simulated Point Spread Functions using <a class="reference internal" href="../stpsf/stpsf.html"><span class="std std-doc">STPSF</span></a>.</p></li>
 <li><p>Explore and visualize time-variable Roman sky backgrounds (zodiacal, ISM, thermal) across wavelength, sky position, and calendar date to support observation planning using the <a class="reference internal" href="../background_visualization_tool/RBVT.html"><span class="std std-doc">Roman Background Visualization Tool (RBVT)</span></a>.</p></li>
 <li><p>Visualize the on-sky footprint of an APT program and generate optional exposure summaries or healsparse maps using the <a class="reference internal" href="../footprint_visualization/footprint_visualization.html"><span class="std std-doc">Footprint Visualization Tool</span></a>.</p></li>
 </ul>
 </section>
 <hr class="docutils" />
 <section id="about-this-notebook">
-<h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
-<p><strong>Author:</strong> Justin Otor, Eunkyu Han, Harish Khandrika, Rosa Diaz</p>
+<h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
+<p><strong>Authors:</strong> Rosa Diaz, Eunkyu Han, Harish Khandrika, Justin Otor</p>
 <p><strong>Updated On:</strong> 2026-01-30</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
@@ -1428,16 +1429,16 @@ Average Number of Cosmic Ray Events
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/pandeia"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               
@@ -1512,7 +1513,7 @@ Average Number of Cosmic Ray Events
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-next">What is next</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
   </nav></div>
 

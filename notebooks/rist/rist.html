@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -460,8 +461,8 @@
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.1”.</p>
-<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+<p>To run this notebook, please select the “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g., <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
@@ -475,7 +476,7 @@
 <li><p><em>NumPy</em> for numerical computing</p></li>
 <li><p><em>pandas</em> to read and load the pre-computed <em>pandeia</em> grid</p></li>
 <li><p><em>bokeh</em> for the interactive plotting</p></li>
-<li><p><em>xarray</em> to provide RIST an N-dimentional array as a structure of the pre-computed <em>pandeia</em> grid</p></li>
+<li><p><em>xarray</em> to provide RIST an N-dimensional array as a structure of the pre-computed <em>pandeia</em> grid</p></li>
 <li><p><em>SciPy</em> to interpolate RIST’s <em>xarray</em> grid.</p></li>
 <li><p><em>Pandeia</em> is the Exposure Time Calculator for Roman and is used to compute a grid that samples a set of parameter space. Pandeia uses the following modules:</p>
 <ul>
@@ -486,7 +487,7 @@
 </ul>
 </li>
 </ul>
-<p>Setting up variable to allow webview in local runs</p>
+<p>The following cell sets an environment variable needed for Bokeh plots in local runs.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -525,7 +526,7 @@ Execute the cell below to start using RIST.</p>
     </style>
     <div>
         <a href="https://bokeh.org" target="_blank" class="bk-notebook-logo"></a>
-        <span id="d158c02c-52b2-4f37-aff1-2d8a216f43e6">Loading BokehJS ...</span>
+        <span id="c39564f7-fdba-4e5e-b92d-b21e58061708">Loading BokehJS ...</span>
     </div>
 </div><script type="application/javascript">'use strict';
 (function(root) {
@@ -690,7 +691,7 @@ const JS_MIME_TYPE = 'application/javascript';
      "</div>"}};
 
   function display_loaded(error = null) {
-    const el = document.getElementById("d158c02c-52b2-4f37-aff1-2d8a216f43e6");
+    const el = document.getElementById("c39564f7-fdba-4e5e-b92d-b21e58061708");
     if (el != null) {
       const html = (() => {
         if (typeof root.Bokeh === "undefined") {
@@ -824,7 +825,7 @@ function(Bokeh) {
       console.log("Bokeh: BokehJS failed to load within specified timeout.");
       root._bokeh_failed_load = true;
     } else if (force !== true) {
-      const cell = $(document.getElementById("d158c02c-52b2-4f37-aff1-2d8a216f43e6")).parents('.cell').data().cell;
+      const cell = $(document.getElementById("c39564f7-fdba-4e5e-b92d-b21e58061708")).parents('.cell').data().cell;
       cell.output_area.append_execute_result(NB_LOAD_WARNING)
     }
   }
@@ -838,11 +839,11 @@ function(Bokeh) {
       run_inline_js();
     });
   }
-}(window));</script><div class="output text_html"><script id="d2ccd381-cc19-4b85-a9ed-1407f3ac3644">
+}(window));</script><div class="output text_html"><script id="a6ef32a5-cd8e-4d6b-b85c-3623264db2b3">
   (function() {
     const xhr = new XMLHttpRequest()
     xhr.responseType = 'blob';
-    xhr.open('GET', "http://localhost:44823/autoload.js?bokeh-autoload-element=d2ccd381-cc19-4b85-a9ed-1407f3ac3644&bokeh-absolute-url=http://localhost:44823&resources=none", true);
+    xhr.open('GET', "http://localhost:41557/autoload.js?bokeh-autoload-element=a6ef32a5-cd8e-4d6b-b85c-3623264db2b3&bokeh-absolute-url=http://localhost:41557&resources=none", true);
     xhr.withCredentials = false;
     xhr.onload = function (event) {
       const script = document.createElement('script');
@@ -865,7 +866,7 @@ function(Bokeh) {
 <li><p>The background is set to the medium level for all locations.</p></li>
 </ul>
 </li>
-<li><p>Multi-accumulation (MA) tables describe the sequence of individual reads that are combined into resultants and that comprise the up-the-ramp simplaing during a single exposure of the WFI detectors. The MA tables currently available in RIST are based on the Roman Design Reference Mission, and are thoroughly documented on <a class="reference external" href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-multiaccum-ma-tables">RDox</a>.</p>
+<li><p>Multi-accumulation (MA) tables describe the sequence of individual reads that are combined into resultants and that comprise the up-the-ramp sampling during a single exposure of the WFI detectors. The MA tables currently available in RIST are based on the Roman Design Reference Mission, and are thoroughly documented on <a class="reference external" href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-multiaccum-ma-tables">RDox</a>.</p>
 <ul>
 <li><p>MA table naming convention: <em><strong>obs mode_exp time_# of resultants</strong></em>. ‘_s’ at the end of the name indicates ‘sparse fields only’</p>
 <ul>
@@ -874,7 +875,7 @@ function(Bokeh) {
 <li><p># of resultants is the number of samples up-the-ramp that will be downlinked from the telescope</p></li>
 </ul>
 </li>
-<li><p>As of the R2025.9 release, RIST no longer supports truncation of the MA tables, as it may result in undesirable effects on the data and observations (e.g. data volume for data downlink capabilities, and larger overheads due to telescope slew &amp; settle). If you need to explore shorter exposure times than what is available in RIST, you can still use the Pandeia engine to explore the MA table truncation options, but caution is needed when considering the truncation.</p></li>
+<li><p>As of the R2025.9 release, RIST no longer supports truncation of the MA tables, as it may result in undesirable effects on the data and observations (e.g., data volume for data downlink capabilities, and larger overheads due to telescope slew &amp; settle). If you need to explore shorter exposure times than what is available in RIST, you can still use the Pandeia engine to explore the MA table truncation options, but caution is needed when considering the truncation.</p></li>
 <li><p>More information about the MA tables can be found on the <a class="reference external" href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-multiaccum-ma-tables">WFI MultiAccum Tables RDox</a> page.</p></li>
 </ul>
 </li>
@@ -896,11 +897,11 @@ function(Bokeh) {
 <section id="caveats">
 <h2>Caveats<a class="headerlink" href="#caveats" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Any limitations that Pandeia bears are also interited by RIST. Please see <a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools/roman-wfi-exposure-time-calculator/pandeia-for-roman">RDox for Pandeia</a> for the details on caveats for using Pandeia for Roman.</p></li>
+<li><p>Any limitations that Pandeia bears are also inherited by RIST. Please see <a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools/roman-wfi-exposure-time-calculator/pandeia-for-roman">RDox for Pandeia</a> for the details on caveats for using Pandeia for Roman.</p></li>
 <li><p>The current version does not handle the following features and the users need to use Pandeia for:</p>
 <ul>
 <li><p>Extended sources – all SNR computations are performed for a point source.</p></li>
-<li><p>The spectroscopic observing mode – future versions of RIST will support the WFI spectrocopic mode.</p></li>
+<li><p>The spectroscopic observing mode – future versions of RIST will support the WFI spectroscopic mode.</p></li>
 <li><p>Truncation of the MA tables.</p></li>
 </ul>
 </li>
@@ -927,12 +928,12 @@ function(Bokeh) {
 </section>
 <section id="help">
 <h2>Help<a class="headerlink" href="#help" title="Link to this heading">#</a></h2>
-<p>For assistance with RIST, please contact the <a class="reference external" href="https://stsci.service-now.com/roman">Roman SOC Help Desk</a>.</p>
+<p>For assistance with RIST, please contact the <a class="reference external" href="https://romanhelp.stsci.edu">Roman Help Desk</a>.</p>
 </section>
 <section id="about-this-notebook">
 <h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p><strong>Author:</strong> Eunkyu Han<br />
-<strong>Last Updated</strong>: 2026 January</p>
+<strong>Updated On:</strong> 2026 January</p>
 <hr class="docutils" />
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
@@ -958,16 +959,16 @@ function(Bokeh) {
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/rist"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               

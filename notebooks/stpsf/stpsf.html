@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -466,12 +467,12 @@
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.1”.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
 <p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
-<p>STPSF is a realistic point spread function (PSF) simulator developed by STScI that supports both Roman and the James Webb Space Telescope. For Roman’s Wide Field Imager (WFI), it uses the NASA Goddard Space Flight Center’s latest optical models, including field-dependent aberrations across the WFI focal plane. There is also an experimental module for Roman’s Coronagraph Instrument. For more information on the tool, please visit the <a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools-handbook-home/stpsf-for-roman">RDox pages on STPSF for Roman</a>.</p>
+<p>STPSF is a realistic point spread function (PSF) simulator developed by STScI that supports both Roman and the James Webb Space Telescope. For Roman’s Wide Field Instrument (WFI), it uses the NASA Goddard Space Flight Center’s latest optical models, including field-dependent aberrations across the WFI focal plane. There is also an experimental module for Roman’s Coronagraph Instrument. For more information on the tool, please visit the <a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools-handbook-home/stpsf-for-roman">RDox pages on STPSF for Roman</a>.</p>
 <p><strong>Note:</strong> STPSF was formerly called WebbPSF. For more information, see <a class="reference external" href="https://stpsf.readthedocs.io/en/latest/webbpsf_to_stpsf.html">Transitioning from WebbPSF to STPSF</a>.</p>
 <p>This tutorial provides an introduction to simulating Roman WFI PSFs and computing standard PSF properties like full width at half maximum (FWHM) and encircled energy (EE).</p>
 </section>
@@ -581,7 +582,7 @@ Reference data paths set to:
 <img alt="../../_images/883c53353e82494e28e6f6244e19d6f86cc707422136479b9b90cfccef8c3733.png" src="../../_images/883c53353e82494e28e6f6244e19d6f86cc707422136479b9b90cfccef8c3733.png" />
 </div>
 </div>
-<p>As you can see above, the calculation was performed at one wavelength (0.6225 microns). Suppose we want to make a monochromatic PSF at some other wavelength, we can do that using the <code class="docutils literal notranslate"><span class="pre">monochromatic</span></code> argument, which should be set to the desired wavelength in units of meters. For example, we can use the pivot wavelength of the bandpass:</p>
+<p>As you can see above, the calculation was performed at one wavelength (0.6225 microns). If we want to make a monochromatic PSF at another wavelength, we can do so using the <code class="docutils literal notranslate"><span class="pre">monochromatic</span></code> argument, which should be set to the desired wavelength in units of meters. For example, we can use the pivot wavelength of the bandpass:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
@@ -640,7 +641,7 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
 </section>
 <section id="custom-parameters">
 <h4>Custom parameters<a class="headerlink" href="#custom-parameters" title="Link to this heading">#</a></h4>
-<p>You can simulate custom PSFs by modifying instrument class attributes like the detector, filter, and others. All available attributes are described in the STPSF API documentation for the <a class="reference external" href="https://stpsf.readthedocs.io/en/latest/api/stpsf.WFI.html#stpsf.WFI">Roman WFI class</a> and its parent <a class="reference external" href="https://stpsf.readthedocs.io/en/latest/api/stpsf.SpaceTelescopeInstrument.html#stpsf.SpaceTelescopeInstrument">SpaceTelescopeInstrument class</a>.) Let’s first get a list of the available optical elements:</p>
+<p>You can simulate custom PSFs by modifying instrument class attributes like the detector, filter, and others. All available attributes are described in the STPSF API documentation for the <a class="reference external" href="https://stpsf.readthedocs.io/en/latest/api/stpsf.WFI.html#stpsf.WFI">Roman WFI class</a> and its parent <a class="reference external" href="https://stpsf.readthedocs.io/en/latest/api/stpsf.SpaceTelescopeInstrument.html#stpsf.SpaceTelescopeInstrument">SpaceTelescopeInstrument class</a>. Let’s first get a list of the available optical elements:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wfi</span><span class="o">.</span><span class="n">filter_list</span>
@@ -1035,7 +1036,7 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.image.AxesImage at 0x7c3f30ebead0&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.image.AxesImage at 0x7a3aeac22850&gt;
 </pre></div>
 </div>
 <img alt="../../_images/86652ad228125df7c53e0416073f65131b00a8eb48defef35d604707f27868ee.png" src="../../_images/86652ad228125df7c53e0416073f65131b00a8eb48defef35d604707f27868ee.png" />
@@ -1064,7 +1065,7 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
 <hr class="docutils" />
 <section id="about-this-notebook">
 <h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
-<p><strong>Authors:</strong> Justin Otor, Eunkyu Han, Tyler Desjardins, Charles-Philippe Lajoie<br />
+<p><strong>Authors:</strong> Tyler Desjardins, Eunkyu Han, Charles-Philippe Lajoie, Justin Otor<br />
 <strong>Update Overview:</strong> 2026-07-24, Added What’s Next section.</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
@@ -1090,16 +1091,16 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "python"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "python3",
+            name: "romannexus-2026.3",
             path: "./notebooks/stpsf"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'python3'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               

@@ -64,7 +64,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/exposure_pipeline/exposure_pipeline';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Visualization of Roman APT products" href="../footprint_visualization/footprint_visualization.html" />
+    <link rel="next" title="Visualization of Roman APT Products" href="../footprint_visualization/footprint_visualization.html" />
     <link rel="prev" title="Visualizing Data in Roman ASDF Files with jdaviz" href="../data_visualization/jdaviz_data_visualization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -194,7 +194,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -211,6 +211,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -469,18 +470,18 @@
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.3”.</p>
-<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g., <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
-<p>The purpose of this notebook is to calibrate Level 1 (L1; uncalibrated ramp cube) data with the Roman WFI science calibration pipeline RomanCal (Python package name <code class="docutils literal notranslate"><span class="pre">romancal</span></code>) to produce Level 2 (L2; calibrated rate image) exposure level data. To learn more, please visit the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-level-pipeline">RDox pages on the Exposure Pipeline</a> (also sometimes called the Exposure Level Pipeline or ELP). We also discuss calibration reference files including how to access and examine them and how to run the pipeline with custom reference files.</p>
+<p>The purpose of this notebook is to calibrate Level 1 (L1; uncalibrated ramp cube) data with the Roman WFI science calibration pipeline RomanCal (Python package name <code class="docutils literal notranslate"><span class="pre">romancal</span></code>) to produce Level 2 (L2; calibrated rate image) exposure level data. To learn more, please visit the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline">RDox pages on the Exposure Pipeline</a> (also sometimes called the Exposure Level Pipeline or ELP). We also discuss calibration reference files including how to access and examine them and how to run the pipeline with custom reference files.</p>
 <p>Details about the Roman data levels, including file naming conventions and file array names and data types, can be found in the RDox article <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products">Data Levels and Products</a>.</p>
-<p>An L1 file contains uncalibrated ramps in units of Data Numbers (DN).  L1 files are three-dimensional data cubes, one dimension for time and two dimensions for image coordinates, that are shaped as arrays with (N resultants, 4096 image rows, 4096 image columns). For a given pixel, a resultant contains either one read or the arithmetic mean of multiple reads.</p>
-<p>L2 WFI files are calibrated rate images in instrumental units of DN / second.  They are two-dimensional arrays shaped as (4088 image rows, 4088 image columns). Note the smaller image size of L2 files, which is due to the removal of the 4-pixel border of reference pixels around the image during pipeline processing.</p>
+<p>An L1 file contains uncalibrated ramps in units of Data Numbers (DN). L1 files are three-dimensional data cubes, one dimension for time and two dimensions for image coordinates, that are shaped as arrays with (N resultants, 4096 image rows, 4096 image columns). For a given pixel, a resultant contains either one read or the arithmetic mean of multiple reads.</p>
+<p>L2 WFI files are calibrated rate images in instrumental units of DN / second. They are two-dimensional arrays shaped as (4088 image rows, 4088 image columns). Note the smaller image size of L2 files, which is due to the removal of the 4-pixel border of reference pixels around the image during pipeline processing.</p>
 <section id="local-run-settings">
 <h3>Local Run Settings<a class="headerlink" href="#local-run-settings" title="Link to this heading">#</a></h3>
-<p>If you want to run the notebook on your local machine, refer to the <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation</span></a> instructions before proceeding with the notebook. The instructions provide important information about setting up your environment and installing dependencies.</p>
+<p>If you want to run the notebook on your local machine, refer to the <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation instructions</span></a> before proceeding with the notebook. The instructions provide important information about setting up your environment and installing dependencies.</p>
 </section>
 </section>
 <section id="imports">
@@ -614,58 +615,58 @@ Some nodes not shown.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,036 - stpipe.step - INFO - PARS-REFPIXSTEP parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-refpixstep_0001.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,329 - stpipe.step - INFO - PARS-REFPIXSTEP parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-refpixstep_0001.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,049 - stpipe.step - INFO - PARS-EXPOSUREPIPELINE parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-exposurepipeline_0002.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,342 - stpipe.step - INFO - PARS-EXPOSUREPIPELINE parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-exposurepipeline_0002.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,061 - stpipe.step - INFO - ExposurePipeline instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,354 - stpipe.step - INFO - ExposurePipeline instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,062 - stpipe.step - INFO - DQInitStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,355 - stpipe.step - INFO - DQInitStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,063 - stpipe.step - INFO - SaturationStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,356 - stpipe.step - INFO - SaturationStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,064 - stpipe.step - INFO - RefPixStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,357 - stpipe.step - INFO - RefPixStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,066 - stpipe.step - INFO - DarkDecayStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,357 - stpipe.step - INFO - DarkDecayStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,067 - stpipe.step - INFO - WFI18TransientStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,358 - stpipe.step - INFO - WFI18TransientStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,067 - stpipe.step - INFO - LinearityStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,359 - stpipe.step - INFO - LinearityStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,068 - stpipe.step - INFO - DarkCurrentStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,360 - stpipe.step - INFO - DarkCurrentStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,069 - stpipe.step - INFO - RampFitStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,361 - stpipe.step - INFO - RampFitStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,071 - stpipe.step - INFO - AssignWcsStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,362 - stpipe.step - INFO - AssignWcsStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,072 - stpipe.step - INFO - FlatFieldStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,363 - stpipe.step - INFO - FlatFieldStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,072 - stpipe.step - INFO - PhotomStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,363 - stpipe.step - INFO - PhotomStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,074 - stpipe.step - INFO - SourceCatalogStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,364 - stpipe.step - INFO - SourceCatalogStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,075 - stpipe.step - INFO - TweakRegStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,366 - stpipe.step - INFO - TweakRegStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,189 - stpipe.step - INFO - Step ExposurePipeline running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x7b39247071a0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,517 - stpipe.step - INFO - Step ExposurePipeline running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x720c30dae4d0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,204 - stpipe.step - INFO - Step ExposurePipeline parameters are:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,530 - stpipe.step - INFO - Step ExposurePipeline parameters are:
   pre_hooks: []
   post_hooks: []
   output_file: None
@@ -931,373 +932,373 @@ Some nodes not shown.
       vo_timeout: 1200.0
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,206 - stpipe.pipeline - INFO - Prefetching reference files for dataset: 'r0100601001001003001_0001_wfi02_f106_uncal.asdf' reftypes = ['dark', 'darkdecaysignal', 'distortion', 'flat', 'gain', 'integralnonlinearity', 'inverselinearity', 'linearity', 'mask', 'photom', 'readnoise', 'refpix', 'saturation']
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,531 - stpipe.pipeline - INFO - Prefetching reference files for dataset: 'r0100601001001003001_0001_wfi02_f106_uncal.asdf' reftypes = ['dark', 'darkdecaysignal', 'distortion', 'flat', 'gain', 'integralnonlinearity', 'inverselinearity', 'linearity', 'mask', 'photom', 'readnoise', 'refpix', 'saturation']
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,209 - stpipe.pipeline - INFO - Prefetch for DARK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0644.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,535 - stpipe.pipeline - INFO - Prefetch for DARK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0644.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,209 - stpipe.pipeline - INFO - Prefetch for DARKDECAYSIGNAL reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,535 - stpipe.pipeline - INFO - Prefetch for DARKDECAYSIGNAL reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,210 - stpipe.pipeline - INFO - Prefetch for DISTORTION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,536 - stpipe.pipeline - INFO - Prefetch for DISTORTION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,210 - stpipe.pipeline - INFO - Prefetch for FLAT reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_flat_0586.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,536 - stpipe.pipeline - INFO - Prefetch for FLAT reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_flat_0586.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,211 - stpipe.pipeline - INFO - Prefetch for GAIN reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,537 - stpipe.pipeline - INFO - Prefetch for GAIN reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,211 - stpipe.pipeline - INFO - Prefetch for INTEGRALNONLINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,537 - stpipe.pipeline - INFO - Prefetch for INTEGRALNONLINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,212 - stpipe.pipeline - INFO - Prefetch for INVERSELINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,538 - stpipe.pipeline - INFO - Prefetch for INVERSELINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,212 - stpipe.pipeline - INFO - Prefetch for LINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,538 - stpipe.pipeline - INFO - Prefetch for LINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,213 - stpipe.pipeline - INFO - Prefetch for MASK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_mask_0125.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,539 - stpipe.pipeline - INFO - Prefetch for MASK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_mask_0125.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,213 - stpipe.pipeline - INFO - Prefetch for PHOTOM reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_photom_0108.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,539 - stpipe.pipeline - INFO - Prefetch for PHOTOM reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_photom_0108.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,213 - stpipe.pipeline - INFO - Prefetch for READNOISE reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,539 - stpipe.pipeline - INFO - Prefetch for READNOISE reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,214 - stpipe.pipeline - INFO - Prefetch for REFPIX reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_refpix_0030.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,540 - stpipe.pipeline - INFO - Prefetch for REFPIX reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_refpix_0030.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,214 - stpipe.pipeline - INFO - Prefetch for SATURATION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,541 - stpipe.pipeline - INFO - Prefetch for SATURATION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,215 - romancal.pipeline.exposure_pipeline - INFO - Starting Roman exposure calibration pipeline ...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,541 - romancal.pipeline.exposure_pipeline - INFO - Starting Roman exposure calibration pipeline ...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,320 - stpipe.step - INFO - Step dq_init running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x7b39247071a0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,670 - stpipe.step - INFO - Step dq_init running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x720c30dae4d0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,371 - romancal.dq_init.dq_initialization - INFO - Flagging columns 1076 through 1091 and rows 802 through 817 as affected by guide window read
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,763 - romancal.dq_init.dq_initialization - INFO - Flagging columns 1076 through 1091 and rows 802 through 817 as affected by guide window read
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,371 - romancal.dq_init.dq_initialization - INFO - Data encoding offset already removed from L1 data; not removing.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,764 - romancal.dq_init.dq_initialization - INFO - Data encoding offset already removed from L1 data; not removing.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,412 - stpipe.step - INFO - Step dq_init done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,832 - stpipe.step - INFO - Step dq_init done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,526 - stpipe.step - INFO - Step saturation running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b392462a160&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,974 - stpipe.step - INFO - Step saturation running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c30b58040&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:37,528 - romancal.saturation.saturation_step - INFO - Using SATURATION reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:25,977 - romancal.saturation.saturation_step - INFO - Using SATURATION reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:38,564 - stcal.saturation.saturation - INFO - Detected 15035 saturated pixels
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:27,738 - stcal.saturation.saturation - INFO - Detected 15035 saturated pixels
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:38,601 - stcal.saturation.saturation - INFO - Detected 61 A/D floor pixels
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:27,801 - stcal.saturation.saturation - INFO - Detected 61 A/D floor pixels
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:38,632 - stpipe.step - INFO - Step saturation done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:27,856 - stpipe.step - INFO - Step saturation done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:38,782 - stpipe.step - INFO - Step refpix running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b392462a160&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:28,059 - stpipe.step - INFO - Step refpix running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c30b58040&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:41,820 - stpipe.step - INFO - Step refpix done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:32,379 - stpipe.step - INFO - Step refpix done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:41,935 - stpipe.step - INFO - Step dark_decay running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b392462a160&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:32,513 - stpipe.step - INFO - Step dark_decay running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c30b58040&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:41,937 - romancal.dark_decay.dark_decay_step - INFO - Using DARKDECAYSIGNAL reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:32,516 - romancal.dark_decay.dark_decay_step - INFO - Using DARKDECAYSIGNAL reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:41,940 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:32,518 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:44,277 - stpipe.step - INFO - Step dark_decay done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:35,273 - stpipe.step - INFO - Step dark_decay done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:44,390 - stpipe.step - INFO - Step wfi18_transient running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b392462a160&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:35,389 - stpipe.step - INFO - Step wfi18_transient running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c30b58040&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:44,392 - stpipe.step - INFO - Step wfi18_transient done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:35,390 - stpipe.step - INFO - Step wfi18_transient done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:44,499 - stpipe.step - INFO - Step linearity running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b392462a160&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:35,481 - stpipe.step - INFO - Step linearity running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c30b58040&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:44,504 - romancal.linearity.linearity_step - INFO - Using LINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:35,486 - romancal.linearity.linearity_step - INFO - Using LINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:44,504 - romancal.linearity.linearity_step - INFO - Using INVERSELINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:35,486 - romancal.linearity.linearity_step - INFO - Using INVERSELINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:44,505 - romancal.linearity.linearity_step - INFO - Using INTEGRALNONLINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:35,487 - romancal.linearity.linearity_step - INFO - Using INTEGRALNONLINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:40:44,509 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:01:35,491 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:11,863 - romancal.linearity.linearity_step - WARNING - Flagged 1714 spurious values outside remotely plausible range.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:09,455 - romancal.linearity.linearity_step - WARNING - Flagged 1714 spurious values outside remotely plausible range.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:11,875 - stpipe.step - INFO - Step linearity done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:09,463 - stpipe.step - INFO - Step linearity done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:11,986 - stpipe.step - INFO - Step rampfit running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b392462a160&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:09,598 - stpipe.step - INFO - Step rampfit running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c30b58040&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:11,990 - romancal.ramp_fitting.ramp_fit_step - INFO - Using READNOISE reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:09,601 - romancal.ramp_fitting.ramp_fit_step - INFO - Using READNOISE reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:11,992 - romancal.ramp_fitting.ramp_fit_step - INFO - Using GAIN reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:09,604 - romancal.ramp_fitting.ramp_fit_step - INFO - Using GAIN reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:12,024 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:09,664 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:32,353 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:32,032 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:33,372 - stpipe.step - INFO - Step rampfit done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:33,219 - stpipe.step - INFO - Step rampfit done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:33,491 - stpipe.step - INFO - Step dark_current running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924706430&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:33,353 - stpipe.step - INFO - Step dark_current running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c30db6520&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:33,495 - romancal.dark_current.dark_current_step - INFO - Using DARK reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0644.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:33,356 - romancal.dark_current.dark_current_step - INFO - Using DARK reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0644.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,160 - stpipe.step - INFO - Step dark_current done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:34,117 - stpipe.step - INFO - Step dark_current done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,273 - stpipe.step - INFO - Step assign_wcs running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924706430&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:34,266 - stpipe.step - INFO - Step assign_wcs running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c30db6520&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,274 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:34,267 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,276 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'} for assign_wcs
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:34,269 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'} for assign_wcs
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,296 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:34,288 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,296 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:34,288 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,297 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:34,288 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,850 - stpipe.step - INFO - Step assign_wcs done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:34,909 - stpipe.step - INFO - Step assign_wcs done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,965 - stpipe.step - INFO - Step photom running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924706430&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:35,053 - stpipe.step - INFO - Step photom running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c30db6520&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,971 - romancal.photom.photom - INFO - photmjsr value: 0.5857387781143188
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:35,059 - romancal.photom.photom - INFO - photmjsr value: 0.5857387781143188
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:34,971 - romancal.photom.photom - INFO - uncertainty value: 0.030222050845623016
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:35,059 - romancal.photom.photom - INFO - uncertainty value: 0.030222050845623016
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:35,524 - stpipe.step - INFO - Step photom done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:35,678 - stpipe.step - INFO - Step photom done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:35,644 - stpipe.step - INFO - Step flatfield running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924706430&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:35,813 - stpipe.step - INFO - Step flatfield running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c30db6520&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:36,773 - stpipe.step - INFO - Step flatfield done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:37,067 - stpipe.step - INFO - Step flatfield done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:36,888 - stpipe.step - INFO - Step source_catalog running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924706430&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:37,216 - stpipe.step - INFO - Step source_catalog running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c30db6520&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:37,092 - romancal.source_catalog.source_catalog_step - INFO - Pixel scale 0.1076 arcsec/px; PSF kernel FWHM 0.2 arcsec = 1.86 px; background box 55.0 arcsec = 511 px
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:37,427 - romancal.source_catalog.source_catalog_step - INFO - Pixel scale 0.1076 arcsec/px; PSF kernel FWHM 0.2 arcsec = 1.86 px; background box 55.0 arcsec = 511 px
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:37,094 - romancal.source_catalog._calibrate - INFO - Using ePSF reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_epsf_0372.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:37,430 - romancal.source_catalog._calibrate - INFO - Using ePSF reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_epsf_0372.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:37,097 - romancal.source_catalog._calibrate - INFO - Skipping jitter matching; using reference PSF as is.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:37,433 - romancal.source_catalog._calibrate - INFO - Skipping jitter matching; using reference PSF as is.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:37,097 - romancal.source_catalog._calibrate - INFO - Calculating and subtracting background
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:37,433 - romancal.source_catalog._calibrate - INFO - Calculating and subtracting background
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:37,557 - romancal.source_catalog._background - INFO - Sigma clipping removes 22.1% of the median background box; using exclude_percentile=32.1.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:37,882 - romancal.source_catalog._background - INFO - Sigma clipping removes 22.1% of the median background box; using exclude_percentile=32.1.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:39,295 - romancal.source_catalog.source_catalog_step - INFO - Detecting sources
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:39,455 - romancal.source_catalog.source_catalog_step - INFO - Detecting sources
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:41:49,189 - romancal.source_catalog._background - INFO - Sigma clipping removes 15.6% of the median background box; using exclude_percentile=25.6.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:46,898 - romancal.source_catalog._background - INFO - Sigma clipping removes 15.6% of the median background box; using exclude_percentile=25.6.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:00,451 - romancal.source_catalog._template_detection - INFO - Template FWHM=1.9 px: kernel 9 px, background box 8 px
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:55,784 - romancal.source_catalog._template_detection - INFO - Template FWHM=1.9 px: kernel 9 px, background box 8 px
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:02,017 - romancal.source_catalog._background - INFO - Sigma clipping removes 19.5% of the median background box; using exclude_percentile=29.5.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:02:57,018 - romancal.source_catalog._background - INFO - Sigma clipping removes 19.5% of the median background box; using exclude_percentile=29.5.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:05,382 - romancal.source_catalog._template_detection - INFO - Template FWHM=5.6 px: kernel 23 px, background box 23 px
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:00,029 - romancal.source_catalog._template_detection - INFO - Template FWHM=5.6 px: kernel 23 px, background box 23 px
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:06,256 - romancal.source_catalog._background - INFO - Sigma clipping removes 16.1% of the median background box; using exclude_percentile=26.1.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:01,100 - romancal.source_catalog._background - INFO - Sigma clipping removes 16.1% of the median background box; using exclude_percentile=26.1.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:08,504 - romancal.source_catalog._background - INFO - Sigma clipping removes 8.5% of the median background box; using exclude_percentile=18.5.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:03,209 - romancal.source_catalog._background - INFO - Sigma clipping removes 8.5% of the median background box; using exclude_percentile=18.5.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:11,593 - romancal.source_catalog._detection - INFO - Detected 139423 sources
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:06,175 - romancal.source_catalog._detection - INFO - Detected 139423 sources
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:11,593 - romancal.source_catalog._template_detection - INFO - 139423 sources after deblending
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:06,175 - romancal.source_catalog._template_detection - INFO - 139423 sources after deblending
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:22,696 - romancal.source_catalog._template_detection - INFO - Detected 131538 sources (7885 dropped with fewer than 9 usable positive pixels, 248 trimmed to their peak component)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:14,047 - romancal.source_catalog._template_detection - INFO - Detected 131538 sources (7885 dropped with fewer than 9 usable positive pixels, 248 trimmed to their peak component)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:22,852 - romancal.source_catalog.source_catalog_step - INFO - Creating ee_fractions model
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:14,232 - romancal.source_catalog.source_catalog_step - INFO - Creating ee_fractions model
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:22,858 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_apcorr_0019.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.30.0), which is not currently installed
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:14,238 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_apcorr_0019.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.30.0), which is not currently installed
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:22,919 - romancal.source_catalog.source_catalog_step - INFO - Creating source catalog
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:14,287 - romancal.source_catalog.source_catalog_step - INFO - Creating source catalog
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:23,184 - romancal.source_catalog._source_catalog - INFO - Calculating segment properties
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:14,609 - romancal.source_catalog._source_catalog - INFO - Calculating segment properties
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:34,088 - romancal.source_catalog._source_catalog - INFO - Calculating aperture photometry
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:24,826 - romancal.source_catalog._source_catalog - INFO - Calculating aperture photometry
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:45,130 - romancal.source_catalog._source_catalog - INFO - Calculating DAOFind properties
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:34,862 - romancal.source_catalog._source_catalog - INFO - Calculating DAOFind properties
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:48,122 - romancal.source_catalog._source_catalog - INFO - Calculating nearest neighbor properties
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:37,578 - romancal.source_catalog._source_catalog - INFO - Calculating nearest neighbor properties
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:42:48,280 - romancal.source_catalog._source_catalog - INFO - Calculating PSF photometry
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:03:37,739 - romancal.source_catalog._source_catalog - INFO - Calculating PSF photometry
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:06,676 - romancal.source_catalog._source_catalog - WARNING - meta.wcsinfo missing skycell_name/pixel_scale_ref; flagged_spatial_id will be zero.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:01,418 - romancal.source_catalog._source_catalog - WARNING - meta.wcsinfo missing skycell_name/pixel_scale_ref; flagged_spatial_id will be zero.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:07,326 - romancal.source_catalog._source_catalog - WARNING - No catalog schema definition for det_template, det_significance, kron_nomask_flux, kron_nomask_flux_err, image_flags2, psf_cfit; these columns are written without a description and should be added to the schema.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:02,252 - romancal.source_catalog._source_catalog - WARNING - No catalog schema definition for det_template, det_significance, kron_nomask_flux, kron_nomask_flux_err, image_flags2, psf_cfit; these columns are written without a description and should be added to the schema.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:17,439 - stpipe.step - INFO - Step source_catalog done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:12,156 - stpipe.step - INFO - Step source_catalog done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:17,569 - stpipe.step - INFO - Step tweakreg running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x7b39269a06e0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:12,300 - stpipe.step - INFO - Step tweakreg running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x720c30f80c20&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:17,570 - romancal.tweakreg.tweakreg_step - INFO - Number of image groups to be aligned: 1.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:12,300 - romancal.tweakreg.tweakreg_step - INFO - Number of image groups to be aligned: 1.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:17,571 - romancal.tweakreg.tweakreg_step - INFO - Image groups:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:12,301 - romancal.tweakreg.tweakreg_step - INFO - Image groups:
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:17,571 - romancal.tweakreg.tweakreg_step - INFO -   0100601001001003001031010001
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:12,301 - romancal.tweakreg.tweakreg_step - INFO -   0100601001001003001031010001
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:17,572 - romancal.tweakreg.tweakreg_step - INFO - All source catalogs will be saved to: /home/runner/work/roman_notebooks/roman_notebooks/notebooks/exposure_pipeline
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:12,302 - romancal.tweakreg.tweakreg_step - INFO - All source catalogs will be saved to: /home/runner/work/roman_notebooks/roman_notebooks/notebooks/exposure_pipeline
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:17,572 - romancal.tweakreg.tweakreg_step - INFO - Using in-memory tweakreg catalog from meta.source_catalog.tweakreg_catalog for r0100601001001003001_0001_wfi02_f106_uncal.asdf.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:12,302 - romancal.tweakreg.tweakreg_step - INFO - Using in-memory tweakreg catalog from meta.source_catalog.tweakreg_catalog for r0100601001001003001_0001_wfi02_f106_uncal.asdf.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:17,661 - romancal.tweakreg.tweakreg_step - INFO - Using 131357 sources from r0100601001001003001_0001_wfi02_f106_uncal.asdf.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:12,496 - romancal.tweakreg.tweakreg_step - INFO - Using 131357 sources from r0100601001001003001_0001_wfi02_f106_uncal.asdf.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:18,633 - tweakwcs.imalign - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:14,207 - tweakwcs.imalign - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:18,634 - tweakwcs.imalign - INFO - ***** tweakwcs.imalign.align_wcs() started on 2026-12-09 19:52:18.633408
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:14,207 - tweakwcs.imalign - INFO - ***** tweakwcs.imalign.align_wcs() started on 2026-12-12 02:11:14.207194
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:18,634 - tweakwcs.imalign - INFO -       Version 0.9.3
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:14,208 - tweakwcs.imalign - INFO -       Version 0.9.3
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:18,634 - tweakwcs.imalign - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:14,209 - tweakwcs.imalign - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:19,475 - tweakwcs.imalign - INFO - Aligning image catalog 'GROUP ID: 987654' to the reference catalog.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:14,905 - tweakwcs.imalign - INFO - Aligning image catalog 'GROUP ID: 987654' to the reference catalog.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:19,543 - tweakwcs.matchutils - INFO - Matching sources from 'r0100601001001003001_0001_wfi02_f106_uncal' catalog with sources from the reference 'GAIADR3_S3' catalog.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:14,964 - tweakwcs.matchutils - INFO - Matching sources from 'r0100601001001003001_0001_wfi02_f106_uncal' catalog with sources from the reference 'GAIADR3_S3' catalog.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:19,543 - tweakwcs.matchutils - INFO - Computing initial guess for X and Y shifts...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:14,966 - tweakwcs.matchutils - INFO - Computing initial guess for X and Y shifts...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,284 - tweakwcs.matchutils - INFO - Found initial X and Y shifts of 0.024419, 0.0236528 (arcsec) with significance of 1182.3 and 13074 matches.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,678 - tweakwcs.matchutils - INFO - Found initial X and Y shifts of 0.024419, 0.0236528 (arcsec) with significance of 1182.3 and 13074 matches.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,351 - tweakwcs.wcsimage - INFO - Found 9976 matches for 'GROUP ID: 987654'...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,749 - tweakwcs.wcsimage - INFO - Found 9976 matches for 'GROUP ID: 987654'...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,354 - tweakwcs.linearfit - INFO - Performing 'general' fit
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,752 - tweakwcs.linearfit - INFO - Performing 'general' fit
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,374 - tweakwcs.wcsimage - INFO - Computed 'general' fit for 'GROUP ID: 987654':
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,768 - tweakwcs.wcsimage - INFO - Computed 'general' fit for 'GROUP ID: 987654':
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,374 - tweakwcs.wcsimage - INFO - XSH: 0.0104817  YSH: 0.0156988    PROPER ROT: 0.00206212
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,768 - tweakwcs.wcsimage - INFO - XSH: 0.0104817  YSH: 0.0156988    PROPER ROT: 0.00206212
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,374 - tweakwcs.wcsimage - INFO - &lt;ROT&gt;: 0.00206212  SKEW: -0.00218348    ROT_X: 0.00315386  ROT_Y: 0.000970379
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,769 - tweakwcs.wcsimage - INFO - &lt;ROT&gt;: 0.00206212  SKEW: -0.00218348    ROT_X: 0.00315386  ROT_Y: 0.000970379
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,375 - tweakwcs.wcsimage - INFO - &lt;SCALE&gt;: 1.00002  SCALE_X: 1.00002  SCALE_Y: 1.00003
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,769 - tweakwcs.wcsimage - INFO - &lt;SCALE&gt;: 1.00002  SCALE_X: 1.00002  SCALE_Y: 1.00003
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,376 - tweakwcs.wcsimage - INFO - 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,769 - tweakwcs.wcsimage - INFO - 
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,376 - tweakwcs.wcsimage - INFO - FIT RMSE: 0.0160157   FIT MAE: 0.0131937
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,770 - tweakwcs.wcsimage - INFO - FIT RMSE: 0.0160157   FIT MAE: 0.0131937
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,376 - tweakwcs.wcsimage - INFO - Final solution based on 6672 objects.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,770 - tweakwcs.wcsimage - INFO - Final solution based on 6672 objects.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,448 - tweakwcs.imalign - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,836 - tweakwcs.imalign - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,448 - tweakwcs.imalign - INFO - ***** tweakwcs.imalign.align_wcs() ended on 2026-12-09 19:52:20.448290
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,837 - tweakwcs.imalign - INFO - ***** tweakwcs.imalign.align_wcs() ended on 2026-12-12 02:11:15.836669
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,449 - tweakwcs.imalign - INFO - ***** tweakwcs.imalign.align_wcs() TOTAL RUN TIME: 0:00:01.814882
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,839 - tweakwcs.imalign - INFO - ***** tweakwcs.imalign.align_wcs() TOTAL RUN TIME: 0:00:01.629475
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,449 - tweakwcs.imalign - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,840 - tweakwcs.imalign - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,456 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822493423 -69.467153194 80.161719004 -69.451160256 80.115018810 -69.327595072 79.778182446 -69.344345935
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,847 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822493423 -69.467153194 80.161719004 -69.451160256 80.115018810 -69.327595072 79.778182446 -69.344345935
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,456 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822493423 -69.467153194 80.161719004 -69.451160256 80.115018810 -69.327595072 79.778182446 -69.344345935
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,848 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822493423 -69.467153194 80.161719004 -69.451160256 80.115018810 -69.327595072 79.778182446 -69.344345935
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,457 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822493423 -69.467153194 80.161719004 -69.451160256 80.115018810 -69.327595072 79.778182446 -69.344345935
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:15,849 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822493423 -69.467153194 80.161719004 -69.451160256 80.115018810 -69.327595072 79.778182446 -69.344345935
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:20,994 - stpipe.step - INFO - Step tweakreg done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:16,419 - stpipe.step - INFO - Step tweakreg done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,171 - romancal.pipeline.exposure_pipeline - INFO - Roman exposure calibration pipeline ending...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:16,561 - romancal.pipeline.exposure_pipeline - INFO - Roman exposure calibration pipeline ending...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,704 - stpipe.step - INFO - Step ExposurePipeline done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,141 - stpipe.step - INFO - Step ExposurePipeline done
 </pre></div>
 </div>
 </div>
@@ -1327,58 +1328,58 @@ Some nodes not shown.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,719 - stpipe.step - INFO - PARS-REFPIXSTEP parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-refpixstep_0001.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,158 - stpipe.step - INFO - PARS-REFPIXSTEP parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-refpixstep_0001.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,735 - stpipe.step - INFO - PARS-EXPOSUREPIPELINE parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-exposurepipeline_0002.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,168 - stpipe.step - INFO - PARS-EXPOSUREPIPELINE parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-exposurepipeline_0002.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,747 - stpipe.step - INFO - ExposurePipeline instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,179 - stpipe.step - INFO - ExposurePipeline instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,748 - stpipe.step - INFO - DQInitStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,179 - stpipe.step - INFO - DQInitStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,748 - stpipe.step - INFO - SaturationStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,180 - stpipe.step - INFO - SaturationStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,749 - stpipe.step - INFO - RefPixStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,181 - stpipe.step - INFO - RefPixStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,750 - stpipe.step - INFO - DarkDecayStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,182 - stpipe.step - INFO - DarkDecayStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,751 - stpipe.step - INFO - WFI18TransientStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,183 - stpipe.step - INFO - WFI18TransientStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,752 - stpipe.step - INFO - LinearityStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,183 - stpipe.step - INFO - LinearityStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,753 - stpipe.step - INFO - DarkCurrentStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,184 - stpipe.step - INFO - DarkCurrentStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,754 - stpipe.step - INFO - RampFitStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,185 - stpipe.step - INFO - RampFitStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,755 - stpipe.step - INFO - AssignWcsStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,186 - stpipe.step - INFO - AssignWcsStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,756 - stpipe.step - INFO - FlatFieldStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,187 - stpipe.step - INFO - FlatFieldStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,757 - stpipe.step - INFO - PhotomStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,187 - stpipe.step - INFO - PhotomStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,759 - stpipe.step - INFO - SourceCatalogStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,188 - stpipe.step - INFO - SourceCatalogStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,760 - stpipe.step - INFO - TweakRegStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,190 - stpipe.step - INFO - TweakRegStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,898 - stpipe.step - INFO - Step ExposurePipeline running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x7b39247071a0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,356 - stpipe.step - INFO - Step ExposurePipeline running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x720c30dae4d0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,913 - stpipe.step - INFO - Step ExposurePipeline parameters are:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,370 - stpipe.step - INFO - Step ExposurePipeline parameters are:
   pre_hooks: []
   post_hooks: []
   output_file: None
@@ -1644,201 +1645,201 @@ Some nodes not shown.
       vo_timeout: 1200.0
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,914 - stpipe.pipeline - INFO - Prefetching reference files for dataset: 'r0100601001001003001_0001_wfi02_f106_uncal.asdf' reftypes = ['dark', 'darkdecaysignal', 'distortion', 'flat', 'gain', 'integralnonlinearity', 'inverselinearity', 'linearity', 'mask', 'photom', 'readnoise', 'refpix', 'saturation']
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,372 - stpipe.pipeline - INFO - Prefetching reference files for dataset: 'r0100601001001003001_0001_wfi02_f106_uncal.asdf' reftypes = ['dark', 'darkdecaysignal', 'distortion', 'flat', 'gain', 'integralnonlinearity', 'inverselinearity', 'linearity', 'mask', 'photom', 'readnoise', 'refpix', 'saturation']
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,917 - stpipe.pipeline - INFO - Prefetch for DARK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0644.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,374 - stpipe.pipeline - INFO - Prefetch for DARK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0644.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,917 - stpipe.pipeline - INFO - Prefetch for DARKDECAYSIGNAL reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,375 - stpipe.pipeline - INFO - Prefetch for DARKDECAYSIGNAL reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,918 - stpipe.pipeline - INFO - Prefetch for DISTORTION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,375 - stpipe.pipeline - INFO - Prefetch for DISTORTION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,919 - stpipe.pipeline - INFO - Prefetch for FLAT reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_flat_0586.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,376 - stpipe.pipeline - INFO - Prefetch for FLAT reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_flat_0586.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,919 - stpipe.pipeline - INFO - Prefetch for GAIN reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,376 - stpipe.pipeline - INFO - Prefetch for GAIN reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,920 - stpipe.pipeline - INFO - Prefetch for INTEGRALNONLINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,377 - stpipe.pipeline - INFO - Prefetch for INTEGRALNONLINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,920 - stpipe.pipeline - INFO - Prefetch for INVERSELINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,378 - stpipe.pipeline - INFO - Prefetch for INVERSELINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,921 - stpipe.pipeline - INFO - Prefetch for LINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,378 - stpipe.pipeline - INFO - Prefetch for LINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,921 - stpipe.pipeline - INFO - Prefetch for MASK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_mask_0125.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,379 - stpipe.pipeline - INFO - Prefetch for MASK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_mask_0125.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,922 - stpipe.pipeline - INFO - Prefetch for PHOTOM reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_photom_0108.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,379 - stpipe.pipeline - INFO - Prefetch for PHOTOM reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_photom_0108.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,922 - stpipe.pipeline - INFO - Prefetch for READNOISE reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,380 - stpipe.pipeline - INFO - Prefetch for READNOISE reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,923 - stpipe.pipeline - INFO - Prefetch for REFPIX reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_refpix_0030.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,380 - stpipe.pipeline - INFO - Prefetch for REFPIX reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_refpix_0030.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,924 - stpipe.pipeline - INFO - Prefetch for SATURATION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,381 - stpipe.pipeline - INFO - Prefetch for SATURATION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:21,924 - romancal.pipeline.exposure_pipeline - INFO - Starting Roman exposure calibration pipeline ...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,381 - romancal.pipeline.exposure_pipeline - INFO - Starting Roman exposure calibration pipeline ...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:22,052 - stpipe.step - INFO - Step dq_init running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x7b39247071a0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,548 - stpipe.step - INFO - Step dq_init running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x720c30dae4d0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:22,095 - romancal.dq_init.dq_initialization - INFO - Flagging columns 1076 through 1091 and rows 802 through 817 as affected by guide window read
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,631 - romancal.dq_init.dq_initialization - INFO - Flagging columns 1076 through 1091 and rows 802 through 817 as affected by guide window read
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:22,095 - romancal.dq_init.dq_initialization - INFO - Data encoding offset already removed from L1 data; not removing.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,632 - romancal.dq_init.dq_initialization - INFO - Data encoding offset already removed from L1 data; not removing.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:22,129 - stpipe.step - INFO - Step dq_init done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,693 - stpipe.step - INFO - Step dq_init done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:22,265 - stpipe.step - INFO - Step saturation running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b391da785e0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,853 - stpipe.step - INFO - Step saturation running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720be9439cb0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:22,268 - romancal.saturation.saturation_step - INFO - Using SATURATION reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:17,856 - romancal.saturation.saturation_step - INFO - Using SATURATION reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:23,230 - stcal.saturation.saturation - INFO - Detected 15035 saturated pixels
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:19,519 - stcal.saturation.saturation - INFO - Detected 15035 saturated pixels
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:23,265 - stcal.saturation.saturation - INFO - Detected 61 A/D floor pixels
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:19,582 - stcal.saturation.saturation - INFO - Detected 61 A/D floor pixels
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:23,294 - stpipe.step - INFO - Step saturation done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:19,638 - stpipe.step - INFO - Step saturation done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:23,457 - stpipe.step - INFO - Step refpix running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b391da785e0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:19,849 - stpipe.step - INFO - Step refpix running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720be9439cb0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:26,484 - stpipe.step - INFO - Step refpix done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:24,228 - stpipe.step - INFO - Step refpix done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:26,615 - stpipe.step - INFO - Step dark_decay running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b391da785e0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:24,390 - stpipe.step - INFO - Step dark_decay running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720be9439cb0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:26,617 - romancal.dark_decay.dark_decay_step - INFO - Using DARKDECAYSIGNAL reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:24,392 - romancal.dark_decay.dark_decay_step - INFO - Using DARKDECAYSIGNAL reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:26,621 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:24,395 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:28,933 - stpipe.step - INFO - Step dark_decay done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:27,188 - stpipe.step - INFO - Step dark_decay done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:29,084 - stpipe.step - INFO - Step wfi18_transient running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b391da785e0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:27,355 - stpipe.step - INFO - Step wfi18_transient running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720be9439cb0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:29,085 - stpipe.step - INFO - Step wfi18_transient done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:27,356 - stpipe.step - INFO - Step wfi18_transient done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:29,212 - stpipe.step - INFO - Step linearity running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b391da785e0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:27,525 - stpipe.step - INFO - Step linearity running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720be9439cb0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:29,217 - romancal.linearity.linearity_step - INFO - Using LINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:27,530 - romancal.linearity.linearity_step - INFO - Using LINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:29,218 - romancal.linearity.linearity_step - INFO - Using INVERSELINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:27,530 - romancal.linearity.linearity_step - INFO - Using INVERSELINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:29,218 - romancal.linearity.linearity_step - INFO - Using INTEGRALNONLINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:27,530 - romancal.linearity.linearity_step - INFO - Using INTEGRALNONLINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:29,222 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:11:27,534 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:56,093 - romancal.linearity.linearity_step - WARNING - Flagged 1714 spurious values outside remotely plausible range.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:01,607 - romancal.linearity.linearity_step - WARNING - Flagged 1714 spurious values outside remotely plausible range.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:56,103 - stpipe.step - INFO - Step linearity done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:01,614 - stpipe.step - INFO - Step linearity done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:56,233 - stpipe.step - INFO - Step rampfit running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b391da785e0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:01,779 - stpipe.step - INFO - Step rampfit running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720be9439cb0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:56,237 - romancal.ramp_fitting.ramp_fit_step - INFO - Using READNOISE reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:01,783 - romancal.ramp_fitting.ramp_fit_step - INFO - Using READNOISE reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:56,239 - romancal.ramp_fitting.ramp_fit_step - INFO - Using GAIN reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:01,785 - romancal.ramp_fitting.ramp_fit_step - INFO - Using GAIN reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:52:56,272 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:01,842 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:16,451 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:25,465 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:17,463 - stpipe.step - INFO - Step rampfit done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:26,646 - stpipe.step - INFO - Step rampfit done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:17,604 - stpipe.step - INFO - Step dark_current running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924128180&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:26,830 - stpipe.step - INFO - Step dark_current running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b0fd30&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:17,608 - romancal.dark_current.dark_current_step - INFO - Using DARK reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0644.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:26,833 - romancal.dark_current.dark_current_step - INFO - Using DARK reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0644.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:18,285 - stpipe.step - INFO - Step dark_current done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:27,586 - stpipe.step - INFO - Step dark_current done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:18,419 - stpipe.step - INFO - Step assign_wcs running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924128180&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:27,765 - stpipe.step - INFO - Step assign_wcs running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b0fd30&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:18,420 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:27,766 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:18,422 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'} for assign_wcs
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:27,769 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'} for assign_wcs
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:18,441 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:27,787 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:18,442 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:27,787 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:18,442 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:27,788 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:18,992 - stpipe.step - INFO - Step assign_wcs done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:28,395 - stpipe.step - INFO - Step assign_wcs done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:19,123 - stpipe.step - INFO - Step photom running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924128180&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:28,579 - stpipe.step - INFO - Step photom running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b0fd30&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:19,129 - romancal.photom.photom - INFO - photmjsr value: 0.5857387781143188
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:28,586 - romancal.photom.photom - INFO - photmjsr value: 0.5857387781143188
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:19,130 - romancal.photom.photom - INFO - uncertainty value: 0.030222050845623016
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:28,586 - romancal.photom.photom - INFO - uncertainty value: 0.030222050845623016
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:19,679 - stpipe.step - INFO - Step photom done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:29,201 - stpipe.step - INFO - Step photom done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:19,809 - stpipe.step - INFO - Step flatfield running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b3924128180&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:29,386 - stpipe.step - INFO - Step flatfield running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b0fd30&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:20,941 - stpipe.step - INFO - Step flatfield done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:30,643 - stpipe.step - INFO - Step flatfield done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:21,072 - stpipe.step - INFO - Step tweakreg running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x7b391d8d9d10&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:30,823 - stpipe.step - INFO - Step tweakreg running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x720be0794e10&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:21,073 - stpipe.step - INFO - Step skipped.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:30,823 - stpipe.step - INFO - Step skipped.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:21,569 - romancal.pipeline.exposure_pipeline - INFO - Roman exposure calibration pipeline ending...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:31,378 - romancal.pipeline.exposure_pipeline - INFO - Roman exposure calibration pipeline ending...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:22,072 - stpipe.step - INFO - Step ExposurePipeline done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:31,938 - stpipe.step - INFO - Step ExposurePipeline done
 </pre></div>
 </div>
 </div>
@@ -1858,8 +1859,8 @@ Tweakreg: SKIPPED
 </div>
 </div>
 </div>
-<p>More information on these steps can be found in the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/roman-data-pipelines/exposure-level-pipeline#ExposureLevelPipeline-PipelineStepDescriptions">Exposure Pipeline</a> article on RDox.</p>
-<p>Note that the ramp-fitting step transforms the structure of the data — in other words, the data models before and after ramp fitting are intrinsically different. Therefore, steps following ramp fitting cannot be applied to data that has not undergone it, and similarly, steps preceding ramp fitting cannot be applied once ramp-fitting has been performed.</p>
+<p>More information on these steps can be found in the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline#ExposurePipeline-PipelineStepDescriptions">Exposure Pipeline</a> article on RDox.</p>
+<p>Note that the ramp-fitting step transforms the structure of the data — in other words, the data models before and after ramp fitting are intrinsically different. Therefore, steps following ramp fitting cannot be applied to data that have not undergone it, and similarly, steps preceding ramp fitting cannot be applied once ramp fitting has been performed.</p>
 <p>We can save our L2 datamodel to disk with the <code class="docutils literal notranslate"><span class="pre">.save()</span></code> method. The following commented command provides an example.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1989,13 +1990,13 @@ Updated ra_ref = 79.96842355964694
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:32,684 - stpipe.step - INFO - AssignWcsStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:48,683 - stpipe.step - INFO - AssignWcsStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:32,826 - stpipe.step - INFO - Step AssignWcsStep running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b391da62980&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:48,871 - stpipe.step - INFO - Step AssignWcsStep running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b22250&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:32,828 - stpipe.step - INFO - Step AssignWcsStep parameters are:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:48,873 - stpipe.step - INFO - Step AssignWcsStep parameters are:
   pre_hooks: []
   post_hooks: []
   output_file: None
@@ -2011,25 +2012,25 @@ Updated ra_ref = 79.96842355964694
   update_version: False
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:32,828 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:48,874 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:32,832 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'} for assign_wcs
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:48,877 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'} for assign_wcs
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:32,850 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822769033 -69.467158366 80.161987331 -69.451159347 80.115282173 -69.327598603 79.778452995 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:48,895 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822769033 -69.467158366 80.161987331 -69.451159347 80.115282173 -69.327598603 79.778452995 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:32,851 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822769033 -69.467158366 80.161987331 -69.451159347 80.115282173 -69.327598603 79.778452995 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:48,895 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822769033 -69.467158366 80.161987331 -69.451159347 80.115282173 -69.327598603 79.778452995 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:32,851 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822769033 -69.467158366 80.161987331 -69.451159347 80.115282173 -69.327598603 79.778452995 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:48,896 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822769033 -69.467158366 80.161987331 -69.451159347 80.115282173 -69.327598603 79.778452995 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,351 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,464 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,352 - stpipe.step - INFO - Step AssignWcsStep done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,465 - stpipe.step - INFO - Step AssignWcsStep done
 </pre></div>
 </div>
 </div>
@@ -2072,11 +2073,11 @@ Updated ra_ref = 79.96842355964694
 <section id="reference-files">
 <h2>Reference Files<a class="headerlink" href="#reference-files" title="Link to this heading">#</a></h2>
 <p>As mentioned above, several of the pipeline steps apply reference files to the data to correct for detector-specific effects. Common examples of reference files applied during the processing of imaging data include the <strong>Bad Pixel Mask</strong>, <strong>Dark</strong>, and <strong>Flat</strong>. More information on WFI reference file types can be found in the RDox article <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/accessing-wfi-data/crds-for-reference-files">CRDS for Reference Files</a>.</p>
-<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, they can be retrieved through the <code class="docutils literal notranslate"><span class="pre">crds</span></code> Python API and the ELP run with those files (more on that next). The notebook <a class="reference internal" href="../crds_reference_files/crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference files</span></a> provides information on how to identify and download reference files by name. Once available, we can override ELP steps to use these reference files.</p>
+<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, it can be retrieved through the <code class="docutils literal notranslate"><span class="pre">crds</span></code> Python API and the ELP run with it (more on that next). The notebook <a class="reference internal" href="../crds_reference_files/crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a> provides information on how to identify and download reference files by name. Once available, we can override ELP steps to use it.</p>
 </section>
 <section id="how-to-override-romancal-with-local-reference-files">
 <h2>How to Override RomanCal with Local Reference Files<a class="headerlink" href="#how-to-override-romancal-with-local-reference-files" title="Link to this heading">#</a></h2>
-<p>If you have a local reference file that you would like to use in RomanCal processing, either one you retrieved from CRDS or a properly formatted one that you made yourself, then you can supply that when you run the ELP as an optional argument. The new reference file you indicate will override the CRDS best reference file selection from the server. Each reference file type has its own override parameter name (e.g., <code class="docutils literal notranslate"><span class="pre">override_mask</span></code>) and must be passed as arguments to the relevant step. Let’s look at an example now where we run the pipeline and override the mask and flat files. First, we need new reference files to use. For this example, let’s run <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code> and get new files for a different set of observation parameters, and then we can use those to override the best references. Our example is generally a bad idea, but for real applications you will likely already have a file on your disk storage that you want to use. Our example is to show how to override the reference file selection.</p>
+<p>If you have a local reference file that you would like to use in RomanCal processing, either one you retrieved from CRDS or a properly formatted one that you made yourself, then you can supply that when you run the ELP as an optional argument. The new reference file you indicate will override the CRDS best reference file selection from the server. Each reference file type has its own override parameter name (e.g., <code class="docutils literal notranslate"><span class="pre">override_dark</span></code>) and must be passed as arguments to the relevant step. Let’s look at an example now where we run the pipeline and override the dark file. First, we need new reference files to use. For this example, let’s run <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code> and get new files for a different set of observation parameters, and then we can use those to override the best references. Our example is generally a bad idea, but for real applications you will likely already have a file on your disk storage that you want to use. Our example is to show how to override the reference file selection.</p>
 <p>For our example, we will process a WFI02 L1 file with the ELP, but we will override the dark reference file to be that from WFI04. Again, <strong>this is not recommended</strong> but simply designed to show how to override the reference file selection used by the pipeline if you have your own calibration reference files you want to use. As you can see, we have created a dictionary populated with some information about the instrument name (WFI), detector name (WFI04), exposure type (WFI_IMAGE), and exposure start time. In CRDS, the kinds of information we are providing are called “selectors” and there are different selectors required for different reference file types. More information about selectors can be found in the <a class="reference internal" href="../crds_reference_files/crds_reference_files.html"><span class="std std-doc">CRDS</span></a> and related tutorials.</p>
 <p>Let’s retrieve the dark file for WFI04:</p>
 <div class="cell docutils container">
@@ -2109,58 +2110,58 @@ Updated ra_ref = 79.96842355964694
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,382 - stpipe.step - INFO - PARS-REFPIXSTEP parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-refpixstep_0001.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,497 - stpipe.step - INFO - PARS-REFPIXSTEP parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-refpixstep_0001.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,392 - stpipe.step - INFO - PARS-EXPOSUREPIPELINE parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-exposurepipeline_0002.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,507 - stpipe.step - INFO - PARS-EXPOSUREPIPELINE parameters found: /home/runner/crds_cache/references/roman/wfi/roman_wfi_pars-exposurepipeline_0002.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,403 - stpipe.step - INFO - ExposurePipeline instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,518 - stpipe.step - INFO - ExposurePipeline instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,404 - stpipe.step - INFO - DQInitStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,519 - stpipe.step - INFO - DQInitStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,405 - stpipe.step - INFO - SaturationStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,520 - stpipe.step - INFO - SaturationStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,406 - stpipe.step - INFO - RefPixStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,521 - stpipe.step - INFO - RefPixStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,407 - stpipe.step - INFO - DarkDecayStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,522 - stpipe.step - INFO - DarkDecayStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,408 - stpipe.step - INFO - WFI18TransientStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,523 - stpipe.step - INFO - WFI18TransientStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,409 - stpipe.step - INFO - LinearityStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,524 - stpipe.step - INFO - LinearityStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,410 - stpipe.step - INFO - DarkCurrentStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,525 - stpipe.step - INFO - DarkCurrentStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,412 - stpipe.step - INFO - RampFitStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,526 - stpipe.step - INFO - RampFitStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,413 - stpipe.step - INFO - AssignWcsStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,527 - stpipe.step - INFO - AssignWcsStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,414 - stpipe.step - INFO - FlatFieldStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,528 - stpipe.step - INFO - FlatFieldStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,415 - stpipe.step - INFO - PhotomStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,528 - stpipe.step - INFO - PhotomStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,416 - stpipe.step - INFO - SourceCatalogStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,530 - stpipe.step - INFO - SourceCatalogStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,417 - stpipe.step - INFO - TweakRegStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,532 - stpipe.step - INFO - TweakRegStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,566 - stpipe.step - INFO - Step ExposurePipeline running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x7b39247071a0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,720 - stpipe.step - INFO - Step ExposurePipeline running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x720c30dae4d0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,581 - stpipe.step - INFO - Step ExposurePipeline parameters are:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,733 - stpipe.step - INFO - Step ExposurePipeline parameters are:
   pre_hooks: []
   post_hooks: []
   output_file: None
@@ -2426,201 +2427,201 @@ Updated ra_ref = 79.96842355964694
       vo_timeout: 1200.0
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,583 - stpipe.pipeline - INFO - Prefetching reference files for dataset: 'r0100601001001003001_0001_wfi02_f106_uncal.asdf' reftypes = ['darkdecaysignal', 'distortion', 'flat', 'gain', 'integralnonlinearity', 'inverselinearity', 'linearity', 'mask', 'photom', 'readnoise', 'refpix', 'saturation']
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,735 - stpipe.pipeline - INFO - Prefetching reference files for dataset: 'r0100601001001003001_0001_wfi02_f106_uncal.asdf' reftypes = ['darkdecaysignal', 'distortion', 'flat', 'gain', 'integralnonlinearity', 'inverselinearity', 'linearity', 'mask', 'photom', 'readnoise', 'refpix', 'saturation']
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,585 - stpipe.pipeline - INFO - Override for DARK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0633.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,737 - stpipe.pipeline - INFO - Override for DARK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0633.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,586 - stpipe.pipeline - INFO - Prefetch for DARKDECAYSIGNAL reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,738 - stpipe.pipeline - INFO - Prefetch for DARKDECAYSIGNAL reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,586 - stpipe.pipeline - INFO - Prefetch for DISTORTION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,739 - stpipe.pipeline - INFO - Prefetch for DISTORTION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,587 - stpipe.pipeline - INFO - Prefetch for FLAT reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_flat_0586.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,739 - stpipe.pipeline - INFO - Prefetch for FLAT reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_flat_0586.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,587 - stpipe.pipeline - INFO - Prefetch for GAIN reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,740 - stpipe.pipeline - INFO - Prefetch for GAIN reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,588 - stpipe.pipeline - INFO - Prefetch for INTEGRALNONLINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,740 - stpipe.pipeline - INFO - Prefetch for INTEGRALNONLINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,588 - stpipe.pipeline - INFO - Prefetch for INVERSELINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,741 - stpipe.pipeline - INFO - Prefetch for INVERSELINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,589 - stpipe.pipeline - INFO - Prefetch for LINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,741 - stpipe.pipeline - INFO - Prefetch for LINEARITY reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,589 - stpipe.pipeline - INFO - Prefetch for MASK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_mask_0125.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,741 - stpipe.pipeline - INFO - Prefetch for MASK reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_mask_0125.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,590 - stpipe.pipeline - INFO - Prefetch for PHOTOM reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_photom_0108.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,742 - stpipe.pipeline - INFO - Prefetch for PHOTOM reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_photom_0108.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,590 - stpipe.pipeline - INFO - Prefetch for READNOISE reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,742 - stpipe.pipeline - INFO - Prefetch for READNOISE reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,591 - stpipe.pipeline - INFO - Prefetch for REFPIX reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_refpix_0030.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,743 - stpipe.pipeline - INFO - Prefetch for REFPIX reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_refpix_0030.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,591 - stpipe.pipeline - INFO - Prefetch for SATURATION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf'.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,743 - stpipe.pipeline - INFO - Prefetch for SATURATION reference file is '/home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf'.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,592 - romancal.pipeline.exposure_pipeline - INFO - Starting Roman exposure calibration pipeline ...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,744 - romancal.pipeline.exposure_pipeline - INFO - Starting Roman exposure calibration pipeline ...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,720 - stpipe.step - INFO - Step dq_init running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x7b39247071a0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:49,931 - stpipe.step - INFO - Step dq_init running with args (&lt;roman_datamodels.datamodels._datamodels.ScienceRawModel object at 0x720c30dae4d0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,766 - romancal.dq_init.dq_initialization - INFO - Flagging columns 1076 through 1091 and rows 802 through 817 as affected by guide window read
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:50,018 - romancal.dq_init.dq_initialization - INFO - Flagging columns 1076 through 1091 and rows 802 through 817 as affected by guide window read
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,767 - romancal.dq_init.dq_initialization - INFO - Data encoding offset already removed from L1 data; not removing.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:50,019 - romancal.dq_init.dq_initialization - INFO - Data encoding offset already removed from L1 data; not removing.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,801 - stpipe.step - INFO - Step dq_init done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:50,083 - stpipe.step - INFO - Step dq_init done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,935 - stpipe.step - INFO - Step saturation running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b39242d7ec0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:50,273 - stpipe.step - INFO - Step saturation running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c28b3c4f0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:33,938 - romancal.saturation.saturation_step - INFO - Using SATURATION reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:50,276 - romancal.saturation.saturation_step - INFO - Using SATURATION reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_saturation_0066.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:34,919 - stcal.saturation.saturation - INFO - Detected 15035 saturated pixels
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:52,060 - stcal.saturation.saturation - INFO - Detected 15035 saturated pixels
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:34,956 - stcal.saturation.saturation - INFO - Detected 61 A/D floor pixels
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:52,124 - stcal.saturation.saturation - INFO - Detected 61 A/D floor pixels
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:34,986 - stpipe.step - INFO - Step saturation done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:52,186 - stpipe.step - INFO - Step saturation done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:35,149 - stpipe.step - INFO - Step refpix running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b39242d7ec0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:52,431 - stpipe.step - INFO - Step refpix running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c28b3c4f0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:38,192 - stpipe.step - INFO - Step refpix done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:57,035 - stpipe.step - INFO - Step refpix done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:38,350 - stpipe.step - INFO - Step dark_decay running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b39242d7ec0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:57,220 - stpipe.step - INFO - Step dark_decay running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c28b3c4f0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:38,352 - romancal.dark_decay.dark_decay_step - INFO - Using DARKDECAYSIGNAL reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:57,222 - romancal.dark_decay.dark_decay_step - INFO - Using DARKDECAYSIGNAL reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:38,355 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:12:57,225 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:40,706 - stpipe.step - INFO - Step dark_decay done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:00,117 - stpipe.step - INFO - Step dark_decay done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:40,841 - stpipe.step - INFO - Step wfi18_transient running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b39242d7ec0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:00,296 - stpipe.step - INFO - Step wfi18_transient running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c28b3c4f0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:40,842 - stpipe.step - INFO - Step wfi18_transient done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:00,298 - stpipe.step - INFO - Step wfi18_transient done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:40,981 - stpipe.step - INFO - Step linearity running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b39242d7ec0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:00,476 - stpipe.step - INFO - Step linearity running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c28b3c4f0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:40,986 - romancal.linearity.linearity_step - INFO - Using LINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:00,481 - romancal.linearity.linearity_step - INFO - Using LINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_linearity_0086.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:40,986 - romancal.linearity.linearity_step - INFO - Using INVERSELINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:00,481 - romancal.linearity.linearity_step - INFO - Using INVERSELINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0079.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:40,987 - romancal.linearity.linearity_step - INFO - Using INTEGRALNONLINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:00,482 - romancal.linearity.linearity_step - INFO - Using INTEGRALNONLINEARITY reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:53:40,991 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:00,486 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0012.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.27.0), which is not currently installed
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:07,922 - romancal.linearity.linearity_step - WARNING - Flagged 1714 spurious values outside remotely plausible range.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:34,662 - romancal.linearity.linearity_step - WARNING - Flagged 1714 spurious values outside remotely plausible range.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:07,931 - stpipe.step - INFO - Step linearity done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:34,669 - stpipe.step - INFO - Step linearity done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:08,065 - stpipe.step - INFO - Step rampfit running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x7b39242d7ec0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:34,832 - stpipe.step - INFO - Step rampfit running with args (&lt;roman_datamodels.datamodels._datamodels.RampModel object at 0x720c28b3c4f0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:08,069 - romancal.ramp_fitting.ramp_fit_step - INFO - Using READNOISE reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:34,836 - romancal.ramp_fitting.ramp_fit_step - INFO - Using READNOISE reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_readnoise_0059.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:08,072 - romancal.ramp_fitting.ramp_fit_step - INFO - Using GAIN reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:34,839 - romancal.ramp_fitting.ramp_fit_step - INFO - Using GAIN reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_gain_0067.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:08,104 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:34,904 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:28,357 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:58,659 - romancal.ramp_fitting.ramp_fit_step - INFO - Number of resultants: 6 
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:29,366 - stpipe.step - INFO - Step rampfit done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:13:59,853 - stpipe.step - INFO - Step rampfit done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:29,503 - stpipe.step - INFO - Step dark_current running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b39242b3dd0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,025 - stpipe.step - INFO - Step dark_current running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b3e930&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:29,504 - romancal.dark_current.dark_current_step - INFO - Using DARK reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0633.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,026 - romancal.dark_current.dark_current_step - INFO - Using DARK reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0633.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:30,155 - stpipe.step - INFO - Step dark_current done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,797 - stpipe.step - INFO - Step dark_current done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:30,299 - stpipe.step - INFO - Step assign_wcs running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b39242b3dd0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,973 - stpipe.step - INFO - Step assign_wcs running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b3e930&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:30,299 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,974 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:30,302 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'} for assign_wcs
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,977 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0150.asdf'} for assign_wcs
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:30,321 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,994 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:30,322 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,995 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:30,322 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:00,995 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:30,861 - stpipe.step - INFO - Step assign_wcs done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:01,603 - stpipe.step - INFO - Step assign_wcs done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:31,008 - stpipe.step - INFO - Step photom running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b39242b3dd0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:01,782 - stpipe.step - INFO - Step photom running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b3e930&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:31,014 - romancal.photom.photom - INFO - photmjsr value: 0.5857387781143188
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:01,789 - romancal.photom.photom - INFO - photmjsr value: 0.5857387781143188
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:31,015 - romancal.photom.photom - INFO - uncertainty value: 0.030222050845623016
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:01,789 - romancal.photom.photom - INFO - uncertainty value: 0.030222050845623016
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:31,551 - stpipe.step - INFO - Step photom done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:02,401 - stpipe.step - INFO - Step photom done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:31,681 - stpipe.step - INFO - Step flatfield running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7b39242b3dd0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:02,558 - stpipe.step - INFO - Step flatfield running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x720c28b3e930&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:32,858 - stpipe.step - INFO - Step flatfield done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:03,860 - stpipe.step - INFO - Step flatfield done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:32,992 - stpipe.step - INFO - Step tweakreg running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x7b392474e850&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:04,023 - stpipe.step - INFO - Step tweakreg running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x720be96534d0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:32,993 - stpipe.step - INFO - Step skipped.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:04,024 - stpipe.step - INFO - Step skipped.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:33,537 - romancal.pipeline.exposure_pipeline - INFO - Roman exposure calibration pipeline ending...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:04,625 - romancal.pipeline.exposure_pipeline - INFO - Roman exposure calibration pipeline ending...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-09 19:54:34,082 - stpipe.step - INFO - Step ExposurePipeline done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 02:14:05,240 - stpipe.step - INFO - Step ExposurePipeline done
 </pre></div>
 </div>
 </div>
@@ -2637,7 +2638,7 @@ Updated ra_ref = 79.96842355964694
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>apcorr = INCOMPLETE
 area = INCOMPLETE
 bam = roman_wfi_bam_0012.asdf
-crds = {'context': 'roman_0104.pmap', 'version': '14.1.1'}
+crds = {'context': 'roman_0104.pmap', 'version': '14.1.2'}
 dark = /home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0633.asdf
 darkdecaysignal = crds://roman_wfi_darkdecaysignal_0001.asdf
 distortion = crds://roman_wfi_distortion_0150.asdf
@@ -2657,7 +2658,7 @@ saturation = crds://roman_wfi_saturation_0066.asdf
 </div>
 </div>
 </div>
-<p>Indeed, we see that many of the files used came from CRDS (note the file names begin with “crds://”) whereas the dark file contains a local path to the file we selected. Also note that some reference files say “INCOMPLETE” meaning they were not used. The duplicated <code class="docutils literal notranslate"><span class="pre">inverse_linearity</span></code> is a known issue and will be fixed in a future update. In our example, <code class="docutils literal notranslate"><span class="pre">apcorr</span></code>, <code class="docutils literal notranslate"><span class="pre">area</span></code>, and <code class="docutils literal notranslate"><span class="pre">epsf</span></code> are “INCOMPLETE” because we skipped steps that would have used them. The <code class="docutils literal notranslate"><span class="pre">bam</span></code> reference file is used during L1 file creation, which is why it appears different from the others.</p>
+<p>Indeed, we see that many of the files used came from CRDS (note the file names begin with “crds://”) whereas the dark file contains a local path to the file we selected. Also note that some reference files say “INCOMPLETE,” meaning they were not used. The duplicated <code class="docutils literal notranslate"><span class="pre">inverse_linearity</span></code> is a known issue and will be fixed in a future update. In our example, <code class="docutils literal notranslate"><span class="pre">apcorr</span></code>, <code class="docutils literal notranslate"><span class="pre">area</span></code>, and <code class="docutils literal notranslate"><span class="pre">epsf</span></code> are “INCOMPLETE” because we skipped steps that would have used them. The <code class="docutils literal notranslate"><span class="pre">bam</span></code> reference file is used during L1 file creation, which is why it appears different from the others.</p>
 </section>
 <section id="about-this-notebook">
 <h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
@@ -2687,16 +2688,16 @@ saturation = crds://roman_wfi_saturation_0066.asdf
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/exposure_pipeline"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               
@@ -2722,7 +2723,7 @@ saturation = crds://roman_wfi_saturation_0066.asdf
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Visualization of Roman APT products</p>
+        <p class="prev-next-title">Visualization of Roman APT Products</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

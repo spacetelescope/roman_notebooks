@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -464,17 +465,17 @@
 <h1>Understanding the Roman WFI ePSF Reference File<a class="headerlink" href="#understanding-the-roman-wfi-epsf-reference-file" title="Link to this heading">#</a></h1>
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.1”.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
 <p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>The purpose of this notebook is to understand the content and purpose of the <strong>Empirical PSF</strong> (<code class="docutils literal notranslate"><span class="pre">PSF</span></code> / <code class="docutils literal notranslate"><span class="pre">ePSF</span></code>) reference file.</p>
-<p>The ePSF reference file contains high-fidelity empirical point spread function stamps. It is used by the <code class="docutils literal notranslate"><span class="pre">source_catalog</span></code> step for accurate photometry and morphology measurements.</p>
+<p>The ePSF reference file contains high-fidelity empirical point spread function stamps. It is used for PSF photometry and morphology measurements.</p>
 <p>More details about this and other reference files can be found in the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/stable/roman/references_general/index.html">Reference File Information</a>.</p>
 <section id="local-run-settings">
 <h3>Local Run Settings<a class="headerlink" href="#local-run-settings" title="Link to this heading">#</a></h3>
-<p>If you want to run the notebook in your local machine, refer to the information in <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation</span></a> instructions before proceeding with the notebook. The instructions provide important information about setting up your environment and installing dependencies.</p>
+<p>If you want to run the notebook on your local machine, refer to the <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation instructions</span></a> before proceeding with the notebook. The instructions provide important information about setting up your environment and installing dependencies.</p>
 </section>
 </section>
 <section id="imports">
@@ -500,7 +501,7 @@
 </div>
 <section id="the-calibration-reference-data-system-crds">
 <h3>The Calibration Reference Data System (CRDS)<a class="headerlink" href="#the-calibration-reference-data-system-crds" title="Link to this heading">#</a></h3>
-<p>The reference files, developed and validated by STScI’s Science Operations Center, are continually updated as new WFI data become available. For more information about how CRDS works and how it assigns the most appropriate reference file for each calibration step, refer to the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference files</span></a>.</p>
+<p>The reference files, developed and validated by STScI’s Science Operations Center, are continually updated as new WFI data become available. For more information about how CRDS works and how it assigns the most appropriate reference file for each calibration step, refer to the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a>.</p>
 <p><strong>IMPORTANT NOTE:</strong> Reference files are a work in progress and will be updated several times before Roman launch. If you notice irregularities or missing information, please understand that they may be a known issue. If you have questions, please contact the <a class="reference external" href="https://romanhelp.stsci.edu">Roman Help Desk</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -513,9 +514,9 @@
 </section>
 <section id="empirical-psf-reference-file">
 <h3>Empirical PSF Reference File<a class="headerlink" href="#empirical-psf-reference-file" title="Link to this heading">#</a></h3>
-<p>The ePSF reference file contains empirical PSF stamps (including versions with and without inter-pixel capacitance). It is used for source detection and photometry.</p>
+<p>The ePSF reference file contains empirical PSF stamps. It is used for PSF photometry and morphology measurements.</p>
 <p>For more details, see the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/stable/roman/references_general/psf_reffile.html#psf-reference-file">romancal documentation</a>.</p>
-<p>Before proceeding, let’s check the environmental variables set for CRDS</p>
+<p>Before proceeding, let’s check the environment variables set for CRDS.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CRDS server location: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'CRDS_SERVER_URL'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -530,10 +531,10 @@ CRDS context file: roman-edit
 </div>
 </div>
 </div>
-<p>If we want to change the context, we can do it in the next cell. In this case, we choose context <code class="docutils literal notranslate"><span class="pre">roman_0058.pmap</span></code>.</p>
+<p>If we want to change the context, we can do it in the next cell. As an example, we set the context to <code class="docutils literal notranslate"><span class="pre">roman_0104.pmap</span></code>; any other context could be used instead. You can check the available contexts, and what changed in each, in the <a class="reference external" href="https://roman-crds.stsci.edu/display_all_contexts/">CRDS context list</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman_0058.pmap'</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman_0104.pmap'</span>
 </pre></div>
 </div>
 </div>
@@ -541,8 +542,8 @@ CRDS context file: roman-edit
 </section>
 <section id="retrieving-reference-files">
 <h3>Retrieving Reference Files<a class="headerlink" href="#retrieving-reference-files" title="Link to this heading">#</a></h3>
-<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, retrieve it using the <code class="docutils literal notranslate"><span class="pre">CRDS</span></code> Python API and feed it to the Exposure Level and Mosaic Pipeline, see the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference files</span></a> for more details.</p>
-<p>In CRDS the PSF reference files are refered as the Empirial PSF or ePSF. The keywords that will identify the best reference file to use are:</p>
+<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, retrieve it using the <code class="docutils literal notranslate"><span class="pre">CRDS</span></code> Python API and feed it to the Exposure Level or Mosaic Pipeline; see the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a> for more details.</p>
+<p>In CRDS the PSF reference files are referred to as the Empirical PSF or ePSF. The keywords that will identify the best reference file to use are:</p>
 <ul class="simple">
 <li><p>ROMAN.META.INSTRUMENT.NAME</p></li>
 <li><p>ROMAN.META.INSTRUMENT.OPTICAL_ELEMENT</p></li>
@@ -551,7 +552,7 @@ CRDS context file: roman-edit
 <p>These keywords may be combined into a single dictionary to find and download the file using <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We set the CRDS context to 'roman-edit' or latest context available</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We set the CRDS context to 'roman-edit' or the latest context available</span>
 <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman-edit'</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CRDS context file: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
@@ -569,7 +570,7 @@ CRDS context file: roman-edit
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS context file: roman-edit
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'epsf': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_epsf_0182.asdf'}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'epsf': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_epsf_0364.asdf'}
 </pre></div>
 </div>
 </div>
@@ -591,41 +592,37 @@ CRDS context file: roman-edit
 │ ├─author (str): The ASDF Developers
 │ ├─homepage (str): http://github.com/asdf-format/asdf
 │ ├─name (str): asdf
-│ └─version (str): 5.0.0
+│ └─version (str): 5.3.1
 ├─history (AsdfDictNode)
 │ └─extensions (AsdfListNode)
 │   ├─0 (ExtensionMetadata) ...
 │   ├─1 (ExtensionMetadata) ...
 │   ├─2 (ExtensionMetadata) ...
-│   ├─3 (ExtensionMetadata) ...
-│   └─4 (ExtensionMetadata) ...
+│   └─3 (ExtensionMetadata) ...
 └─roman (EpsfRef) # ePSF Reference File Schema
   ├─meta (AsdfDictNode)
-  │ ├─author (str): T. Desjardins # Author
+  │ ├─author (str): RFP # Author
   │ ├─defocus (AsdfListNode) # Defocus Waves ...
-  │ ├─description (str) # Description
-  │ └─13 not shown
+  │ ├─description (str): Roman WFI empirical, effective PSF (ePSF) library computed using in-flight data fro (truncated)
+  │ ├─instrument (AsdfDictNode) ...
+  │ ├─jitter_major (float): 10.1 # Major Axis Jitter (milliarcseconds)
+  │ ├─jitter_minor (float): 5.1 # Minor Axis Jitter (milliarcseconds)
+  │ └─10 not shown
   ├─psf (NDArrayType) # ePSF Stamps ...
-  ├─extended_psf (NDArrayType) # Extended ePSF Stamp ...
-  ├─extended_psf_noipc (NDArrayType) ...
-  └─psf_noipc (NDArrayType) ...
+  └─extended_psf (NDArrayType) # Extended ePSF Stamp ...
 Some nodes not shown.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_epsf_0182.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.0.0' (from package roman_datamodels==0.27.0), which is not currently installed
-  warnings.warn(msg, AsdfPackageVersionWarning)
-</pre></div>
 </div>
 </div>
-</div>
-<p>We see that the gain reference file contains metadata plus the <code class="docutils literal notranslate"><span class="pre">data</span></code>,  a 2D array with the gain value (electrons per DN) for each pixel.</p>
+<p>We see that the PSF reference file contains metadata plus two arrays of PSF images: <code class="docutils literal notranslate"><span class="pre">psf</span></code> and <code class="docutils literal notranslate"><span class="pre">extended_psf</span></code>.</p>
 </section>
 <section id="basic-statistics">
 <h3>Basic Statistics<a class="headerlink" href="#basic-statistics" title="Link to this heading">#</a></h3>
-<p>Now lets get some basic statistics on the cube (or a representative slice)</p>
+<p>Now let’s get some basic statistics on the cube (or a representative slice).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'psf'</span><span class="p">,</span> <span class="s1">'extended_psf'</span><span class="p">,</span> <span class="s1">'psf_noipc'</span><span class="p">,</span> <span class="s1">'extended_psf_noipc'</span><span class="p">]:</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'psf'</span><span class="p">,</span> <span class="s1">'extended_psf'</span><span class="p">]:</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
         <span class="n">data</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> shape: </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -635,29 +632,13 @@ Some nodes not shown.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>psf shape: (3, 3, 9, 361, 361)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Min: 5.99e-09   Max: 2.40e-02
-  Mean: 7.50e-06
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>psf shape: (1, 3, 9, 361, 361)
+  Min: 0.00e+00   Max: 2.60e-01
+  Mean: 1.25e-04
 
 extended_psf shape: (3641, 3641)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Min: 1.41e-13   Max: 2.28e-02
-  Mean: 7.46e-08
-
-psf_noipc shape: (3, 3, 9, 361, 361)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Min: 5.87e-09   Max: 2.44e-02
-  Mean: 7.55e-06
-
-extended_psf_noipc shape: (3641, 3641)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Min: 9.97e-14   Max: 2.31e-02
-  Mean: 7.50e-08
+  Min: 1.52e-11   Max: 2.59e-01
+  Mean: 1.21e-06
 </pre></div>
 </div>
 </div>
@@ -665,45 +646,11 @@ extended_psf_noipc shape: (3641, 3641)
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"PSF array shape:"</span><span class="p">,</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Suggested slices to try:"</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">d0</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
-    <span class="k">for</span> <span class="n">d1</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
-        <span class="k">for</span> <span class="n">d2</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">]:</span>   <span class="c1"># edges and middle</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  epsf.psf[</span><span class="si">{</span><span class="n">d0</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">d1</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">d2</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PSF array shape: (3, 3, 9, 361, 361)
-Suggested slices to try:
-  epsf.psf[0, 0, 0]
-  epsf.psf[0, 0, 4]
-  epsf.psf[0, 0, 8]
-  epsf.psf[0, 1, 0]
-  epsf.psf[0, 1, 4]
-  epsf.psf[0, 1, 8]
-  epsf.psf[0, 2, 0]
-  epsf.psf[0, 2, 4]
-  epsf.psf[0, 2, 8]
-  epsf.psf[1, 0, 0]
-  epsf.psf[1, 0, 4]
-  epsf.psf[1, 0, 8]
-  epsf.psf[1, 1, 0]
-  epsf.psf[1, 1, 4]
-  epsf.psf[1, 1, 8]
-  epsf.psf[1, 2, 0]
-  epsf.psf[1, 2, 4]
-  epsf.psf[1, 2, 8]
-  epsf.psf[2, 0, 0]
-  epsf.psf[2, 0, 4]
-  epsf.psf[2, 0, 8]
-  epsf.psf[2, 1, 0]
-  epsf.psf[2, 1, 4]
-  epsf.psf[2, 1, 8]
-  epsf.psf[2, 2, 0]
-  epsf.psf[2, 2, 4]
-  epsf.psf[2, 2, 8]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PSF array shape: (1, 3, 9, 361, 361)
 </pre></div>
 </div>
 </div>
@@ -711,7 +658,7 @@ Suggested slices to try:
 </section>
 <section id="visualization">
 <h3>Visualization<a class="headerlink" href="#visualization" title="Link to this heading">#</a></h3>
-<p>Let’s check this reference file</p>
+<p>Let’s visualize this reference file.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
@@ -725,100 +672,32 @@ Suggested slices to try:
     <span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Extended PSF'</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax1</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
 
-<span class="c1"># Extended PSF no IPC</span>
-<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'extended_psf_noipc'</span><span class="p">):</span>
-    <span class="n">ax2</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">extended_psf_noipc</span>
-    <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
-    <span class="n">im2</span> <span class="o">=</span> <span class="n">ax2</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Extended PSF (no IPC)'</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im2</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax2</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
-
-<span class="c1"># Central slice of the small PSF stamp (e.g., central oversampled PSF)</span>
-<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'psf'</span><span class="p">):</span>
-    <span class="n">ax3</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>          <span class="c1"># middle slice (adjust indices as needed)\</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-    <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
-    <span class="n">im3</span> <span class="o">=</span> <span class="n">ax3</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax3</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp (central slice)'</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im3</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax3</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
-
-<span class="c1"># Same for no IPC</span>
-<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'psf_noipc'</span><span class="p">):</span>
-    <span class="n">ax4</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf_noipc</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
-    <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
-    <span class="n">im4</span> <span class="o">=</span> <span class="n">ax4</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax4</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp no IPC (central slice)'</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im4</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax4</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/00c900b5408e5da5b1efb3b0a9a001effa2165667e819f4363984a31880d4ae0.png" src="../../_images/00c900b5408e5da5b1efb3b0a9a001effa2165667e819f4363984a31880d4ae0.png" />
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-
-<span class="c1"># Extended PSF (large stamp)</span>
-<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'extended_psf'</span><span class="p">):</span>
-    <span class="n">ax1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">extended_psf</span>
-    <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
-    <span class="n">im1</span> <span class="o">=</span> <span class="n">ax1</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Extended PSF'</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im1</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax1</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
-
-<span class="c1"># Extended PSF no IPC</span>
-<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'extended_psf_noipc'</span><span class="p">):</span>
-    <span class="n">ax2</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">extended_psf_noipc</span>
-    <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
-    <span class="n">im2</span> <span class="o">=</span> <span class="n">ax2</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Extended PSF (no IPC)'</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im2</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax2</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
-
 <span class="c1"># Central slice of the small PSF stamp</span>
 <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'psf'</span><span class="p">):</span>
-    <span class="n">ax3</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>          <span class="c1"># middle slice (adjust indices as needed)</span>
+    <span class="n">ax3</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>          <span class="c1"># middle slice (adjust indices as needed)</span>
     <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
     <span class="n">im3</span> <span class="o">=</span> <span class="n">ax3</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax3</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp (central slice)'</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp (defocus 0, G2V, position 4)'</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im3</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax3</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
 
-<span class="c1"># Central slice of the small PSF stamp</span>
+<span class="c1"># PSF stamp with no defocus</span>
 <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'psf'</span><span class="p">):</span>
-    <span class="n">ax5</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>          <span class="c1"># middle slice (adjust indices as needed)</span>
+    <span class="n">ax5</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
     <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
     <span class="n">im5</span> <span class="o">=</span> <span class="n">ax5</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax5</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp (No defocus [0,0,0])'</span><span class="p">)</span>
+    <span class="n">ax5</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp (defocus 0, A0V, position 0)'</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im5</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax5</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
 
-<span class="c1"># Central slice of the small PSF stamp</span>
+<span class="c1"># PSF stamp with defocus</span>
 <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'psf'</span><span class="p">):</span>
-    <span class="n">ax6</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>          <span class="c1"># middle slice (adjust indices as needed)</span>
+    <span class="n">ax6</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
     <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
     <span class="n">im6</span> <span class="o">=</span> <span class="n">ax6</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax6</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp (Defocused [2,2,8])'</span><span class="p">)</span>
+    <span class="n">ax6</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp (defocus 2, M5V, position 8)'</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im6</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax6</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
-
-<span class="c1"># Same for no IPC</span>
-<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">epsf</span><span class="p">,</span> <span class="s1">'psf_noipc'</span><span class="p">):</span>
-    <span class="n">ax4</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">epsf</span><span class="o">.</span><span class="n">psf_noipc</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
-    <span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stretch</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
-    <span class="n">im4</span> <span class="o">=</span> <span class="n">ax4</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">)</span>
-    <span class="n">ax4</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PSF Stamp no IPC (central slice)'</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im4</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax4</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -826,10 +705,10 @@ Suggested slices to try:
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/49c463249a0acc629bed858f44b998333a36a70e66faeda6c87c976a15f10cf8.png" src="../../_images/49c463249a0acc629bed858f44b998333a36a70e66faeda6c87c976a15f10cf8.png" />
+<img alt="../../_images/0178cf65e1baa7fb63b117776e456b8f3b6e2617867ccb66073a10213efa2b89.png" src="../../_images/0178cf65e1baa7fb63b117776e456b8f3b6e2617867ccb66073a10213efa2b89.png" />
 </div>
 </div>
-<p><strong>Note:</strong> The small PSF stamps have shape <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">3,</span> <span class="pre">9,</span> <span class="pre">361,</span> <span class="pre">361)</span></code>. The first three dimensions are parameters (defocus, other conditions, oversampling). You can explore other slices by changing the indices <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1,</span> <span class="pre">4]</span></code>.</p>
+<p><strong>Note:</strong> The PSF stamps have shape <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">3,</span> <span class="pre">9,</span> <span class="pre">361,</span> <span class="pre">361)</span></code>, ordered as (defocus, spectral type, detector position, y, x). The stamps are oversampled by a factor of 4. You can explore other slices by changing the first three indices, e.g., <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">4]</span></code>.</p>
 </section>
 </section>
 <section id="about-this-notebook">
@@ -860,16 +739,16 @@ Suggested slices to try:
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/crds_reference_files"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               

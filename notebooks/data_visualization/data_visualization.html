@@ -193,7 +193,7 @@
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -466,7 +467,7 @@
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>This tutorial demonstrates how to visualize and explore Roman WFI image data arrays by creating static images with world coordinate system (WCS) overlays in <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.</p>
-<p>We focus on how to visualize WFI Level 2 (L2; calibrated rate image) data in ASDF format. For WFI, L2 indicates that the data have been processed to flag and/or correct for detector-level effects (e.g., saturation, classic non-linearity), and the resultants are fit to produce a count rate image. Each L2 ASDF file contains a single WFI detector, thus a complete WFI exposure is made up of 18 L2 files. For more information on WFI L2 files, please see the RDox article on <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products#DataLevelsandProducts-Level2-CalibratedExposuresLevel2">Data Levels and Products</a>.</p>
+<p>We focus on how to visualize WFI Level 2 (L2; calibrated rate image) data in ASDF format. For WFI, L2 indicates that the data have been processed to flag and/or correct for detector-level effects (e.g., saturation, classic nonlinearity), and the resultants are fit to produce a count rate image. Each L2 ASDF file contains a single WFI detector, so a complete WFI exposure is made up of 18 L2 files. For more information on WFI L2 files, please see the RDox article on <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products#DataLevelsandProducts-Level2-CalibratedExposuresLevel2">Data Levels and Products</a>.</p>
 </section>
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
@@ -501,7 +502,7 @@
 <section id="loading-data">
 <h2>Loading Data<a class="headerlink" href="#loading-data" title="Link to this heading">#</a></h2>
 <p>Note that the static image portions can be used with any <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> object, and the WCS axes may be optionally included with any <code class="docutils literal notranslate"><span class="pre">astropy.wcs.WCS</span></code> object.</p>
-<p>A complete explanation on how to load and work with Roman ASDF files is provided in the notebook tutorial <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a>. We read in the data using the <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> package:</p>
+<p>A complete explanation of how to load and work with Roman ASDF files is provided in the notebook tutorial <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a>. We read in the data using the <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> package:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">missions</span> <span class="o">=</span> <span class="n">MastMissions</span><span class="p">(</span><span class="n">mission</span><span class="o">=</span><span class="s1">'roman'</span><span class="p">)</span>
@@ -651,7 +652,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/437dc58523aedca6d37300bf4c049cd4bb458cee2088230a1a15a2c1c6bea6cd.png" src="../../_images/437dc58523aedca6d37300bf4c049cd4bb458cee2088230a1a15a2c1c6bea6cd.png" />
+<img alt="../../_images/b31cae87881f1cc4fcf33f2955e137c61ea8e3caa1682ca455ce4272becbf7f0.png" src="../../_images/b31cae87881f1cc4fcf33f2955e137c61ea8e3caa1682ca455ce4272becbf7f0.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -676,8 +677,8 @@
 </section>
 <section id="about-this-notebook">
 <h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
-<p><strong>Author:</strong> Tyler Desjardins, Brett Morris, R. Diaz<br />
-<strong>Last Updated:</strong> 2026-12-07</p>
+<p><strong>Authors:</strong> Tyler Desjardins, R. Diaz, Brett Morris<br />
+<strong>Updated On:</strong> 2026-12-07</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">
@@ -702,16 +703,16 @@
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/data_visualization"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               

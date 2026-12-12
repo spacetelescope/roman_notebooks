@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -445,7 +446,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
             </nav>
         </div>
@@ -462,31 +463,36 @@
 <hr class="docutils" />
 <section id="server-information">
 <h2>Server Information<a class="headerlink" href="#server-information" title="Link to this heading">#</a></h2>
-<p>IMPORTANT: To run this tutorial, please make sure you are logged in the RRN with a medium server.</p>
+<p><strong>IMPORTANT:</strong> To run this tutorial, please make sure you are logged in to the Roman Research Nexus (RRN) on a medium server.</p>
 </section>
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
-<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+<p>To run this notebook, please select the “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g., <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
-<p>Libraries used</p>
+<p>Libraries used:</p>
 <ul class="simple">
-<li><p><em>romancal</em> for creating association files and running the pipeline</p></li>
-<li><p><em>astropy.visualization</em> for creating image normalizations</p></li>
-<li><p><em>roman_datamodels</em> for opening Roman WFI ASDF files</p></li>
 <li><p><em>os</em> for checking if files exist</p></li>
+<li><p><em>astropy.visualization.simple_norm</em> for creating image normalizations</p></li>
+<li><p><em>astroquery.mast.MastMissions</em> for accessing Roman data</p></li>
+<li><p><em>matplotlib.pyplot</em> for plotting the mosaic image</p></li>
+<li><p><em>roman_datamodels</em> for opening Roman WFI ASDF files</p></li>
+<li><p><em>romancal</em> for running the Mosaic Pipeline and managing the input model library</p></li>
+<li><p><em>romancal.associations.asn_from_list</em> for creating association files</p></li>
 </ul>
-<p><span style="color:#FFC0CB">In the following cell astroquery.mast were left intentionally commented pre-release. It should be activated after embargo release and the dataset informationis included.</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">romancal.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">MosaicPipeline</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">romancal.associations</span><span class="w"> </span><span class="kn">import</span> <span class="n">asn_from_list</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">simple_norm</span>
-<span class="c1"># from astroquery.mast import MastMissions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.mast</span><span class="w"> </span><span class="kn">import</span> <span class="n">MastMissions</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">romancal.associations</span><span class="w"> </span><span class="kn">import</span> <span class="n">asn_from_list</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">romancal.datamodels.library</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelLibrary</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">romancal.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">MosaicPipeline</span>
 </pre></div>
 </div>
 </div>
@@ -494,11 +500,11 @@
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
-<p>The purpose of this notebook is to combine multiple Level 2 (L2; calibrated rate image) data products into a Level 3 (L3; distortion-corrected, co-added image) product. Details about the Roman data levels can be found <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products">here</a>. The pipeline for combining images is called the Mosaic Pipeline. Please review the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/roman-stsci-data-pipelines/mosaic-level-pipeline">RDox pages</a> for details. It consists of the following steps:</p>
+<p>The purpose of this notebook is to combine multiple Level 2 (L2; calibrated rate image) data products into a Level 3 (L3; distortion-corrected, co-added image) product. Details about the Roman data levels can be found in the RDox article <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products">WFI Data Levels and Products</a>. The pipeline for combining images is called the Mosaic Pipeline. For details, please see the RDox article <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/mosaic-pipeline">Mosaic Pipeline</a>. The Mosaic Pipeline consists of the following steps:</p>
 <ol class="arabic simple">
-<li><p><strong>Flux step:</strong> Transform instrumental units of data numbers per second (DN/s) into physical surface brightness units of megaJanskys per steradian (MJy/sr).</p></li>
+<li><p><strong>Flux step:</strong> Transform instrumental units of data numbers per second (DN/s) into physical surface brightness units of megajanskys per steradian (MJy/sr).</p></li>
 <li><p><strong>Skymatch step:</strong> Determine scaling factors necessary to match the flux levels in the overlapping sections of the input images. The images will be scaled by these factors later during the combination process.</p></li>
-<li><p><strong>Outlier detection step:</strong> Examine the input images to detect and flag outliers in the pixel values for a given sky position.</p></li>
+<li><p><strong>Outlier detection step:</strong> Examine the input images to detect and flag outliers in the pixel values for a given sky position. This step requires more than one input image.</p></li>
 <li><p><strong>Resample step:</strong> Use the drizzle algorithm to combine the input data products. Reject outliers and other undesirable pixels based on data quality flags and oversample the pixels if indicated.</p></li>
 </ol>
 <p><strong>Note:</strong> L3 data products in the Roman Archive will be tessellated on the sky such that individual L3 files (“sky cells”) will be small with some overlap between adjacent cells. More information is available on the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/skymap-tessellation">RDox pages on sky tessellation</a>. In this tutorial, we will not utilize tessellation. The tutorial will be updated in the future to demonstrate the creation of both tessellated and non-tessellated products.</p>
@@ -506,78 +512,64 @@
 <hr class="docutils" />
 <section id="tutorial-data">
 <h2>Tutorial Data<a class="headerlink" href="#tutorial-data" title="Link to this heading">#</a></h2>
-<p>In this tutorial, we use L2 WFI data files produced by RomanCal processing of L1 files. These products represent data from one WFI detector across four different pointings, each with small dithers. These dithers are optimized for gap-filling between detectors rather than for oversampling. Therefore, in this tutorial we will generate a mosaicked L3 product using the native pixel scale.</p>
+<p>In this tutorial, we use L2 WFI data files produced by RomanCal processing of Level 1 (L1) files. The example uses a small subset of four overlapping L2 images from a single WFI detector (a portion of program 1006) that demonstrate how the Mosaic Pipeline combines data.</p>
+<p>In general, full programs contain small dithers that are optimized for gap-filling between detectors rather than for oversampling. Because of this, in this tutorial we generate a mosaicked L3 product at the native pixel scale.</p>
 </section>
 <section id="making-wfi-mosaics">
 <h2>Making WFI Mosaics<a class="headerlink" href="#making-wfi-mosaics" title="Link to this heading">#</a></h2>
 <section id="generating-the-association-file">
 <h3>Generating the Association File<a class="headerlink" href="#generating-the-association-file" title="Link to this heading">#</a></h3>
 <p>Association table files (often abbreviated “association files” or “ASN files”) are JavaScript Object Notation (JSON) formatted files containing a list of the input products to be processed together, and the output products to be created. In the Mosaic Pipeline, association files specifically enumerate the input L2 products that are used to create a single L3 product. For more information, please visit the <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/wfi-data-format/data-levels-and-products/associations">RDox pages on association files</a>.</p>
-<p>The association generator function <code class="docutils literal notranslate"><span class="pre">asn_from_list()</span></code> can be used to create a properly formatted JavaScript Object Notation (JSON) file for use with the Mosaic Pipeline. The code takes as input a list of L2 products and the name of the L3 output product. You can include either one or many L2 products as input. For use cases that do use a single input file, you can skip several pipeline steps (skymatch and outlier_detection).</p>
+<p>The association generator function <code class="docutils literal notranslate"><span class="pre">asn_from_list()</span></code> can be used to create a properly formatted JSON file for use with the Mosaic Pipeline. The code takes as input a list of L2 products and the name of the L3 output product. You can include either one or many L2 products as input. For use cases that use a single input file, you can skip several pipeline steps (skymatch and outlier_detection).</p>
 <p>If you have already worked through the tutorial <a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html"><span class="std std-doc">Calibrating WFI Exposures with RomanCal</span></a>, you may already have these files saved locally. If not, these files will be streamed from MAST directly into memory, bypassing the need to download the data locally and use excess storage. For more information on how to access these data, see the <a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a> tutorial.</p>
-<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
+<p>First, we query MAST for the L2 data. For more information on how to search for and access Roman data, see the <a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a> tutorial.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">missions</span> <span class="o">=</span> <span class="n">MastMissions</span><span class="p">(</span><span class="n">mission</span><span class="o">=</span><span class="s1">'roman'</span><span class="p">)</span>
 
-<span class="c1"># Copy the files from the S3 bucket if they are not in local storage</span>
-<span class="n">input_files</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'r0003201001001001004_0001_wfi11_f106_cal.asdf'</span><span class="p">,</span>
-               <span class="s1">'r0003201001001001004_0002_wfi11_f106_cal.asdf'</span><span class="p">,</span>
-               <span class="s1">'r0003201001001001004_0003_wfi11_f106_cal.asdf'</span><span class="p">,</span>
-               <span class="s1">'r0003201001001001004_0004_wfi11_f106_cal.asdf'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Mission: </span><span class="si">{</span><span class="n">missions</span><span class="o">.</span><span class="n">mission</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Service: </span><span class="si">{</span><span class="n">missions</span><span class="o">.</span><span class="n">service</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mission: roman
+Service: search
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">input_files</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'r0100601001001003010_0001_wfi02_f106_cal.asdf'</span><span class="p">,</span>
+               <span class="s1">'r0100601001001003023_0001_wfi02_f106_cal.asdf'</span><span class="p">,</span>
+               <span class="s1">'r0100601001001003027_0001_wfi02_f106_cal.asdf'</span><span class="p">,</span>
+               <span class="s1">'r0100601001001003038_0001_wfi02_f106_cal.asdf'</span><span class="p">]</span>
 
+<span class="n">models</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">input_files</span><span class="p">:</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
-        <span class="n">fs</span> <span class="o">=</span> <span class="n">s3fs</span><span class="o">.</span><span class="n">S3FileSystem</span><span class="p">(</span><span class="n">anon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">asdf_dir_uri</span> <span class="o">=</span> <span class="s2">"s3://stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/"</span>
-        <span class="n">asdf_file_uri</span> <span class="o">=</span> <span class="n">asdf_dir_uri</span> <span class="o">+</span> <span class="n">f</span>
-        <span class="n">fs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">asdf_file_uri</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'./</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="c1"># Stream the file from MAST into memory</span>
+        <span class="n">af</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">get_product</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="n">dm</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">af</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Use the local copy</span>
+        <span class="n">dm</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">models</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dm</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
+<p>We can save the data to disk or save this list to an in-memory library to use later in the Mosaic Pipeline.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># from dotenv import load_dotenv</span>
-<span class="c1">#</span>
-<span class="c1"># In the case you need a tonken set token to True</span>
-
-<span class="c1"># token = True</span>
-<span class="c1"># if token:</span>
-<span class="c1">#     #We can now load that token and </span>
-<span class="c1">#    _ = load_dotenv(dotenv_path="./myvar")</span>
-<span class="c1">#</span>
-<span class="c1"># Create MastMissions object and assign mission to 'roman'</span>
-<span class="c1"># missions = MastMissions(mission='roman')</span>
-
-<span class="c1"># if token:</span>
-<span class="c1">#     # Login to search and retrieve Roman data</span>
-<span class="c1">#     token = os.getenv("MAST_API_TOKEN")    </span>
-<span class="c1">#     missions.login(token=token)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a model library from the list of models</span>
+<span class="n">library</span> <span class="o">=</span> <span class="n">ModelLibrary</span><span class="p">(</span><span class="n">models</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># input_files=['r0XXXX01001001002005_0003_wfi04_f062_cal.asdf',</span>
-<span class="c1">#              'r0XXXX01001001002004_0003_wfi04_f062_cal.asdf']</span>
-
-<span class="c1"># models = []</span>
-<span class="c1"># for f in input_files:</span>
-<span class="c1">#     if not os.path.exists(f):</span>
-<span class="c1">#         af = missions.get_product(f)</span>
-<span class="c1">#         dm = rdm.open(af).copy()   # .copy() so it survives after the with-block</span>
-<span class="c1">#         models.append(dm)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>Save the data to disk to later use in the moasaic pipeline</p>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<p>If you want to save the Level 2 (L2) files to disk, uncomment the following lines.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># for dm in models:</span>
@@ -587,15 +579,15 @@
 </div>
 </div>
 </div>
-<p>Next we can create the association JSON file using the <code class="docutils literal notranslate"><span class="pre">asn_from_list()</span></code> function:</p>
+<p>We can still create the association JSON file using the <code class="docutils literal notranslate"><span class="pre">asn_from_list()</span></code> function, and save the list of data used in our mosaic. Note that we will not use this association to run the pipeline below (see <a class="reference internal" href="#Running-the-Mosaic-Pipeline"><span class="xref myst">Running the Mosaic Pipeline</span></a> for why). We create it here to show what an association looks like and to record which files went into the mosaic:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Collect our input files and make the L3 output filename</span>
 <span class="n">product_name</span> <span class="o">=</span> <span class="s1">'my_roman_mosaic'</span>
 
 <span class="c1"># Create the ASN JSON object</span>
-<span class="n">asn</span> <span class="o">=</span> <span class="n">asn_from_list</span><span class="o">.</span><span class="n">asn_from_list</span><span class="p">([(</span><span class="n">i</span><span class="p">,</span> <span class="s1">'science'</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">input_files</span><span class="p">],</span> 
-                                  <span class="n">product_name</span><span class="o">=</span><span class="n">product_name</span><span class="p">,</span> 
+<span class="n">asn</span> <span class="o">=</span> <span class="n">asn_from_list</span><span class="o">.</span><span class="n">asn_from_list</span><span class="p">([(</span><span class="n">i</span><span class="p">,</span> <span class="s1">'science'</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">input_files</span><span class="p">],</span>
+                                  <span class="n">product_name</span><span class="o">=</span><span class="n">product_name</span><span class="p">,</span>
                                   <span class="n">with_exptype</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -604,24 +596,27 @@
 <p>Now let’s take a look at the JSON object we just created. It should contain a listing of each of our input files as well as the output product name:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># imnspecting the association</span>
-<span class="n">asn</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># inspecting the association and its members</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Association: </span><span class="si">{</span><span class="n">asn</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Association members:</span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">asn</span><span class="o">.</span><span class="n">member_ids</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;romancal.associations.lib._rules_elpp_base.DMS_ELPP_Base at 0x76f094929400&gt;
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Association: &lt;romancal.associations.lib._rules_elpp_base.DMS_ELPP_Base object at 0x76a5d3f73a10&gt;
+Association members:
+ {'r0100601001001003038_0001_wfi02_f106_cal.asdf', 'r0100601001001003010_0001_wfi02_f106_cal.asdf', 'r0100601001001003027_0001_wfi02_f106_cal.asdf', 'r0100601001001003023_0001_wfi02_f106_cal.asdf'}
 </pre></div>
 </div>
 </div>
 </div>
-<p>We can also save the ASN file to disk:</p>
+<p>We can also save the ASN file to disk. Uncomment the following lines to save it:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write the ASN file to disk</span>
-<span class="n">_</span><span class="p">,</span> <span class="n">serialized</span> <span class="o">=</span> <span class="n">asn</span><span class="o">.</span><span class="n">dump</span><span class="p">()</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'my_roman_mosaic_asn.json'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">serialized</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># To write the ASN file to disk, uncomment the following lines</span>
+<span class="c1"># _, serialized = asn.dump()</span>
+<span class="c1"># with open('my_roman_mosaic_asn.json', 'w') as f:</span>
+<span class="c1">#     f.write(serialized)</span>
 </pre></div>
 </div>
 </div>
@@ -629,147 +624,62 @@
 </section>
 <section id="running-the-mosaic-pipeline">
 <h3>Running the Mosaic Pipeline<a class="headerlink" href="#running-the-mosaic-pipeline" title="Link to this heading">#</a></h3>
-<p>Next we run the Mosaic Pipeline using the <code class="docutils literal notranslate"><span class="pre">MosaicPipeline</span></code> class. As with the L1 to L2 Exposure Pipeline, there are many optional arguments to customize the behavior of the pipeline. At this time, we will not delve into these optional parameters. The input files are based on a simple gap-filling dither pattern rather than sub-pixel dithering optimized for the point spread function (PSF). As a result, we use the default native sampling of the WFI detectors. In the future, additional details may be provided to explore optimizing the Mosaic Pipeline output.</p>
-<p>If we had only a single input image, this is where we would skip the skymatch and outlier detection steps by passing the optional argument <code class="docutils literal notranslate"><span class="pre">steps={'skymatch':</span> <span class="pre">{'skip':</span> <span class="pre">True},</span> <span class="pre">'outlier_detection':</span> <span class="pre">{'skip':</span> <span class="pre">True}}</span></code>. For now, we will skip the source catalog step that would normally make the single-band source catalog and segmentation map, which are Level 4 (L4; high-level extracted information) files.</p>
+<p>Association files are the standard way to drive the Mosaic Pipeline. If the L2 files and the association file are saved on disk, you can pass the association file name directly to the pipeline:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">MosaicPipeline</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s1">'my_roman_mosaic_asn.json'</span><span class="p">,</span>
+                             <span class="n">save_results</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                             <span class="n">resample_on_skycell</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                             <span class="n">steps</span><span class="o">=</span><span class="p">{</span><span class="s1">'source_catalog'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'skip'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}})</span>
+</pre></div>
+</div>
+<p>In this tutorial, we instead pass the <code class="docutils literal notranslate"><span class="pre">ModelLibrary</span></code> of open data models that we built in memory above. This avoids writing the L2 files to disk, and it works the same way as running with the association file. The association we created above is therefore not needed to run the example, but it documents which inputs were used.</p>
+<p>Next, we run the Mosaic Pipeline using the <code class="docutils literal notranslate"><span class="pre">MosaicPipeline</span></code> class. As with the L1 to L2 Exposure Pipeline, there are many optional arguments to customize the behavior of the pipeline. At this time, we will not delve into these optional parameters. The input files are based on a simple gap-filling dither pattern rather than sub-pixel dithering optimized for the point spread function (PSF). As a result, we use the default behavior, which is native sampling of the WFI detectors. In the future, additional details may be provided to explore optimizing the Mosaic Pipeline output.</p>
+<p>If we had only a single input image, we would skip the skymatch and outlier detection steps by passing the optional argument <code class="docutils literal notranslate"><span class="pre">steps={'skymatch':</span> <span class="pre">{'skip':</span> <span class="pre">True},</span> <span class="pre">'outlier_detection':</span> <span class="pre">{'skip':</span> <span class="pre">True}}</span></code>. Because this example has four input images, we leave those steps on. We do skip the source catalog step, which would normally make the single-band source catalog and segmentation map (Level 4; L4; high-level extracted information files). The images contain many sources, so that step would take a long time, and we do not need to demonstrate that product here.</p>
+<p>To save the results, set <code class="docutils literal notranslate"><span class="pre">save_results=True</span></code>. Otherwise, the output is kept in memory.</p>
 <p><strong>Note:</strong> The following cell will take several minutes to complete.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">MosaicPipeline</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s1">'my_roman_mosaic_asn.json'</span><span class="p">,</span> <span class="n">save_results</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">resample_on_skycell</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> 
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run the mosaic pipeline with the in-memory model library and options.</span>
+<span class="c1"># To use an association file instead, replace library with the file name,</span>
+<span class="c1"># e.g., 'my_roman_mosaic_asn.json'</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">MosaicPipeline</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">library</span><span class="p">,</span>
+                             <span class="n">on_disk</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># default; keep models in memory</span>
+                             <span class="n">save_results</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># do not write output files</span>
+                             <span class="n">resample_on_skycell</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                              <span class="n">steps</span><span class="o">=</span><span class="p">{</span><span class="s1">'source_catalog'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'skip'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}})</span>
+
+<span class="c1"># catalog and segmentation are None because the source_catalog step is skipped</span>
+<span class="n">mosaic</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">segmentation</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:13,456 - romancal.associations._association - WARNING - Cannot validate: &lt;class 'romancal.associations._association._Association'&gt; has no schema. Presuming OK.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,691 - CRDS - ERROR -  Error determining best reference for 'pars-mosaicpipeline'  =   Unknown reference type 'pars-mosaicpipeline'
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:14,686 - CRDS - INFO -  Syncing 33 files
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,696 - stpipe.step - INFO - MosaicPipeline instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:14,693 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_specpsf_0003.rmap      857 bytes  (1 / 33 files) (0 / 181.5 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,697 - stpipe.step - INFO - FluxStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:14,850 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_skycells_0003.rmap      712 bytes  (2 / 33 files) (857 / 181.5 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,699 - stpipe.step - INFO - SkyMatchStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:15,039 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_sflat_0003.rmap      829 bytes  (3 / 33 files) (1.6 K / 181.5 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,700 - stpipe.step - INFO - OutlierDetectionStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:15,193 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_saturation_0006.rmap    2.4 K bytes  (4 / 33 files) (2.4 K / 181.5 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,701 - stpipe.step - INFO - ResampleStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:15,329 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_relflux_0003.rmap      840 bytes  (5 / 33 files) (4.8 K / 181.5 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,703 - stpipe.step - INFO - SourceCatalogStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:15,493 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_refpix_0005.rmap    2.3 K bytes  (6 / 33 files) (5.7 K / 181.5 K bytes)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,883 - stpipe.step - INFO - Step MosaicPipeline running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76a620c9d2b0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:15,637 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_readnoise_0009.rmap    3.8 K bytes  (7 / 33 files) (8.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:15,822 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_photom_0007.rmap    3.4 K bytes  (8 / 33 files) (11.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:15,952 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-refpixstep_0003.rmap      870 bytes  (9 / 33 files) (15.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:16,051 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-exposurepipeline_0004.rmap    1.2 K bytes  (10 / 33 files) (16.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:17,248 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_optmodel_0003.rmap      902 bytes  (11 / 33 files) (17.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:17,405 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_matable_0004.rmap      690 bytes  (12 / 33 files) (18.2 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:17,537 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_mask_0006.rmap    5.5 K bytes  (13 / 33 files) (18.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:17,655 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_linearity_0008.rmap    2.4 K bytes  (14 / 33 files) (24.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:17,790 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_ipc_0003.rmap    3.3 K bytes  (15 / 33 files) (26.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:17,926 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_inverselinearity_0008.rmap    2.6 K bytes  (16 / 33 files) (30.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:18,054 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_integralnonlinearity_0002.rmap    2.8 K bytes  (17 / 33 files) (32.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:18,164 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_gain_0005.rmap    2.3 K bytes  (18 / 33 files) (35.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:18,279 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_flat_0019.rmap   93.3 K bytes  (19 / 33 files) (37.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:18,482 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_etc_0002.rmap    2.3 K bytes  (20 / 33 files) (131.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:18,602 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_epsf_0006.rmap   15.5 K bytes  (21 / 33 files) (133.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:18,731 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dustmap_0003.rmap      855 bytes  (22 / 33 files) (148.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:18,829 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_distortion_0007.rmap    8.3 K bytes  (23 / 33 files) (149.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:18,974 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_detectorstatus_0002.rmap      773 bytes  (24 / 33 files) (158.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:19,081 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_darkdecaysignal_0002.rmap      783 bytes  (25 / 33 files) (158.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:19,227 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dark_0013.rmap    6.0 K bytes  (26 / 33 files) (159.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:19,344 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_bam_0012.rmap      895 bytes  (27 / 33 files) (165.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:19,490 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_area_0006.rmap    6.6 K bytes  (28 / 33 files) (166.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:19,610 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_apcorr_0003.rmap    2.3 K bytes  (29 / 33 files) (172.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:19,740 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_abvegaoffset_0002.rmap    2.5 K bytes  (30 / 33 files) (175.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:19,879 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_absflux_0003.rmap      840 bytes  (31 / 33 files) (177.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,028 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_0102.imap    2.5 K bytes  (32 / 33 files) (178.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,137 - CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_0104.pmap       344 bytes  (33 / 33 files) (181.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,359 - CRDS - ERROR -  Error determining best reference for 'pars-mosaicpipeline'  =   Unknown reference type 'pars-mosaicpipeline'
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,364 - stpipe.step - INFO - MosaicPipeline instance created.
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,364 - stpipe.step - INFO - FluxStep instance created.
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,366 - stpipe.step - INFO - SkyMatchStep instance created.
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,367 - stpipe.step - INFO - OutlierDetectionStep instance created.
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,368 - stpipe.step - INFO - ResampleStep instance created.
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,369 - stpipe.step - INFO - SourceCatalogStep instance created.
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,534 - stpipe.step - INFO - Step MosaicPipeline running with args ('my_roman_mosaic_asn.json',).
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,542 - stpipe.step - INFO - Step MosaicPipeline parameters are:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,892 - stpipe.step - INFO - Step MosaicPipeline parameters are:
   pre_hooks: []
   post_hooks: []
   output_file: None
@@ -777,7 +687,7 @@
   output_ext: .asdf
   output_use_model: False
   output_use_index: True
-  save_results: True
+  save_results: False
   skip: False
   suffix: coadd
   search_output_file: True
@@ -915,306 +825,319 @@
       compute_skyvals: True
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,543 - romancal.pipeline.mosaic_pipeline - INFO - Starting Roman mosaic level calibration pipeline ...
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:49,892 - romancal.pipeline.mosaic_pipeline - INFO - Starting Roman mosaic level calibration pipeline ...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,544 - romancal.associations._association - WARNING - Cannot validate: &lt;class 'romancal.associations._association._Association'&gt; has no schema. Presuming OK.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:50,061 - stpipe.step - INFO - Step flux running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76a620c9d2b0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:20,736 - stpipe.step - INFO - Step flux running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76f04a942710&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,082 - stpipe.step - INFO - Step flux done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,214 - stpipe.step - INFO - Step flux done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,251 - stpipe.step - INFO - Step skymatch running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76a620c9d2b0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,376 - stpipe.step - INFO - Step skymatch running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76f04a942710&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,397 - stcal.skymatch.skymatch - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,638 - stcal.skymatch.skymatch - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,398 - stcal.skymatch.skymatch - INFO - ***** stcal.skymatch.skymatch.skymatch() started on 2026-12-12 01:37:53.397202
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,639 - stcal.skymatch.skymatch - INFO - ***** stcal.skymatch.skymatch.skymatch() started on 2026-12-06 02:15:25.638402
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,399 - stcal.skymatch.skymatch - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,639 - stcal.skymatch.skymatch - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,399 - stcal.skymatch.skymatch - INFO - Sky computation method: 'match'
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,640 - stcal.skymatch.skymatch - INFO - Sky computation method: 'match'
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,399 - stcal.skymatch.skymatch - INFO - Sky matching direction: DOWN
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,640 - stcal.skymatch.skymatch - INFO - Sky matching direction: DOWN
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,400 - stcal.skymatch.skymatch - INFO - Sky subtraction from image data: OFF
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,640 - stcal.skymatch.skymatch - INFO - Sky subtraction from image data: OFF
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,400 - stcal.skymatch.skymatch - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,641 - stcal.skymatch.skymatch - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:53,401 - stcal.skymatch.skymatch - INFO - ----  Computing differences in sky values in overlapping regions.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:25,641 - stcal.skymatch.skymatch - INFO - ----  Computing differences in sky values in overlapping regions.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:56,464 - stcal.skymatch.skymatch - INFO -    *  Image ID=r0100601001001003010_0001_wfi02_f106_cal.asdf. Sky background: 0.00856968
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:28,294 - stcal.skymatch.skymatch - INFO -    *  Image ID=r0003201001001001004_0001_wfi11_f106_cal.asdf. Sky background: 0.00185808
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:56,465 - stcal.skymatch.skymatch - INFO -    *  Image ID=r0100601001001003023_0001_wfi02_f106_cal.asdf. Sky background: 0.0075208
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:28,295 - stcal.skymatch.skymatch - INFO -    *  Image ID=r0003201001001001004_0002_wfi11_f106_cal.asdf. Sky background: 0
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:56,465 - stcal.skymatch.skymatch - INFO -    *  Image ID=r0100601001001003027_0001_wfi02_f106_cal.asdf. Sky background: 0
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:28,296 - stcal.skymatch.skymatch - INFO -    *  Image ID=r0003201001001001004_0003_wfi11_f106_cal.asdf. Sky background: 0.00424058
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:56,465 - stcal.skymatch.skymatch - INFO -    *  Image ID=r0100601001001003038_0001_wfi02_f106_cal.asdf. Sky background: 0.0086012
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:28,296 - stcal.skymatch.skymatch - INFO -    *  Image ID=r0003201001001001004_0004_wfi11_f106_cal.asdf. Sky background: 0.00267824
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:56,466 - stcal.skymatch.skymatch - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:28,296 - stcal.skymatch.skymatch - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:56,466 - stcal.skymatch.skymatch - INFO - ***** stcal.skymatch.skymatch.skymatch() ended on 2026-12-12 01:37:56.466358
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:28,297 - stcal.skymatch.skymatch - INFO - ***** stcal.skymatch.skymatch.skymatch() ended on 2026-12-06 02:15:28.296811
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:56,467 - stcal.skymatch.skymatch - INFO - ***** stcal.skymatch.skymatch.skymatch() TOTAL RUN TIME: 0:00:03.069156
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:28,297 - stcal.skymatch.skymatch - INFO - ***** stcal.skymatch.skymatch.skymatch() TOTAL RUN TIME: 0:00:02.658409
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:56,467 - stcal.skymatch.skymatch - INFO -  
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:28,297 - stcal.skymatch.skymatch - INFO -  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,599 - stpipe.step - INFO - Step skymatch done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,082 - stpipe.step - INFO - Step skymatch done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,778 - stpipe.step - INFO - Step outlier_detection running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76a620c9d2b0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,260 - stpipe.step - INFO - Step outlier_detection running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76f04a942710&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,818 - stcal.resample.resample - INFO - Output pixel scale: 0.10759175415439837 arcsec.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,298 - stcal.resample.resample - INFO - Output pixel scale: 0.10772657938830728 arcsec.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,819 - stcal.resample.resample - INFO - Driz parameter kernel: square
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,299 - stcal.resample.resample - INFO - Driz parameter kernel: square
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,820 - stcal.resample.resample - INFO - Driz parameter pixfrac: 1.0
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,299 - stcal.resample.resample - INFO - Driz parameter pixfrac: 1.0
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,820 - stcal.resample.resample - INFO - Driz parameter fillval: NaN
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,300 - stcal.resample.resample - INFO - Driz parameter fillval: NaN
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,821 - stcal.resample.resample - INFO - Driz parameter weight_type: ivm
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,300 - stcal.resample.resample - INFO - Driz parameter weight_type: ivm
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,821 - stcal.resample.resample - INFO - Evaluating the full pixel map every 10.0 pixels
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,301 - stcal.resample.resample - INFO - Evaluating the full pixel map every 10.0 pixels
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:58,821 - stcal.resample.resample - INFO - Interpolating the rest with order 3 bivariate splines
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,301 - stcal.resample.resample - INFO - Interpolating the rest with order 3 bivariate splines
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:37:59,495 - stcal.resample.resample - INFO - Resampling science and variance data
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:31,962 - stcal.resample.resample - INFO - Resampling science and variance data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:01,777 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.925362603 -69.560805805 80.477794685 -69.533370166 80.396760171 -69.338485570 79.849221249 -69.365673275
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:34,818 - stcal.resample.resample - INFO - Resampling science and variance data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:03,847 - stcal.resample.resample - INFO - Resampling science and variance data
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:37,661 - stcal.resample.resample - INFO - Resampling science and variance data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:06,106 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.925362603 -69.560805805 80.477794685 -69.533370166 80.396760171 -69.338485570 79.849221249 -69.365673275
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:40,491 - stcal.resample.resample - INFO - Resampling science and variance data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:08,025 - stcal.resample.resample - INFO - Resampling science and variance data
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:15:42,689 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  271.070348218 -0.419189994 271.070347164 -0.222320167 270.869256538 -0.222319269 270.869253724 -0.419189096
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:10,277 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.925362603 -69.560805805 80.477794685 -69.533370166 80.396760171 -69.338485570 79.849221249 -69.365673275
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:10,491 - stcal.outlier_detection.utils - INFO - Blotting (4088, 4088) &lt;-- (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:12,357 - stcal.resample.resample - INFO - Resampling science and variance data
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:11,233 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/stcal/outlier_detection/utils.py:203: RuntimeWarning: overflow encountered in multiply
-  threshold1 = scale1 * blot_deriv + snr1 * err_data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:14,607 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.925362603 -69.560805805 80.477794685 -69.533370166 80.396760171 -69.338485570 79.849221249 -69.365673275
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:11,563 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/stcal/outlier_detection/utils.py:212: RuntimeWarning: overflow encountered in multiply
-  threshold2 = scale2 * blot_deriv + snr2 * err_data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:30,692 - stcal.outlier_detection.utils - INFO - Blotting (4088, 4088) &lt;-- (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:11,621 - romancal.outlier_detection.outlier_detection - INFO - 1626 pixels marked as outliers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:31,890 - romancal.outlier_detection.outlier_detection - INFO - 52234 pixels marked as outliers
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:12,192 - stcal.outlier_detection.utils - INFO - Blotting (4088, 4088) &lt;-- (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:32,484 - stcal.outlier_detection.utils - INFO - Blotting (4088, 4088) &lt;-- (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:13,324 - romancal.outlier_detection.outlier_detection - INFO - 1753 pixels marked as outliers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:33,684 - romancal.outlier_detection.outlier_detection - INFO - 57628 pixels marked as outliers
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:13,895 - stcal.outlier_detection.utils - INFO - Blotting (4088, 4088) &lt;-- (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:34,274 - stcal.outlier_detection.utils - INFO - Blotting (4088, 4088) &lt;-- (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:15,028 - romancal.outlier_detection.outlier_detection - INFO - 1706 pixels marked as outliers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:35,467 - romancal.outlier_detection.outlier_detection - INFO - 49075 pixels marked as outliers
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:15,597 - stcal.outlier_detection.utils - INFO - Blotting (4088, 4088) &lt;-- (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:36,052 - stcal.outlier_detection.utils - INFO - Blotting (4088, 4088) &lt;-- (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:16,726 - romancal.outlier_detection.outlier_detection - INFO - 1372 pixels marked as outliers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:37,246 - romancal.outlier_detection.outlier_detection - INFO - 50809 pixels marked as outliers
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,501 - stpipe.step - INFO - Step outlier_detection done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,610 - stpipe.step - INFO - Step outlier_detection done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,676 - stpipe.step - INFO - Step resample running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76f04a942710&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,799 - stpipe.step - INFO - Step resample running with args (&lt;romancal.datamodels.library.ModelLibrary object at 0x76a620c9d2b0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,712 - stcal.resample.resample - INFO - Output pixel scale: 0.10772657938830728 arcsec.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,838 - stcal.resample.resample - INFO - Output pixel scale: 0.10759175415439837 arcsec.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,713 - stcal.resample.resample - INFO - Driz parameter kernel: square
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,839 - stcal.resample.resample - INFO - Driz parameter kernel: square
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,713 - stcal.resample.resample - INFO - Driz parameter pixfrac: 1.0
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,839 - stcal.resample.resample - INFO - Driz parameter pixfrac: 1.0
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,713 - stcal.resample.resample - INFO - Driz parameter fillval: NAN
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,840 - stcal.resample.resample - INFO - Driz parameter fillval: NAN
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,714 - stcal.resample.resample - INFO - Driz parameter weight_type: ivm
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,840 - stcal.resample.resample - INFO - Driz parameter weight_type: ivm
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,714 - stcal.resample.resample - INFO - Evaluating the full pixel map every 10 pixels
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,841 - stcal.resample.resample - INFO - Evaluating the full pixel map every 10 pixels
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:19,715 - stcal.resample.resample - INFO - Interpolating the rest with order 3 bivariate splines
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:39,841 - stcal.resample.resample - INFO - Interpolating the rest with order 3 bivariate splines
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:20,426 - stcal.resample.resample - INFO - Resampling science and variance data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:40,562 - stcal.resample.resample - INFO - Resampling science and variance data
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:24,936 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:45,189 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:24,948 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/stcal/resample/resample.py:1285: RuntimeWarning: invalid value encountered in sqrt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:45,202 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/stcal/resample/resample.py:1285: RuntimeWarning: invalid value encountered in sqrt
   data=np.sqrt(variance),
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:27,140 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:47,436 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:30,876 - stcal.resample.resample - INFO - Resampling science and variance data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:51,391 - stcal.resample.resample - INFO - Resampling science and variance data
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:35,315 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:55,944 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:37,517 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:38:58,188 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:41,369 - stcal.resample.resample - INFO - Resampling science and variance data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:02,191 - stcal.resample.resample - INFO - Resampling science and variance data
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:45,816 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:06,811 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:45,828 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/stcal/resample/resample.py:1285: RuntimeWarning: invalid value encountered in sqrt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:06,824 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/stcal/resample/resample.py:1285: RuntimeWarning: invalid value encountered in sqrt
   data=np.sqrt(variance),
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:48,021 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:09,065 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:51,809 - stcal.resample.resample - INFO - Resampling science and variance data
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:13,040 - stcal.resample.resample - INFO - Resampling science and variance data
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:56,244 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:17,629 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:56,256 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/stcal/resample/resample.py:1285: RuntimeWarning: invalid value encountered in sqrt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:17,641 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/stcal/resample/resample.py:1285: RuntimeWarning: invalid value encountered in sqrt
   data=np.sqrt(variance),
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:16:58,458 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6579, 6720)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:19,898 - stcal.resample.resample - INFO - Drizzling (4088, 4088) --&gt; (6524, 6590)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:17:02,011 - romancal.resample.resample - INFO - Mean, max exposure times: 116.8, 265.6
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:23,664 - romancal.resample.resample - INFO - Mean, max exposure times: 121.0, 265.6
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:17:02,038 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  271.070348218 -0.419189994 271.070347164 -0.222320167 270.869256538 -0.222319269 270.869253724 -0.419189096
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:23,694 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  79.925362603 -69.560805805 80.477794685 -69.533370166 80.396760171 -69.338485570 79.849221249 -69.365673275
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:17:03,462 - stpipe.step - INFO - Step resample done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:24,720 - stpipe.step - INFO - Step resample done
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:17:03,635 - stpipe.step - INFO - Step source_catalog running with args (&lt;roman_datamodels.datamodels._datamodels.MosaicModel object at 0x76f048f24bd0&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:24,902 - stpipe.step - INFO - Step source_catalog running with args (&lt;roman_datamodels.datamodels._datamodels.MosaicModel object at 0x76a5c5d920c0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:17:03,636 - stpipe.step - INFO - Step skipped.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:24,903 - stpipe.step - INFO - Step skipped.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:17:08,750 - stpipe.step - INFO - Saved model in my_roman_mosaic_coadd.asdf
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-06 02:17:08,751 - stpipe.step - INFO - Step MosaicPipeline done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:26,931 - stpipe.step - INFO - Step MosaicPipeline done
 </pre></div>
 </div>
 </div>
 </div>
-<p>Now let’s open the mosaic file we’ve created and take a look at what’s inside:</p>
+<p>If you saved the mosaic file to disk, you can open the file and inspect its contents by uncommenting the following lines.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mos_file</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'my_roman_mosaic_coadd.asdf'</span><span class="p">)</span>
-<span class="n">mos_file</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># mosaic = rdm.open('my_roman_mosaic_coadd.asdf')</span>
+<span class="c1"># mosaic.info()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To see the same information from our in-memory mosaic:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">mosaic</span><span class="p">))</span>
+<span class="n">mosaic</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>root (AsdfObject)
-├─asdf_library (Software)
-│ ├─author (str): The ASDF Developers
-│ ├─homepage (str): http://github.com/asdf-format/asdf
-│ ├─name (str): asdf
-│ └─version (str): 6.0.0
-├─history (AsdfDictNode)
-│ └─extensions (AsdfListNode)
-│   ├─0 (ExtensionMetadata) ...
-│   ├─1 (ExtensionMetadata) ...
-│   ├─2 (ExtensionMetadata) ...
-│   ├─3 (ExtensionMetadata) ...
-│   ├─4 (ExtensionMetadata) ...
-│   └─3 not shown
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class 'roman_datamodels.datamodels._datamodels.MosaicModel'&gt;
+root (AsdfObject)
 └─roman (WfiMosaic) # The schema for WFI Level 3 mosaics.
-  ├─meta (AsdfDictNode) # Common Level 3 Metadata ...
-  ├─data (NDArrayType) # Science Data (MJy / steradian) ...
-  ├─context (NDArrayType) # Context Data ...
-  ├─err (NDArrayType) # Error Data (MJy / steradian) ...
-  ├─weight (NDArrayType) # Weight Data ...
-  ├─var_poisson (NDArrayType) # Poisson Variance (MJy^2 / steradian^2) ...
-  ├─var_rnoise (NDArrayType) # Read Noise Variance (MJy^2 / steradian^2 ...
-  └─individual_image_cal_logs (AsdfListNode) ...
+  ├─meta (dict) # Common Level 3 Metadata
+  │ ├─calibration_software_name (str): RomanCAL # Calibration Software Name
+  │ ├─file_date (Time): 2026-12-12 01:38:50.737010 # File Creation Date
+  │ ├─origin (str): STSCI/SOC # Institution / Organization Name
+  │ ├─telescope (str): ROMAN # Telescope Name
+  │ ├─cal_logs (list) # Calibration Log Messages ...
+  │ ├─coordinates (dict) # Celestial Coordinate Reference Frame ...
+  │ ├─coadd_info (dict) # Co-Addition Information ...
+  │ ├─individual_image_meta (dict) # Selected, Tabulated Input Level 2 (L2) Calibrated Rate Image Metadata ...
+  │ ├─instrument (dict) # Wide Field Instrument (WFI) Configuration Information ...
+  │ ├─observation (dict) # Observation Identifiers ...
+  │ ├─program (dict) # Program Information ...
+  │ ├─statistics (dict) # Basic Statistical Information ...
+  │ └─10 not shown
+  ├─individual_image_cal_logs (list) ...
+  ├─data (ndarray) # Science Data (MJy / steradian) ...
+  ├─weight (ndarray) # Weight Data ...
+  ├─context (ndarray) # Context Data ...
+  ├─err (ndarray) # Error Data (MJy / steradian) ...
+  ├─var_rnoise (ndarray) # Read Noise Variance (MJy^2 / steradian^2 ...
+  └─var_poisson (ndarray) # Poisson Variance (MJy^2 / steradian^2) ...
 Some nodes not shown.
 </pre></div>
 </div>
 </div>
 </div>
+<p>Now we plot the mosaic image. The display uses an asinh stretch with limits set to include 99.5% of the pixel values, which brings out faint features without saturating bright sources. The colorbar shows the surface brightness in MJy/sr.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">mos_file</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="s1">'asinh'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">3.5</span><span class="p">)</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">mos_file</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># For interactive panning and zooming, uncomment the following line</span>
+<span class="c1"># %matplotlib widget</span>
+
+<span class="c1"># Use the mosaic filename as the title, falling back to the expected name</span>
+<span class="n">title</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">mosaic</span><span class="o">.</span><span class="n">meta</span><span class="p">,</span> <span class="s1">'filename'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'my_roman_mosaic_coadd.asdf'</span>
+
+<span class="n">norm</span> <span class="o">=</span> <span class="n">simple_norm</span><span class="p">(</span><span class="n">mosaic</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="s1">'asinh'</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="mf">99.5</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">mosaic</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'MJy/sr'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.image.AxesImage at 0x76f048bb9fd0&gt;
-</pre></div>
-</div>
-<img alt="../../_images/ca4b4dbc0f98dab6f082527ed8aebc121a5e50d5a56676ea6b1e13da32062cbf.png" src="../../_images/ca4b4dbc0f98dab6f082527ed8aebc121a5e50d5a56676ea6b1e13da32062cbf.png" />
+<img alt="../../_images/a4dfa6bacfb83b2a1b4bdc4970d24363d6136251d5d8bdefb5c3b2e01fa682cc.png" src="../../_images/a4dfa6bacfb83b2a1b4bdc4970d24363d6136251d5d8bdefb5c3b2e01fa682cc.png" />
 </div>
 </div>
 <p>An L3 file contains several extensions that may be of interest:</p>
 <ul class="simple">
-<li><p>data: The mosiac image in units of MegaJanskys per steradian</p></li>
+<li><p>data: The mosaic image in units of megajanskys per steradian</p></li>
 <li><p>context: An image showing the input images that contributed to each output pixel</p></li>
 <li><p>err: The error image</p></li>
 <li><p>weight: A weight map showing the relative coverage on the sky from the input images and how they contributed to the final mosaic</p></li>
 </ul>
-<p>For more information on the how arrays are computed by the drizzle algorithm, we suggest consulting the <a class="reference external" href="https://www.stsci.edu/files/live/sites/www/files/home/scientific-community/software/drizzlepac/_documents/drizzlepac-handbook.pdf">DrizzlePac Handbook</a>. While the DrizzlePac Handbook is written for HST, many of the same terms and principles apply to Roman as the underlying algorithm is the same.</p>
+<p>For more information on how arrays are computed by the drizzle algorithm, we suggest consulting the <a class="reference external" href="https://www.stsci.edu/files/live/sites/www/files/home/scientific-community/software/drizzlepac/_documents/drizzlepac-handbook.pdf">DrizzlePac Handbook</a>. While the DrizzlePac Handbook is written for HST, many of the same terms and principles apply to Roman as the underlying algorithm is the same.</p>
 </section>
 </section>
 <section id="additional-resources">
 <h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a></p></li>
 <li><p><a class="reference external" href="https://roman-pipeline.readthedocs.io/en/latest/index.html">RomanCal Documentation</a></p></li>
 <li><p><a class="reference external" href="https://roman-docs.stsci.edu">Roman Documentation</a></p></li>
 <li><p><a class="reference external" href="https://www.stsci.edu/files/live/sites/www/files/home/scientific-community/software/drizzlepac/_documents/drizzlepac-handbook.pdf">DrizzlePac Handbook</a></p></li>
@@ -1222,9 +1145,9 @@ Some nodes not shown.
 </section>
 <hr class="docutils" />
 <section id="about-this-notebook">
-<h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
-<p><strong>Author:</strong> Tyler Desjardins, Rosa Diaz<br />
-<strong>Updated On:</strong> 2026-11-22</p>
+<h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
+<p><strong>Authors:</strong> T. Desjardins, R. Diaz<br />
+<strong>Updated On:</strong> 2026-12-08</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">
@@ -1249,16 +1172,16 @@ Some nodes not shown.
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/mosaic_pipeline"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               
@@ -1317,7 +1240,7 @@ Some nodes not shown.
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
   </nav></div>
 

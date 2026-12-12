@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -460,13 +461,13 @@
 <h1>Understanding the Roman WFI Photometry Reference File<a class="headerlink" href="#understanding-the-roman-wfi-photometry-reference-file" title="Link to this heading">#</a></h1>
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
 <p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>The purpose of this notebook is to understand the content and purpose of the <strong>Photometry</strong> (<code class="docutils literal notranslate"><span class="pre">PHOTOM</span></code>) reference file.</p>
-<p>This file provides the photometric calibration information used by the <code class="docutils literal notranslate"><span class="pre">photom</span></code> to convert instrumental units (DN/s) into physical flux units (MJy/sr) and to populate photometric metadata (zero points, etc.).</p>
+<p>This file provides the photometric calibration information used by the <code class="docutils literal notranslate"><span class="pre">photom</span></code> step to convert instrumental units (DN/s) into physical flux units (MJy/sr) and to populate photometric metadata (zero points, etc.).</p>
 <p>More details about this and other reference files can be found in the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/stable/roman/references_general/index.html">Reference File Information</a>.</p>
 </section>
 <section id="imports">
@@ -491,7 +492,7 @@
 </div>
 <section id="the-calibration-reference-data-system-crds">
 <h3>The Calibration Reference Data System (CRDS)<a class="headerlink" href="#the-calibration-reference-data-system-crds" title="Link to this heading">#</a></h3>
-<p>The reference files, developed and validated by STScI’s Science Operations Center, are continually updated as new WFI data become available. For more information about how CRDS works and how it assigns the most appropriate reference file for each calibration step, refer to the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Inderstanding CRDS and How to Select Calibration Reference files</span></a>.</p>
+<p>The reference files, developed and validated by STScI’s Science Operations Center, are continually updated as new WFI data become available. For more information about how CRDS works and how it assigns the most appropriate reference file for each calibration step, refer to the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a>.</p>
 <p><strong>IMPORTANT NOTE:</strong> Reference files are a work in progress and will be updated several times before Roman launch. If you notice irregularities or missing information, please understand that they may be a known issue. If you have questions, please contact the <a class="reference external" href="https://romanhelp.stsci.edu">Roman Help Desk</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -505,8 +506,8 @@
 <section id="photometry-reference-file-photom">
 <h3>Photometry Reference File (PHOTOM)<a class="headerlink" href="#photometry-reference-file-photom" title="Link to this heading">#</a></h3>
 <p>The PHOTOM reference file contains photometric conversion factors for each optical element. It is used to convert pixel values into physical units and to populate header keywords with zero points.</p>
-<p>For more details, see the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/latest/roman/photom/index.html">romancal photom documentation</a> and <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-level-pipeline#ExposureLevelPipeline-photom">Rdox documentation</a> for photometric calibration.</p>
-<p>Let’s check the environmental variables set for CRDS</p>
+<p>For more details, see the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/latest/roman/photom/index.html">romancal photom documentation</a> and <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline#ExposurePipeline-photom">RDox documentation</a> for photometric calibration.</p>
+<p>Let’s check the environment variables set for CRDS.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CRDS server location: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'CRDS_SERVER_URL'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -521,10 +522,10 @@ CRDS context file: roman-edit
 </div>
 </div>
 </div>
-<p>If we want to change the context, we can do it in the next cell. In this case, we choose context <code class="docutils literal notranslate"><span class="pre">roman_0058.pmap</span></code>.</p>
+<p>If we want to change the context, we can do it in the next cell. As an example, we set the context to <code class="docutils literal notranslate"><span class="pre">roman_0104.pmap</span></code>; any other context could be used instead. You can check the available contexts, and what changed in each, in the <a class="reference external" href="https://roman-crds.stsci.edu/display_all_contexts/">CRDS context list</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman_0058.pmap'</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman_0104.pmap'</span>
 </pre></div>
 </div>
 </div>
@@ -532,17 +533,17 @@ CRDS context file: roman-edit
 </section>
 <section id="retrieving-reference-files">
 <h3>Retrieving Reference Files<a class="headerlink" href="#retrieving-reference-files" title="Link to this heading">#</a></h3>
-<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, retrieve it using the <code class="docutils literal notranslate"><span class="pre">CRDS</span></code> Python API and feed it to the Exposure Level Pipeline, see the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference files</span></a> for more details.</p>
-<p>For the <code class="docutils literal notranslate"><span class="pre">PHOTOM</span></code> files in particular, the required keywords are:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>- `ROMAN.META.INSTRUMENT.NAME`
-- `ROMAN.META.INSTRUMENT.DETECTOR`
-- `ROMAN.META.EXPOSURE.START_TIME`
-</pre></div>
-</div>
-<p>These keywords may be combined into a single dictionary that is later fed to the  <code class="docutils literal notranslate"><span class="pre">crds.getrecommendations</span></code> function. This function returns a dictionary of file names that match the criteria that you supply.</p>
+<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, retrieve it using the <code class="docutils literal notranslate"><span class="pre">CRDS</span></code> Python API and feed it to the Exposure Level Pipeline; see the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a> for more details.</p>
+<p>For the <code class="docutils literal notranslate"><span class="pre">PHOTOM</span></code> file in particular, the required keywords are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ROMAN.META.INSTRUMENT.NAME</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROMAN.META.INSTRUMENT.DETECTOR</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROMAN.META.EXPOSURE.START_TIME</span></code></p></li>
+</ul>
+<p>These keywords may be combined into a single dictionary that is later fed to the <code class="docutils literal notranslate"><span class="pre">crds.getrecommendations</span></code> function. This function returns a dictionary of file names that match the criteria that you supply.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We set the CRDS context to 'roman-edit' or latest context available</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We set the CRDS context to 'roman-edit' or the latest context available</span>
 <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman-edit'</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CRDS context file: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
@@ -558,114 +559,6 @@ CRDS context file: roman-edit
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS context file: roman-edit
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 33 files
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_specpsf_0003.rmap      857 bytes  (1 / 33 files) (0 / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_skycells_0003.rmap      712 bytes  (2 / 33 files) (857 / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_sflat_0003.rmap      829 bytes  (3 / 33 files) (1.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_saturation_0006.rmap    2.4 K bytes  (4 / 33 files) (2.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_relflux_0003.rmap      840 bytes  (5 / 33 files) (4.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_refpix_0005.rmap    2.3 K bytes  (6 / 33 files) (5.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_readnoise_0009.rmap    3.8 K bytes  (7 / 33 files) (8.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_photom_0007.rmap    3.4 K bytes  (8 / 33 files) (11.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-refpixstep_0003.rmap      870 bytes  (9 / 33 files) (15.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-exposurepipeline_0004.rmap    1.2 K bytes  (10 / 33 files) (16.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_optmodel_0003.rmap      902 bytes  (11 / 33 files) (17.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_matable_0004.rmap      690 bytes  (12 / 33 files) (18.2 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_mask_0006.rmap    5.5 K bytes  (13 / 33 files) (18.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_linearity_0008.rmap    2.4 K bytes  (14 / 33 files) (24.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_ipc_0003.rmap    3.3 K bytes  (15 / 33 files) (26.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_inverselinearity_0008.rmap    2.6 K bytes  (16 / 33 files) (30.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_integralnonlinearity_0002.rmap    2.8 K bytes  (17 / 33 files) (32.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_gain_0005.rmap    2.3 K bytes  (18 / 33 files) (35.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_flat_0019.rmap   93.3 K bytes  (19 / 33 files) (37.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_etc_0002.rmap    2.3 K bytes  (20 / 33 files) (131.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_epsf_0006.rmap   15.5 K bytes  (21 / 33 files) (133.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dustmap_0003.rmap      855 bytes  (22 / 33 files) (148.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_distortion_0007.rmap    8.3 K bytes  (23 / 33 files) (149.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_detectorstatus_0002.rmap      773 bytes  (24 / 33 files) (158.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_darkdecaysignal_0002.rmap      783 bytes  (25 / 33 files) (158.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dark_0013.rmap    6.0 K bytes  (26 / 33 files) (159.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_bam_0012.rmap      895 bytes  (27 / 33 files) (165.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_area_0006.rmap    6.6 K bytes  (28 / 33 files) (166.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_apcorr_0003.rmap    2.3 K bytes  (29 / 33 files) (172.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_abvegaoffset_0002.rmap    2.5 K bytes  (30 / 33 files) (175.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_absflux_0003.rmap      840 bytes  (31 / 33 files) (177.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_0102.imap    2.5 K bytes  (32 / 33 files) (178.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_0104.pmap       344 bytes  (33 / 33 files) (181.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 1 files
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/references/roman/wfi/roman_wfi_photom_0040.asdf    3.5 K bytes  (1 / 1 files) (0 / 3.5 K bytes)
-</pre></div>
-</div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'photom': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_photom_0040.asdf'}
 </pre></div>
 </div>
@@ -674,7 +567,7 @@ CRDS context file: roman-edit
 </section>
 <section id="examining-reference-files">
 <h3>Examining Reference Files<a class="headerlink" href="#examining-reference-files" title="Link to this heading">#</a></h3>
-<p>Reference files use <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> just like WFI science data products and can be accessed in the same way (see the tutorial <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> for more information). Let’s take a closer look at the files we retrieved from our <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code> example starting with the flat file:</p>
+<p>Reference files use <code class="docutils literal notranslate"><span class="pre">roman_datamodels</span></code> just like WFI science data products and can be accessed in the same way (see the tutorial <a class="reference internal" href="../working_with_asdf/working_with_asdf.html"><span class="std std-doc">Working with ASDF</span></a> for more information). Let’s take a closer look at the files we retrieved from our <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code> example starting with the PHOTOM file:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">photom</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">ref_files</span><span class="p">[</span><span class="s1">'photom'</span><span class="p">])</span>
@@ -737,7 +630,7 @@ Some nodes not shown.
 </div>
 </div>
 </div>
-<p>In this case, the data is in the <code class="docutils literal notranslate"><span class="pre">photom_table</span></code> which includes the Photometric Flux Conversion Factors. Let’s take a look at the photometric conversion information.</p>
+<p>In this case, the data is in the <code class="docutils literal notranslate"><span class="pre">photom_table</span></code> which includes the photometric flux conversion factors. Let’s take a look at the photometric conversion information.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Photometric conversion information:"</span><span class="p">)</span>
@@ -767,13 +660,13 @@ GRISM       NaN           NaN          NaN
 PRISM       NaN           NaN          NaN
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_3410/2056541818.py:4: Pandas4Warning: Passing a DNode to DataFrame.from_dict is deprecated. Use the DataFrame constructor instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_3401/2056541818.py:4: Pandas4Warning: Passing a DNode to DataFrame.from_dict is deprecated. Use the DataFrame constructor instead.
   df = pd.DataFrame.from_dict(photom.phot_table, orient='index')
 </pre></div>
 </div>
 </div>
 </div>
-<p>Get unit values</p>
+<p>Get unit values.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_unit</span><span class="p">(</span><span class="n">val</span><span class="p">):</span>
@@ -848,16 +741,17 @@ PRISM :
 </section>
 <section id="extracting-zero-points-and-units">
 <h3>Extracting Zero Points and Units<a class="headerlink" href="#extracting-zero-points-and-units" title="Link to this heading">#</a></h3>
-<p>We can use this information to calculate the AB magnitude zero points</p>
+<p>We can use this information to calculate the AB magnitude zero points.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add Zero Point column (AB magnitude)</span>
-<span class="c1"># Approximate conversion: zp_ab ≈ -2.5 * log10(photmjsr) + 8.90</span>
-<span class="c1"># (check the constant for Roman)</span>
-<span class="k">if</span> <span class="s1">'photmjsr'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+<span class="c1"># Per-pixel flux (Jy) for 1 DN/s = photmjsr [MJy/sr] * pixelareasr [sr] * 1e6</span>
+<span class="c1"># AB zero point: zp_ab = -2.5 * log10(flux_Jy / 3631)</span>
+<span class="k">if</span> <span class="s1">'photmjsr'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="ow">and</span> <span class="s1">'pixelareasr'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+    <span class="n">flux_jy</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'photmjsr'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="n">df</span><span class="p">[</span><span class="s1">'pixelareasr'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e6</span>
     <span class="n">df</span><span class="p">[</span><span class="s1">'zp_ab'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
-        <span class="n">df</span><span class="p">[</span><span class="s1">'photmjsr'</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'photmjsr'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span>
-        <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'photmjsr'</span><span class="p">])</span> <span class="o">+</span> <span class="mf">8.90</span><span class="p">,</span>
+        <span class="n">flux_jy</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">flux_jy</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">flux_jy</span> <span class="o">/</span> <span class="mi">3631</span><span class="p">),</span>
         <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
     <span class="p">)</span>
     <span class="n">df</span><span class="p">[</span><span class="s1">'zp_ab'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'zp_ab'</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
@@ -875,14 +769,14 @@ PRISM :
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Full Photometric Table with Zero Points:
        photmjsr   zp_ab   pixelareasr  uncertainty
 DARK        NaN     NaN           NaN          NaN
-F062   0.583626   9.485  2.808339e-13     0.022706
-F087   0.805092   9.135  2.808339e-13     0.031322
-F106   0.741749   9.224  2.808339e-13     0.028857
-F129   0.738893   9.229  2.808339e-13     0.028746
-F146   0.240393  10.448  2.808339e-13     0.009352
-F158   0.736781   9.232  2.808339e-13     0.028664
-F184   1.133710   8.764  2.808339e-13     0.044106
-F213   1.175891   8.724  2.808339e-13     0.045747
+F062   0.583626  25.864  2.808339e-13     0.022706
+F087   0.805092  25.514  2.808339e-13     0.031322
+F106   0.741749  25.603  2.808339e-13     0.028857
+F129   0.738893  25.607  2.808339e-13     0.028746
+F146   0.240393  26.827  2.808339e-13     0.009352
+F158   0.736781  25.611  2.808339e-13     0.028664
+F184   1.133710  25.143  2.808339e-13     0.044106
+F213   1.175891  25.103  2.808339e-13     0.045747
 GRISM       NaN     NaN           NaN          NaN
 PRISM       NaN     NaN           NaN          NaN
 </pre></div>
@@ -919,16 +813,16 @@ PRISM       NaN     NaN           NaN          NaN
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "astro_cut"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "astro_cut",
+            name: "romannexus-2026.3",
             path: "./notebooks/crds_reference_files"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'astro_cut'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               

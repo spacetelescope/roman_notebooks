@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -495,7 +496,7 @@ This notebook demonstrates methods of querying these catalogs from MAST database
 <b><i>Note:</i></b> As Roman catalog data will not be available via MAST database access methods until the first Roman catalog data release (anticipated 2027), this notebook currently uses <b>non-Roman catalogs as stand-ins</b>:
 <ol class="arabic simple">
 <li><p>First, queries of PanSTARRS DR2 data near NGC 6535 demonstrate astroquery and TAP catalog access methods that will be available for Roman catalogs.</p></li>
-<li><p>A second example uses astroquery to retrieve Gaia observations of stars in the LMC, centered on the same coordinates used in the next workflow step (<a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a>; showing how to search for and stream file-based Roman products).</p></li>
+<li><p>A second example uses astroquery to retrieve Gaia observations of stars in the Large Magellanic Cloud (LMC), centered on the same coordinates used in the next workflow step (<a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a>; showing how to search for and stream file-based Roman products).</p></li>
 </ol>
 </div></section>
 </section>
@@ -535,7 +536,7 @@ This notebook demonstrates methods of querying these catalogs from MAST database
 <p>Roman catalogs are <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products#WFIDataLevelsandProducts-Level4-ExtractedDataLevel4">Level 4 (L4) extracted products</a>, and are produced by multiple Roman data pipelines. For full details about the data processing and detailed contents of Roman catalogs, please see <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines">RDox</a>.</p>
 <p>Users can also search and explore information about Roman catalogs using <strong>MAST’s <a href="https://mast.stsci.edu/schema_browser">Catalog Schema Browser</a></strong>. The schema browser provides searchable listings of column names, units, and descriptions for a number of catalogs available at MAST. As Roman catalogs become available, their schemas will be made available through this Schema Browser.</p>
 <p>The MAST Catalog Schema Browser is <strong>integrated into the Roman Research Nexus (RRN)</strong> and can be launched from the JupyterLab Launcher:</p>
-<p><em>Open the Launcher from the JupyterLab menu using <strong>File -&gt; New Launcher</strong>.</em></p>
+<p><em>Open the Launcher from the JupyterLab menu using <strong>File &gt; New Launcher</strong>.</em></p>
 <a class="reference internal image-reference" href="images/Launcher_SB.jpg"><img alt="JupyterLab Launcher showing the Catalog Schema Browser tile" src="images/Launcher_SB.jpg" style="width: 300px;" />
 </a>
 <br>
@@ -544,15 +545,15 @@ In the future, user-contributed catalogs (L5) are anticipated to be made availab
 <h3>Querying Roman Catalogs using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code><a class="headerlink" href="#querying-roman-catalogs-using-astroquery" title="Link to this heading">#</a></h3>
 <p>To begin, we will query Roman catalogs using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code>.</p>
 <p>For demonstration purposes (as Roman catalogs are not yet available), our example will query the PanSTARRS DR2 catalog near NGC 6535.
-This PanSTARRS example provides an overview of the access methods that will be available for Roman catalogs (<code class="docutils literal notranslate"><span class="pre">astroquery</span></code>, and <code class="docutils literal notranslate"><span class="pre">ADQL/TAP</span></code> below). In particular, both PanSTARRS and Roman (will) have large numbers of rows, which requires database queries for access; it is infeasible to load the full tables into memory for analysis.</p>
+This PanSTARRS example provides an overview of the access methods that will be available for Roman catalogs (<code class="docutils literal notranslate"><span class="pre">astroquery</span></code> and <code class="docutils literal notranslate"><span class="pre">ADQL/TAP</span></code>, below). PanSTARRS has large numbers of rows, and Roman catalogs will as well, so access requires database queries. Loading the full tables into memory for analysis is infeasible.</p>
 <p>In addition to a cone search, we will also filter to select only bright, blue stars.
 The specific selection criteria we will apply are:</p>
 <ul class="simple">
 <li><p>Located within 1.5 arcminutes of NGC 6535</p></li>
-<li><p>Are point sources (not extended objects)</p></li>
-<li><p>Detected flux in the $g$, $i$, $y$ bands (quality cuts)</p></li>
+<li><p>Classified as point sources (not extended objects)</p></li>
+<li><p>Detected in the $g$, $i$, $y$ bands (quality cuts)</p></li>
 <li><p>Have $i$-band magnitudes brighter than 18</p></li>
-<li><p>Have $g-y$ color less than 0.8  (the bluest, reddest filters for PanSTARRS)</p></li>
+<li><p>Have $g-y$ color less than 0.8 (the bluest and reddest of the PanSTARRS filters used here)</p></li>
 </ul>
 <p>Though the specifics of the PanSTARRS and forthcoming Roman catalogs differ (in terms of filters, specific columns stemming from different processing pipelines, etc.), similar queries combining spatial, point vs. resolved source, and multiband color/magnitude criteria will be possible with Roman WFI multiband catalogs.</p>
 <p>Based on documentation about PanSTARRS catalogs — the <a class="reference external" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812351/PS1+Source+extraction+and+catalogs">PanSTARRS DR2 catalogs documentation</a> (and the <a class="reference external" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/442401036/PS1+Migration+guide+from+legacy+TAP+CASJobs+to+TAP+on+Postgres">migration guide for MAST’s new catalog backend</a>), the <code class="docutils literal notranslate"><span class="pre">astroquery.mast</span></code> PanSTARRS <a class="reference external" href="https://catalogs.mast.stsci.edu/docs/panstarrs.html">catalog information</a>, and the <a class="reference external" href="https://mast.stsci.edu/schema_browser/#/ps1_dr2/mean_object">MAST Catalog Schema Browser</a> —
@@ -563,7 +564,7 @@ we will use the <code class="docutils literal notranslate"><span class="pre">mea
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Resolve the position of NGC 6535</span>
 
-<span class="c1"># To retrieve from CDS use</span>
+<span class="c1"># To retrieve from CDS, use</span>
 <span class="c1"># c0 = SkyCoord.from_name("NGC 6535")</span>
 <span class="c1"># or directly specify the coordinates</span>
 <span class="n">c0</span> <span class="o">=</span> <span class="n">SkyCoord</span><span class="p">(</span><span class="n">ra</span><span class="o">=</span><span class="mf">270.960458</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">,</span> <span class="n">dec</span><span class="o">=-</span><span class="mf">0.297639</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">deg</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s1">'icrs'</span><span class="p">)</span>
@@ -624,21 +625,21 @@ We also include constraints to limit the results to only objects with measured m
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=11</i>
-<table id="table124661766262128" class="table-striped table-bordered table-condensed">
+<table id="table131864493952368" class="table-striped table-bordered table-condensed">
 <thead><tr><th>objid</th><th>ramean</th><th>decmean</th><th>gmeanpsfmag</th><th>imeanpsfmag</th><th>ymeanpsfmag</th><th>imeankronmag</th></tr></thead>
 <thead><tr><th></th><th>deg</th><th>deg</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
+<tr><td>107662709583301962</td><td>270.9583027798802</td><td>-0.28207893918943006</td><td>17.1175</td><td>16.99</td><td>16.9489</td><td>17.0684</td></tr>
+<tr><td>107632709534144766</td><td>270.95338546879503</td><td>-0.3047455642018009</td><td>17.0765</td><td>16.7683</td><td>16.6352</td><td>16.7509</td></tr>
+<tr><td>107652709505976571</td><td>270.95056941908393</td><td>-0.2865710588205479</td><td>16.3664</td><td>16.1027</td><td>15.9214</td><td>16.1581</td></tr>
+<tr><td>107622709573665384</td><td>270.957335353332</td><td>-0.3125668951948708</td><td>17.4472</td><td>17.3332</td><td>17.3366</td><td>17.4682</td></tr>
+<tr><td>107642709703759594</td><td>270.9703642717264</td><td>-0.2923859347624948</td><td>16.6545</td><td>16.4703</td><td>16.3595</td><td>16.4361</td></tr>
+<tr><td>107632709733451952</td><td>270.97331765199516</td><td>-0.3070894397722286</td><td>16.9254</td><td>16.7628</td><td>16.7023</td><td>16.8846</td></tr>
+<tr><td>107642709539600777</td><td>270.95393138778394</td><td>-0.2997383831209724</td><td>16.1058</td><td>15.7425</td><td>15.53</td><td>15.7387</td></tr>
 <tr><td>107642709657944948</td><td>270.9657688899816</td><td>-0.29625281205122417</td><td>16.4413</td><td>16.2274</td><td>16.0394</td><td>16.186</td></tr>
 <tr><td>107662709570245695</td><td>270.9569986424153</td><td>-0.2789625156917366</td><td>16.862</td><td>16.693</td><td>16.6112</td><td>16.7813</td></tr>
-<tr><td>107662709583301962</td><td>270.9583027798802</td><td>-0.28207893918943006</td><td>17.1175</td><td>16.99</td><td>16.9489</td><td>17.0684</td></tr>
-<tr><td>107642709703759594</td><td>270.9703642717264</td><td>-0.2923859347624948</td><td>16.6545</td><td>16.4703</td><td>16.3595</td><td>16.4361</td></tr>
-<tr><td>107652709505976571</td><td>270.95056941908393</td><td>-0.2865710588205479</td><td>16.3664</td><td>16.1027</td><td>15.9214</td><td>16.1581</td></tr>
-<tr><td>107632709733451952</td><td>270.97331765199516</td><td>-0.3070894397722286</td><td>16.9254</td><td>16.7628</td><td>16.7023</td><td>16.8846</td></tr>
 <tr><td>107622709526829524</td><td>270.9526486988225</td><td>-0.30911800835201964</td><td>16.4645</td><td>16.1943</td><td>16.0325</td><td>16.2402</td></tr>
-<tr><td>107632709534144766</td><td>270.95338546879503</td><td>-0.3047455642018009</td><td>17.0765</td><td>16.7683</td><td>16.6352</td><td>16.7509</td></tr>
-<tr><td>107622709573665384</td><td>270.957335353332</td><td>-0.3125668951948708</td><td>17.4472</td><td>17.3332</td><td>17.3366</td><td>17.4682</td></tr>
 <tr><td>107642709674579676</td><td>270.9674327466154</td><td>-0.29231323509207785</td><td>16.257</td><td>16.0153</td><td>15.8565</td><td>16.0009</td></tr>
-<tr><td>107642709539600777</td><td>270.95393138778394</td><td>-0.2997383831209724</td><td>16.1058</td><td>15.7425</td><td>15.53</td><td>15.7387</td></tr>
 </table></div></div></div>
 </div>
 <p>We visualize our results by plotting $i$ magnitude versus $g-y$ color in a color-magnitude diagram.</p>
@@ -678,7 +679,7 @@ We also include constraints to limit the results to only objects with measured m
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(21.140229082107545, 12.911569738388062)
 </pre></div>
 </div>
-<img alt="../../_images/de699d641818f90cc1c4b83411903ec26fcecd6c23b7be48c4d308cebabb18bb.png" src="../../_images/de699d641818f90cc1c4b83411903ec26fcecd6c23b7be48c4d308cebabb18bb.png" />
+<img alt="../../_images/6504008b51f47f7bc29ecf23e4bed150d19d9c905ea071fe1a16a33ff362b197.png" src="../../_images/6504008b51f47f7bc29ecf23e4bed150d19d9c905ea071fe1a16a33ff362b197.png" />
 </div>
 </div>
 </section>
@@ -761,20 +762,20 @@ This includes:</p>
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=11</i>
-<table id="table124660842044768" class="table-striped table-bordered table-condensed">
+<table id="table131863727037792" class="table-striped table-bordered table-condensed">
 <thead><tr><th>objid</th><th>ramean</th><th>decmean</th><th>gmeanpsfmag</th><th>imeanpsfmag</th><th>ymeanpsfmag</th><th>imeankronmag</th></tr></thead>
 <thead><tr><th></th><th>deg</th><th>deg</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
+<tr><td>107632709733451952</td><td>270.97331765199516</td><td>-0.3070894397722286</td><td>16.9254</td><td>16.7628</td><td>16.7023</td><td>16.8846</td></tr>
+<tr><td>107642709539600777</td><td>270.95393138778394</td><td>-0.2997383831209724</td><td>16.1058</td><td>15.7425</td><td>15.53</td><td>15.7387</td></tr>
 <tr><td>107632709534144766</td><td>270.95338546879503</td><td>-0.3047455642018009</td><td>17.0765</td><td>16.7683</td><td>16.6352</td><td>16.7509</td></tr>
+<tr><td>107622709573665384</td><td>270.957335353332</td><td>-0.3125668951948708</td><td>17.4472</td><td>17.3332</td><td>17.3366</td><td>17.4682</td></tr>
+<tr><td>107642709703759594</td><td>270.9703642717264</td><td>-0.2923859347624948</td><td>16.6545</td><td>16.4703</td><td>16.3595</td><td>16.4361</td></tr>
+<tr><td>107652709505976571</td><td>270.95056941908393</td><td>-0.2865710588205479</td><td>16.3664</td><td>16.1027</td><td>15.9214</td><td>16.1581</td></tr>
 <tr><td>107662709570245695</td><td>270.9569986424153</td><td>-0.2789625156917366</td><td>16.862</td><td>16.693</td><td>16.6112</td><td>16.7813</td></tr>
 <tr><td>107642709657944948</td><td>270.9657688899816</td><td>-0.29625281205122417</td><td>16.4413</td><td>16.2274</td><td>16.0394</td><td>16.186</td></tr>
-<tr><td>107622709573665384</td><td>270.957335353332</td><td>-0.3125668951948708</td><td>17.4472</td><td>17.3332</td><td>17.3366</td><td>17.4682</td></tr>
-<tr><td>107652709505976571</td><td>270.95056941908393</td><td>-0.2865710588205479</td><td>16.3664</td><td>16.1027</td><td>15.9214</td><td>16.1581</td></tr>
-<tr><td>107632709733451952</td><td>270.97331765199516</td><td>-0.3070894397722286</td><td>16.9254</td><td>16.7628</td><td>16.7023</td><td>16.8846</td></tr>
 <tr><td>107662709583301962</td><td>270.9583027798802</td><td>-0.28207893918943006</td><td>17.1175</td><td>16.99</td><td>16.9489</td><td>17.0684</td></tr>
-<tr><td>107642709703759594</td><td>270.9703642717264</td><td>-0.2923859347624948</td><td>16.6545</td><td>16.4703</td><td>16.3595</td><td>16.4361</td></tr>
 <tr><td>107622709526829524</td><td>270.9526486988225</td><td>-0.30911800835201964</td><td>16.4645</td><td>16.1943</td><td>16.0325</td><td>16.2402</td></tr>
-<tr><td>107642709539600777</td><td>270.95393138778394</td><td>-0.2997383831209724</td><td>16.1058</td><td>15.7425</td><td>15.53</td><td>15.7387</td></tr>
 <tr><td>107642709674579676</td><td>270.9674327466154</td><td>-0.29231323509207785</td><td>16.257</td><td>16.0153</td><td>15.8565</td><td>16.0009</td></tr>
 </table></div></div></div>
 </div>
@@ -801,16 +802,16 @@ This includes:</p>
 <hr class="docutils" />
 <section id="example-2-querying-observations-of-stars-in-the-lmc-using-astroquery">
 <h3>Example 2: Querying observations of stars in the LMC using <code class="docutils literal notranslate"><span class="pre">astroquery</span></code><a class="headerlink" href="#example-2-querying-observations-of-stars-in-the-lmc-using-astroquery" title="Link to this heading">#</a></h3>
-<p>As a second example, we will demonstrate an <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> search of stars in the LMC.  As PanSTARRS does not have coverage at declinations below approximately $-30^{\circ}$, here we will use the Gaia DR3 source catalog for demonstration purposes.</p>
+<p>As a second example, we will demonstrate an <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> search of stars in the LMC. As PanSTARRS does not have coverage at declinations below approximately $-30^{\circ}$, here we will use the Gaia DR3 source catalog for demonstration purposes.</p>
 <p>For this query, we will perform a cone search in the LMC, applying additional cuts to restrict our sample to single stars with colors approximately associated with spectral type K2 or later.
 Our specific sample criteria are:</p>
 <ul class="simple">
-<li><p>Cone search of radius 10 arcmin centered on <code class="docutils literal notranslate"><span class="pre">RA=79.9819249843682</span></code> deg, <code class="docutils literal notranslate"><span class="pre">Dec=-69.39447902417125</span></code> deg.</p></li>
-<li><p>Color cut of BP - RP &gt; 1.2 (selecting sources with colors approximately associated with K2 and later spectral types)</p></li>
+<li><p>Cone search of radius 10 arcminutes centered on <code class="docutils literal notranslate"><span class="pre">RA=79.9819249843682</span></code> deg, <code class="docutils literal notranslate"><span class="pre">Dec=-69.39447902417125</span></code> deg.</p></li>
+<li><p>Color cut of BP-RP &gt; 1.2 (selecting sources with colors approximately associated with K2 and later spectral types)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">classprob_dsc_combmod_star&gt;0.9</span></code> (objects that are classified as single stars with high probability)</p></li>
 </ul>
 <p>In this case, the Gaia source catalog includes the BP-RP color as a column, <code class="docutils literal notranslate"><span class="pre">bp_rp</span></code>, so we can apply all constraints directly in our astroquery search (without needing post-processing as in the last example).</p>
-<p>We query MAST for all stars matching our criteria from the Gaia DR3 source catalog below.  Here, we increase our results limit to 20,000 rows, as this is a much larger search area.</p>
+<p>We query MAST for all stars matching our criteria from the Gaia DR3 source catalog below. Here, we increase our results limit to 20,000 rows, as this is a much larger search area.</p>
 <p>We then display the table with the resulting sample.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -828,7 +829,7 @@ Our specific sample criteria are:</p>
     <span class="n">select_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"source_id"</span><span class="p">,</span> <span class="s2">"ra"</span><span class="p">,</span> <span class="s2">"dec"</span><span class="p">,</span>
                  <span class="s2">"phot_g_mean_mag"</span><span class="p">,</span>
                  <span class="s2">"bp_rp"</span><span class="p">,</span> <span class="s2">"classprob_dsc_combmod_star"</span><span class="p">],</span>
-    <span class="n">bp_rp</span><span class="o">=</span><span class="s2">"&gt;1.2"</span><span class="p">,</span>   <span class="c1"># BP - RP color &gt; 1.2</span>
+    <span class="n">bp_rp</span><span class="o">=</span><span class="s2">"&gt;1.2"</span><span class="p">,</span>   <span class="c1"># BP-RP color &gt; 1.2</span>
     <span class="c1"># Single-star classification probability &gt; 0.9</span>
     <span class="n">classprob_dsc_combmod_star</span><span class="o">=</span><span class="s2">"&gt;0.9"</span><span class="p">,</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">20000</span><span class="p">,</span>
@@ -841,29 +842,29 @@ Our specific sample criteria are:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=12617</i>
-<table id="table124661766054304" class="table-striped table-bordered table-condensed">
+<table id="table131864493744544" class="table-striped table-bordered table-condensed">
 <thead><tr><th>source_id</th><th>ra</th><th>dec</th><th>phot_g_mean_mag</th><th>bp_rp</th><th>classprob_dsc_combmod_star</th></tr></thead>
 <thead><tr><th></th><th>deg</th><th>deg</th><th>mag</th><th>mag</th><th></th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
-<tr><td>4658175775272489728</td><td>80.26196711589382</td><td>-69.4734159290355</td><td>19.04823</td><td>1.3802338</td><td>0.99858284</td></tr>
-<tr><td>4658173851094077184</td><td>80.13079894433768</td><td>-69.53563163503662</td><td>16.931013</td><td>1.5354004</td><td>0.9999991</td></tr>
-<tr><td>4658174297765803264</td><td>80.16308068741193</td><td>-69.51333637385409</td><td>16.865105</td><td>1.5280704</td><td>0.99998844</td></tr>
-<tr><td>4658175878318962048</td><td>80.2193192779631</td><td>-69.47725500791617</td><td>16.181059</td><td>1.5714188</td><td>0.9999871</td></tr>
-<tr><td>4658174439569732096</td><td>80.17179357375589</td><td>-69.48247140186372</td><td>17.964584</td><td>1.3094769</td><td>0.9999809</td></tr>
-<tr><td>4658176221948937600</td><td>80.26668381251196</td><td>-69.43180120676388</td><td>18.73548</td><td>1.2454758</td><td>0.9999949</td></tr>
-<tr><td>4658270264545545728</td><td>80.36564843653667</td><td>-69.39617977632541</td><td>16.815186</td><td>1.4109678</td><td>0.99999964</td></tr>
-<tr><td>4658082630365187584</td><td>80.382080346815</td><td>-69.37945649407285</td><td>16.602312</td><td>1.7394133</td><td>0.99999166</td></tr>
-<tr><td>4658270195797456000</td><td>80.28675934417858</td><td>-69.4038026606708</td><td>17.67884</td><td>1.4881592</td><td>0.9999899</td></tr>
+<tr><td>4658171720885791488</td><td>79.87382156428674</td><td>-69.55667972401035</td><td>18.041079</td><td>1.2337437</td><td>0.9997081</td></tr>
+<tr><td>4658171725147096704</td><td>79.85966004443455</td><td>-69.55342219118404</td><td>16.609354</td><td>1.2815609</td><td>0.99999976</td></tr>
+<tr><td>4658175573442717696</td><td>80.30362132206578</td><td>-69.5001717562538</td><td>18.996765</td><td>1.248455</td><td>0.9999991</td></tr>
+<tr><td>4658174091640012928</td><td>80.26561415749869</td><td>-69.51321798533179</td><td>19.075994</td><td>1.3007984</td><td>0.99990445</td></tr>
+<tr><td>4658173885479673856</td><td>80.11483859457299</td><td>-69.52072784518592</td><td>18.915653</td><td>1.3657093</td><td>1.0</td></tr>
+<tr><td>4658174366485388800</td><td>80.20851865459898</td><td>-69.50036552990382</td><td>16.305712</td><td>1.8125172</td><td>0.999994</td></tr>
+<tr><td>4658174332156360960</td><td>80.17329397224736</td><td>-69.49639753559683</td><td>18.863607</td><td>1.2904472</td><td>1.0</td></tr>
+<tr><td>4658175161124476160</td><td>80.12488457939702</td><td>-69.48673031941445</td><td>16.48136</td><td>1.6978321</td><td>0.99999213</td></tr>
+<tr><td>4658174405209984256</td><td>80.14566498376031</td><td>-69.48525672206576</td><td>19.192024</td><td>1.4648647</td><td>0.9999872</td></tr>
 <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
-<tr><td>4658179559173456512</td><td>79.74147905334219</td><td>-69.38557336611687</td><td>19.411234</td><td>1.2404537</td><td>0.9999908</td></tr>
-<tr><td>4658179627892378752</td><td>79.72156835295122</td><td>-69.38247757031021</td><td>18.200434</td><td>1.4356422</td><td>0.9999979</td></tr>
-<tr><td>4658179593532653696</td><td>79.75077945155324</td><td>-69.3709776511953</td><td>17.700966</td><td>1.2969112</td><td>0.9999909</td></tr>
-<tr><td>4658181169771296256</td><td>79.72807254588274</td><td>-69.34879439246974</td><td>19.16386</td><td>1.220808</td><td>0.999993</td></tr>
-<tr><td>4658179868410357504</td><td>79.64321970483032</td><td>-69.34650837244838</td><td>18.027842</td><td>1.3621883</td><td>0.9999972</td></tr>
-<tr><td>4658274868721941120</td><td>79.85916629795948</td><td>-69.28173878477891</td><td>17.912981</td><td>1.487278</td><td>0.99999887</td></tr>
-<tr><td>4658181478956610560</td><td>79.68989239229325</td><td>-69.31473898740374</td><td>18.012968</td><td>1.2236748</td><td>0.999997</td></tr>
-<tr><td>4658181375937817728</td><td>79.65986415710437</td><td>-69.32436456570615</td><td>17.085358</td><td>1.3922462</td><td>0.9999987</td></tr>
-<tr><td>4658193298766090496</td><td>79.5977589983104</td><td>-69.30037265893638</td><td>19.622667</td><td>2.1315975</td><td>0.9332364</td></tr>
+<tr><td>4658180482557966848</td><td>79.80163281599559</td><td>-69.33840935829562</td><td>19.1192</td><td>1.2001228</td><td>0.99999726</td></tr>
+<tr><td>4658180864844070144</td><td>79.80618524269346</td><td>-69.32712605758934</td><td>17.577463</td><td>1.2434464</td><td>0.99999946</td></tr>
+<tr><td>4658180929237872768</td><td>79.86050779027933</td><td>-69.310104051631</td><td>19.942774</td><td>1.3454933</td><td>0.9884411</td></tr>
+<tr><td>4658181620758283136</td><td>79.78753097862771</td><td>-69.3203322756204</td><td>18.206001</td><td>1.3492737</td><td>0.999997</td></tr>
+<tr><td>4658274907419547904</td><td>79.87221364643096</td><td>-69.27796892216725</td><td>17.952328</td><td>1.2013054</td><td>0.9999984</td></tr>
+<tr><td>4658274941779313664</td><td>79.89516390090706</td><td>-69.26857964455293</td><td>18.589067</td><td>1.2075157</td><td>0.9999788</td></tr>
+<tr><td>4658181792556951424</td><td>79.80759889828626</td><td>-69.28969955934005</td><td>16.70176</td><td>1.6764345</td><td>0.99999076</td></tr>
+<tr><td>4658181272850249088</td><td>79.7085611047831</td><td>-69.329148200488</td><td>18.75799</td><td>1.2430153</td><td>0.9976226</td></tr>
+<tr><td>4658181478952775424</td><td>79.66732848058203</td><td>-69.31511724971801</td><td>17.062233</td><td>1.4537811</td><td>0.9999828</td></tr>
 </table></div></div></div>
 </div>
 <p>Our selection criteria result in a sample of 12,617 stars.</p>
@@ -920,10 +921,10 @@ Our specific sample criteria are:</p>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(21.191937017440797, 9.566109132766723)
 </pre></div>
 </div>
-<img alt="../../_images/8e916d38307575772bbf88ecbe05d8628bd29bb3dcd4f42fa26bd617e70fc128.png" src="../../_images/8e916d38307575772bbf88ecbe05d8628bd29bb3dcd4f42fa26bd617e70fc128.png" />
+<img alt="../../_images/5143153b175bc22ab8876a50217298f1da6d34895c149f72b1c57205c080cc7d.png" src="../../_images/5143153b175bc22ab8876a50217298f1da6d34895c149f72b1c57205c080cc7d.png" />
 </div>
 </div>
-<p>Note that this search radius is large enough to cover the footprint of multiple Roman WFI SCAs!</p>
+<p>Note that this search radius is large enough to cover the footprint of multiple Roman WFI Sensor Chip Assemblies (SCAs)!</p>
 </section>
 </section>
 <hr class="docutils" />
@@ -966,7 +967,7 @@ Our specific sample criteria are:</p>
 <section id="about-this-notebook">
 <h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>The information about TAP access is based on the TIKE MAST PanSTARRS DR2 TAP notebook by Rick White &amp; Theresa Dower, with edits from T. Dutkiewicz.</p>
-<p><strong>Author:</strong>  Sedona Price<br />
+<p><strong>Author:</strong> Sedona Price<br />
 <strong>Updated On:</strong> 2026-12-01</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
@@ -992,16 +993,16 @@ Our specific sample criteria are:</p>
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/catalog_database_access"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               

@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -440,7 +441,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import">Import</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help">Help</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
             </nav>
         </div>
@@ -457,44 +458,45 @@
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
-<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
+<p>To run this notebook, please select the “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
+<p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g., <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
-<p>The Roman Background Visualization Tool (RBVT) is an interactive visualization tool for exploring time-variable background levels across the sky as seen by the Nancy Grace Roman Space Telescope. It provides a fast and intuitive way to assess how background emission at a specific sky position and wavelength evolves throughout the year, using a Bokeh-based graphical user interface similar in style to the Roman Interactive Sensitivity Tool (<a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools-handbook-home/roman-wfi-exposure-time-calculator/roman-interactive-sensitivity-tool">RIST</a>).</p>
-<p>RBVT draws from a pre-computed sky background cache that includes zodiacal light, Galactic ISM, and thermal self-emission. Users can explore these components by adjusting the target’s:</p>
+<p>The Roman Background Visualization Tool (RBVT) is an interactive visualization tool for exploring time-variable background levels across the sky as seen by the Nancy Grace Roman Space Telescope. It provides a way to assess how background emission at a specific sky position and wavelength evolves throughout the year, using a Bokeh-based graphical user interface similar in style to the Roman Interactive Sensitivity Tool (<a class="reference external" href="https://roman-docs.stsci.edu/simulation-tools-handbook-home/roman-wfi-exposure-time-calculator/roman-interactive-sensitivity-tool">RIST</a>).</p>
+<p>RBVT draws from a pre-computed sky background cache that includes zodiacal light, Galactic interstellar medium (ISM) emission, and the telescope’s thermal self-emission. Users can explore these components by adjusting the following parameters:</p>
 <ul class="simple">
 <li><p>RA/Dec (sky position)</p></li>
 <li><p>Wavelength</p></li>
 <li><p>Threshold above minimum background</p></li>
 <li><p>Calendar day</p></li>
 </ul>
-<p>The tool produces an interactive plot showing total background versus calendar day, with optional breakdown into background components. This is useful for optimizing Roman WFI exposure scheduling and minimizing background contamination in faint source observations.</p>
+<p>The tool produces an interactive plot showing total background versus calendar day, with optional breakdown into background components. This is useful for optimizing Roman Wide Field Instrument (WFI) exposure scheduling and minimizing background contamination in faint-source observations.</p>
 </section>
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
-<p><em>RBVT</em> uses the Roman background model cache and depends on the following packages:</p>
+<p>RBVT uses the Roman background model cache and depends on the following packages:</p>
 <ul class="simple">
-<li><p><em>numpy</em></p></li>
-<li><p><em>scipy</em></p></li>
-<li><p><em>healpy</em></p></li>
-<li><p><em>bokeh</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scipy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">healpy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bokeh</span></code></p></li>
 </ul>
 </section>
 <section id="import">
 <h2>Import<a class="headerlink" href="#import" title="Link to this heading">#</a></h2>
-<p>The Roman Background Visualization Tool (RBVT) is launched from within a Jupyter notebook using the <code class="docutils literal notranslate"><span class="pre">plot_rbt</span></code> module.</p>
+<p>The RBVT is launched from within a Jupyter notebook using the <code class="docutils literal notranslate"><span class="pre">plot_rbt</span></code> function in <code class="docutils literal notranslate"><span class="pre">rbvt.py</span></code>. First, the cell below performs some setup. On Nexus, no changes are needed. If you run the notebook locally, you may need to adjust the port setting.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Bokeh assumes port 8888. If Jupyter uses another port, uncomment the URL</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="c1"># Bokeh assumes port 8888. If Jupyter uses another port, uncomment the URL</span>
 <span class="c1"># below and match your browser's hostname and Jupyter port (no path/token).</span>
 <span class="n">NOTEBOOK_URL</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="c1">#NOTEBOOK_URL = "http://localhost:8890"</span>
+<span class="c1"># NOTEBOOK_URL = "http://localhost:8890"</span>
 
 <span class="c1"># Allow Bokeh WebSocket connections from any origin.</span>
 <span class="c1"># Required for local Jupyter, JupyterLab, and VS Code; harmless on Nexus.</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="k">if</span> <span class="s1">'BOKEH_ALLOW_WS_ORIGIN'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
     <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'BOKEH_ALLOW_WS_ORIGIN'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'*'</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"BOKEH_ALLOW_WS_ORIGIN set to *"</span><span class="p">)</span>
@@ -507,18 +509,20 @@
 </div>
 </div>
 </div>
-<p>To begin, run the cell below</p>
+<p>Next, we import the required packages.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rbt</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_reference_data</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rbvt</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_rbt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">bokeh.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">show</span><span class="p">,</span> <span class="n">output_notebook</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">bokeh.application</span><span class="w"> </span><span class="kn">import</span> <span class="n">Application</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">bokeh.application</span><span class="w"> </span><span class="kn">import</span> <span class="n">Application</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">bokeh.application.handlers.function</span><span class="w"> </span><span class="kn">import</span> <span class="n">FunctionHandler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bokeh.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">output_notebook</span><span class="p">,</span> <span class="n">show</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rbt</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_reference_data</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rbvt</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_rbt</span>
 </pre></div>
 </div>
 </div>
 </div>
+<p>Next, we validate that the RBVT reference data are present and formatted correctly. Then we start the Bokeh application.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check reference files before starting the Bokeh server.</span>
@@ -527,7 +531,7 @@
 <span class="n">output_notebook</span><span class="p">()</span>
 <span class="n">app</span> <span class="o">=</span> <span class="n">Application</span><span class="p">(</span><span class="n">FunctionHandler</span><span class="p">(</span><span class="n">plot_rbt</span><span class="p">))</span>
 
-<span class="c1"># Nexus needs no local port override. Bokeh uses its configured connection.</span>
+<span class="c1"># Nexus needs no local port override. Bokeh uses its default connection.</span>
 <span class="c1"># For local use, uncomment NOTEBOOK_URL in the setup cell above.</span>
 <span class="n">show_options</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">if</span> <span class="n">NOTEBOOK_URL</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -547,7 +551,7 @@
     </style>
     <div>
         <a href="https://bokeh.org" target="_blank" class="bk-notebook-logo"></a>
-        <span id="ccf139ef-1d9a-47e3-b6cc-f4896bfb84fb">Loading BokehJS ...</span>
+        <span id="cfcdcfa0-938a-489a-b13d-369d9e81e63e">Loading BokehJS ...</span>
     </div>
 </div><script type="application/javascript">'use strict';
 (function(root) {
@@ -712,7 +716,7 @@ const JS_MIME_TYPE = 'application/javascript';
      "</div>"}};
 
   function display_loaded(error = null) {
-    const el = document.getElementById("ccf139ef-1d9a-47e3-b6cc-f4896bfb84fb");
+    const el = document.getElementById("cfcdcfa0-938a-489a-b13d-369d9e81e63e");
     if (el != null) {
       const html = (() => {
         if (typeof root.Bokeh === "undefined") {
@@ -846,7 +850,7 @@ function(Bokeh) {
       console.log("Bokeh: BokehJS failed to load within specified timeout.");
       root._bokeh_failed_load = true;
     } else if (force !== true) {
-      const cell = $(document.getElementById("ccf139ef-1d9a-47e3-b6cc-f4896bfb84fb")).parents('.cell').data().cell;
+      const cell = $(document.getElementById("cfcdcfa0-938a-489a-b13d-369d9e81e63e")).parents('.cell').data().cell;
       cell.output_area.append_execute_result(NB_LOAD_WARNING)
     }
   }
@@ -860,11 +864,11 @@ function(Bokeh) {
       run_inline_js();
     });
   }
-}(window));</script><div class="output text_html"><script id="b0827da5-6d78-4a01-b3a5-2d1c6a847e51">
+}(window));</script><div class="output text_html"><script id="ceb52a4d-efe8-41e4-91ae-46f64e8a16d3">
   (function() {
     const xhr = new XMLHttpRequest()
     xhr.responseType = 'blob';
-    xhr.open('GET', "http://localhost:34709/autoload.js?bokeh-autoload-element=b0827da5-6d78-4a01-b3a5-2d1c6a847e51&bokeh-absolute-url=http://localhost:34709&resources=none", true);
+    xhr.open('GET', "http://localhost:32917/autoload.js?bokeh-autoload-element=ceb52a4d-efe8-41e4-91ae-46f64e8a16d3&bokeh-absolute-url=http://localhost:32917&resources=none", true);
     xhr.withCredentials = false;
     xhr.onload = function (event) {
       const script = document.createElement('script');
@@ -888,13 +892,13 @@ function(Bokeh) {
 </section>
 <section id="help">
 <h2>Help<a class="headerlink" href="#help" title="Link to this heading">#</a></h2>
-<p>For assistance with RBVT, please contact the <a class="reference external" href="https://stsci.service-now.com/roman">Roman SOC Help Desk</a></p>
+<p>For assistance with RBVT, please contact the <a class="reference external" href="https://romanhelp.stsci.edu">Roman Help Desk</a>.</p>
 </section>
 <hr class="docutils" />
 <section id="about-this-notebook">
-<h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
-<p><strong>Author:</strong> Melissa Shahbandeh &amp; R. Diaz</p>
-<p><strong>Last Updated</strong>: 2026-10-14</p>
+<h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
+<p><strong>Authors:</strong> R. Diaz &amp; M. Shahbandeh<br />
+<strong>Updated On:</strong> 2026-12-05</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">
@@ -919,16 +923,16 @@ function(Bokeh) {
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/background_visualization_tool"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               
@@ -982,7 +986,7 @@ function(Bokeh) {
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import">Import</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help">Help</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this Notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About This Notebook</a></li>
 </ul>
   </nav></div>
 

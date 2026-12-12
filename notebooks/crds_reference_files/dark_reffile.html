@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -462,16 +463,16 @@
 <h1>Understanding the Roman WFI Dark Current Reference File<a class="headerlink" href="#understanding-the-roman-wfi-dark-current-reference-file" title="Link to this heading">#</a></h1>
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
 <p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>The purpose of this notebook is to understand the content and purpose of the <strong>Dark Current</strong> (<code class="docutils literal notranslate"><span class="pre">DARK</span></code>) reference file.</p>
-<p>More details about this and other reference files can be found in the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/stable/roman/references_general/index.html">Reference File Information</a></p>
+<p>More details about this and other reference files can be found in the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/stable/roman/references_general/index.html">Reference File Information</a>.</p>
 <section id="local-run-settings">
 <h3>Local Run Settings<a class="headerlink" href="#local-run-settings" title="Link to this heading">#</a></h3>
-<p>If you want to run the notebook in your local machine, refer to the information in <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation</span></a> instructions before proceeding with the notebook. The instructions provide important information about setting up your environment and installing dependencies.</p>
+<p>If you want to run the notebook on your local machine, refer to the <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation instructions</span></a> before proceeding with the notebook. The instructions provide important information about setting up your environment and installing dependencies.</p>
 </section>
 </section>
 <section id="imports">
@@ -503,7 +504,7 @@
 </div>
 <section id="the-calibration-reference-data-system-crds">
 <h3>The Calibration Reference Data System (CRDS)<a class="headerlink" href="#the-calibration-reference-data-system-crds" title="Link to this heading">#</a></h3>
-<p>The reference files, developed and validated by STScI’s Science Operations Center, are continually updated as new WFI data become available. For more information about how CRDS works and how it assigns the most appropriate reference file for each calibration step, refer to the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference files</span></a>.</p>
+<p>The reference files, developed and validated by STScI’s Science Operations Center, are continually updated as new WFI data become available. For more information about how CRDS works and how it assigns the most appropriate reference file for each calibration step, refer to the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a>.</p>
 <p><strong>IMPORTANT NOTE:</strong> Reference files are a work in progress and will be updated several times before Roman launch. If you notice irregularities or missing information, please understand that they may be a known issue. If you have questions, please contact the <a class="reference external" href="https://romanhelp.stsci.edu">Roman Help Desk</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -517,9 +518,9 @@
 <section id="darks">
 <h3>Darks<a class="headerlink" href="#darks" title="Link to this heading">#</a></h3>
 <p>The DARK reference file is selected based on the WFI mode (imaging or spectroscopy) used to obtain the science data. During the <code class="docutils literal notranslate"><span class="pre">romancal.dark_current.DarkCurrentStep()</span></code> step, the dark current is subtracted on a pixel-by-pixel and resultant-by-resultant basis. Pixels that are undefined in the dark reference file will not be subtracted from the science data.</p>
-<p>The dark reference files are created from dark calibration datasets.  A set of dark files are sigma clipped, and stacked resultant-by-resultant to create a super dark.</p>
-<p>For more details, see the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/latest/roman/dark_current/index.html">romancal documentation</a> and <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook-home/roman-data-pipelines/exposure-level-pipeline#ExposureLevelPipeline-dark_current">Rdox documentation</a> for dark current subtraction.</p>
-<p>Before proceeding, let’s check the environmental variables set for CRDS</p>
+<p>The dark reference files are created from dark calibration datasets.  A set of dark files are sigma-clipped and stacked resultant-by-resultant to create a super dark.</p>
+<p>For more details, see the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/latest/roman/dark_current/index.html">romancal documentation</a> and <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline#ExposurePipeline-dark_current">RDox documentation</a> for dark current subtraction.</p>
+<p>Before proceeding, let’s check the environment variables set for CRDS.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CRDS server location: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'CRDS_SERVER_URL'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -534,10 +535,10 @@ CRDS context file: roman-edit
 </div>
 </div>
 </div>
-<p>If we want to change the context, we can do it in the next cell. In this case, we choose context <code class="docutils literal notranslate"><span class="pre">roman_0058.pmap</span></code>.</p>
+<p>If we want to change the context, we can do it in the next cell. As an example, we set the context to <code class="docutils literal notranslate"><span class="pre">roman_0104.pmap</span></code>; any other context could be used instead. You can check the available contexts, and what changed in each, in the <a class="reference external" href="https://roman-crds.stsci.edu/display_all_contexts/">CRDS context list</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman_0058.pmap'</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman_0104.pmap'</span>
 </pre></div>
 </div>
 </div>
@@ -545,7 +546,7 @@ CRDS context file: roman-edit
 </section>
 <section id="retrieving-reference-files">
 <h3>Retrieving Reference Files<a class="headerlink" href="#retrieving-reference-files" title="Link to this heading">#</a></h3>
-<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, retrieve it using the <code class="docutils literal notranslate"><span class="pre">CRDS</span></code> Python API and feed it to the Exposure Level or Mosaic Pipeline, see the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference files</span></a> for more details.</p>
+<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, retrieve it using the <code class="docutils literal notranslate"><span class="pre">CRDS</span></code> Python API and feed it to the Exposure Level or Mosaic Pipeline; see the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a> for more details.</p>
 <p>For the dark files in particular, the keywords that will identify the best reference file to use are:</p>
 <ul class="simple">
 <li><p>ROMAN.META.INSTRUMENT.NAME</p></li>
@@ -556,7 +557,7 @@ CRDS context file: roman-edit
 <p>These keywords may be combined into a single dictionary to find and download the file using <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We set the CRDS context to 'roman-edit' or latest context available</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We set the CRDS context to 'roman-edit' or the latest context available</span>
 <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman-edit'</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CRDS context file: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
@@ -572,114 +573,6 @@ CRDS context file: roman-edit
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS context file: roman-edit
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 33 files
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_specpsf_0003.rmap      857 bytes  (1 / 33 files) (0 / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_skycells_0003.rmap      712 bytes  (2 / 33 files) (857 / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_sflat_0003.rmap      829 bytes  (3 / 33 files) (1.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_saturation_0006.rmap    2.4 K bytes  (4 / 33 files) (2.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_relflux_0003.rmap      840 bytes  (5 / 33 files) (4.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_refpix_0005.rmap    2.3 K bytes  (6 / 33 files) (5.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_readnoise_0009.rmap    3.8 K bytes  (7 / 33 files) (8.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_photom_0007.rmap    3.4 K bytes  (8 / 33 files) (11.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-refpixstep_0003.rmap      870 bytes  (9 / 33 files) (15.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-exposurepipeline_0004.rmap    1.2 K bytes  (10 / 33 files) (16.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_optmodel_0003.rmap      902 bytes  (11 / 33 files) (17.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_matable_0004.rmap      690 bytes  (12 / 33 files) (18.2 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_mask_0006.rmap    5.5 K bytes  (13 / 33 files) (18.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_linearity_0008.rmap    2.4 K bytes  (14 / 33 files) (24.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_ipc_0003.rmap    3.3 K bytes  (15 / 33 files) (26.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_inverselinearity_0008.rmap    2.6 K bytes  (16 / 33 files) (30.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_integralnonlinearity_0002.rmap    2.8 K bytes  (17 / 33 files) (32.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_gain_0005.rmap    2.3 K bytes  (18 / 33 files) (35.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_flat_0019.rmap   93.3 K bytes  (19 / 33 files) (37.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_etc_0002.rmap    2.3 K bytes  (20 / 33 files) (131.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_epsf_0006.rmap   15.5 K bytes  (21 / 33 files) (133.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dustmap_0003.rmap      855 bytes  (22 / 33 files) (148.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_distortion_0007.rmap    8.3 K bytes  (23 / 33 files) (149.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_detectorstatus_0002.rmap      773 bytes  (24 / 33 files) (158.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_darkdecaysignal_0002.rmap      783 bytes  (25 / 33 files) (158.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dark_0013.rmap    6.0 K bytes  (26 / 33 files) (159.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_bam_0012.rmap      895 bytes  (27 / 33 files) (165.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_area_0006.rmap    6.6 K bytes  (28 / 33 files) (166.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_apcorr_0003.rmap    2.3 K bytes  (29 / 33 files) (172.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_abvegaoffset_0002.rmap    2.5 K bytes  (30 / 33 files) (175.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_absflux_0003.rmap      840 bytes  (31 / 33 files) (177.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_0102.imap    2.5 K bytes  (32 / 33 files) (178.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_0104.pmap       344 bytes  (33 / 33 files) (181.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 1 files
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0627.asdf  201.3 M bytes  (1 / 1 files) (0 / 201.3 M bytes)
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'dark': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_dark_0627.asdf'}
@@ -734,10 +627,10 @@ Some nodes not shown.
 <p>We see that the dark reference file contains metadata plus several arrays:</p>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">dark_slope</span></code> array contains the dark rate per pixel</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">dark_slope_error</span></code> contains the uncertainty in the dark rate.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">dark_slope_error</span></code> array contains the uncertainty in the dark rate.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">dq</span></code> array is present to flag effects in the dark current (such as hot pixels).</p></li>
 </ul>
-<p>Let’s take a look at the dark for this detector. First, lets check the shape of the data array:</p>
+<p>Let’s take a look at the dark for this detector. First, let’s check the shapes of the data arrays:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"dark.dark_slope shape:"</span><span class="p">,</span> <span class="n">dark</span><span class="o">.</span><span class="n">dark_slope</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -754,12 +647,12 @@ dark.dark_slope_error shape: (4096, 4096)
 </div>
 </div>
 </div>
-<p>Now lets get some basic statistics on the cube (or a representative slice)</p>
+<p>Now let’s get some basic statistics on the cube (or a representative slice).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Quick stats on saturation thresholds</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Quick stats on the dark slope</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">dark</span><span class="o">.</span><span class="n">dark_slope</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Dark threshold stats:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Dark slope stats:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"  Min:"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"Max:"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"  Mean:"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"Median:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"  Std:"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
@@ -773,15 +666,12 @@ dark.dark_slope_error shape: (4096, 4096)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Dark threshold stats:
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Dark slope stats:
   Min: -7.4632673 Max: 353.16333
   Mean: 0.038560025 Median: 0.0013618444
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Std: 1.967192
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>DQ: 170,061 / 16,777,216 pixels flagged (1.014%)
+  Std: 1.967192
+
+DQ: 170,061 / 16,777,216 pixels flagged (1.014%)
 </pre></div>
 </div>
 </div>
@@ -806,9 +696,9 @@ dark.dark_slope_error shape: (4096, 4096)
 <img alt="../../_images/c5778669fcd0e291cf21d09c17aeaea2c5cc9372c88469364ad3ca105bd15f8b.png" src="../../_images/c5778669fcd0e291cf21d09c17aeaea2c5cc9372c88469364ad3ca105bd15f8b.png" />
 </div>
 </div>
-<p>Note: In flight data the dark current will be non-zero and these visualizations
+<p>Note: In-flight data will have a non-zero dark current, so these visualizations
 will show clear structure (hot pixels, gradients, etc.).</p>
-<p>Now let’s check the dark image</p>
+<p>Now let’s check the dark image.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>  <span class="c1"># Add a third panel for dark_slope if available</span>
@@ -855,7 +745,7 @@ will show clear structure (hot pixels, gradients, etc.).</p>
 </section>
 <section id="about-this-notebook">
 <h2>About this Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
-<p><strong>Author:</strong> T. Desjardins &amp; R. Diaz</p>
+<p><strong>Authors:</strong> T. Desjardins &amp; R. Diaz</p>
 <p><strong>Updated On:</strong> 2026-11-22</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
@@ -881,16 +771,16 @@ will show clear structure (hot pixels, gradients, etc.).</p>
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "astro_cut"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "astro_cut",
+            name: "romannexus-2026.3",
             path: "./notebooks/crds_reference_files"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'astro_cut'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               

@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -561,7 +562,7 @@ Service: search
 
 
 <span class="c1"># --- Alter the following information as needed. More information</span>
-<span class="c1"># about the programmatic identifiers is available on RDox.  See</span>
+<span class="c1"># about the programmatic identifiers is available on RDox. See</span>
 <span class="c1"># the markdown cell above for a link to documentation. ---</span>
 <span class="n">program</span> <span class="o">=</span> <span class="mi">1006</span>
 <span class="n">execution_plan</span> <span class="o">=</span> <span class="mi">1</span>
@@ -601,7 +602,7 @@ Service: search
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table masked=True length=5</i>
-<table id="table139796125654848" class="table-striped table-bordered table-condensed">
+<table id="table134108324911904" class="table-striped table-bordered table-condensed">
 <thead><tr><th>program</th><th>visit_id</th><th>optical_element</th><th>exposure_type</th><th>detector</th><th>productLevel</th><th>exposure_time</th><th>exposure_start_time</th><th>fileSetName</th><th>ArchiveFileID</th><th>s_region</th></tr></thead>
 <thead><tr><th>int64</th><th>str19</th><th>str4</th><th>str9</th><th>str5</th><th>str7</th><th>float64</th><th>str27</th><th>str36</th><th>str8</th><th>str121</th></tr></thead>
 <tr><td>1006</td><td>0100601001001003001</td><td>F106</td><td>WFI_IMAGE</td><td>WFI02</td><td>1, 2, 4</td><td>66.41188</td><td>2026-11-09T15:08:19.5200000</td><td>r0100601001001003001_0001_wfi02_f106</td><td>13675376</td><td>POLYGON ICRS  79.822491255 -69.467158366 80.161709553 -69.451159347 80.115004395 -69.327598603 79.778175217 -69.344355506</td></tr>
@@ -622,7 +623,7 @@ Service: search
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=24</i>
-<table id="table139796125655904" class="table-striped table-bordered table-condensed">
+<table id="table134108324912960" class="table-striped table-bordered table-condensed">
 <thead><tr><th>product_key</th><th>access</th><th>dataset</th><th>instrument_name</th><th>filters</th><th>filename</th><th>uri</th><th>jdaviz_uri</th><th>authz_primary_identifier</th><th>authz_secondary_identifier</th><th>file_suffix</th><th>suffix_description</th><th>category</th><th>size</th><th>type</th><th>obs_collection</th><th>project</th><th>mrp</th><th>calibration_software_version</th><th>crds_context_used</th><th>crds_software_version</th><th>edp_url</th></tr></thead>
 <thead><tr><th>str85</th><th>str6</th><th>str36</th><th>str3</th><th>str4</th><th>str48</th><th>str85</th><th>str67</th><th>str48</th><th>str48</th><th>str8</th><th>str1</th><th>str11</th><th>int64</th><th>str18</th><th>str1</th><th>str1</th><th>bool</th><th>str5</th><th>str15</th><th>str6</th><th>str92</th></tr></thead>
 <tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td></td><td>r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>r0100601001001003001_0001_wfi02_f106_segm.asdf</td><td>_segm</td><td></td><td>4</td><td>72963482</td><td>level_four_product</td><td></td><td></td><td>False</td><td>1.2.0</td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
@@ -671,7 +672,7 @@ Service: search
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=1</i>
-<table id="table139796125656080" class="table-striped table-bordered table-condensed">
+<table id="table134109351166560" class="table-striped table-bordered table-condensed">
 <thead><tr><th>product_key</th><th>access</th><th>dataset</th><th>instrument_name</th><th>filters</th><th>filename</th><th>uri</th><th>jdaviz_uri</th><th>authz_primary_identifier</th><th>authz_secondary_identifier</th><th>file_suffix</th><th>suffix_description</th><th>category</th><th>size</th><th>type</th><th>obs_collection</th><th>project</th><th>mrp</th><th>calibration_software_version</th><th>crds_context_used</th><th>crds_software_version</th><th>edp_url</th></tr></thead>
 <thead><tr><th>str85</th><th>str6</th><th>str36</th><th>str3</th><th>str4</th><th>str48</th><th>str85</th><th>str67</th><th>str48</th><th>str48</th><th>str8</th><th>str1</th><th>str11</th><th>int64</th><th>str18</th><th>str1</th><th>str1</th><th>bool</th><th>str5</th><th>str15</th><th>str6</th><th>str92</th></tr></thead>
 <tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td>F106</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>r0100601001001003001_0001_wfi02_f106_uncal.asdf</td><td>_uncal</td><td></td><td>1</td><td>205859033</td><td>science</td><td></td><td></td><td>False</td><td>1.2.0</td><td>roman_0104.pmap</td><td>14.0.6</td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
@@ -783,7 +784,7 @@ Some nodes not shown.
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=1</i>
-<table id="table139795698706832" class="table-striped table-bordered table-condensed">
+<table id="table134107899044880" class="table-striped table-bordered table-condensed">
 <thead><tr><th>product_key</th><th>access</th><th>dataset</th><th>instrument_name</th><th>filters</th><th>filename</th><th>uri</th><th>jdaviz_uri</th><th>authz_primary_identifier</th><th>authz_secondary_identifier</th><th>file_suffix</th><th>suffix_description</th><th>category</th><th>size</th><th>type</th><th>obs_collection</th><th>project</th><th>mrp</th><th>calibration_software_version</th><th>crds_context_used</th><th>crds_software_version</th><th>edp_url</th></tr></thead>
 <thead><tr><th>str85</th><th>str6</th><th>str36</th><th>str3</th><th>str4</th><th>str48</th><th>str85</th><th>str67</th><th>str48</th><th>str48</th><th>str8</th><th>str1</th><th>str11</th><th>int64</th><th>str18</th><th>str1</th><th>str1</th><th>bool</th><th>str5</th><th>str15</th><th>str6</th><th>str92</th></tr></thead>
 <tr><td>r0100601001001003001_0001_wfi02_f106_r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>PUBLIC</td><td>r0100601001001003001_0001_wfi02_f106</td><td>WFI</td><td></td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106/r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>mast:ROMAN/product/r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>r0100601001001003001_0001_wfi02_f106_cat.parquet</td><td>_cat</td><td></td><td>4</td><td>59811439</td><td>level_four_product</td><td></td><td></td><td>False</td><td>1.2.0</td><td></td><td></td><td>/edp/#/roman?start_date=2026-11-09&amp;start_time=15:08:19&amp;end_date=2026-11-09&amp;end_time=15:09:29</td></tr>
@@ -807,7 +808,7 @@ Some nodes not shown.
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table139795591497696" class="table-striped table-bordered table-condensed">
+<table id="table134107792474896" class="table-striped table-bordered table-condensed">
 <thead><tr><th>label</th><th>flagged_spatial_id</th><th>x_centroid</th><th>y_centroid</th><th>x_centroid_err</th><th>y_centroid_err</th><th>x_centroid_win</th><th>y_centroid_win</th><th>x_centroid_win_err</th><th>y_centroid_win_err</th><th>x_psf</th><th>x_psf_err</th><th>y_psf</th><th>y_psf_err</th><th>ra</th><th>dec</th><th>ra_centroid</th><th>dec_centroid</th><th>ra_centroid_err</th><th>dec_centroid_err</th><th>ra_centroid_win</th><th>dec_centroid_win</th><th>ra_centroid_win_err</th><th>dec_centroid_win_err</th><th>ra_psf</th><th>dec_psf</th><th>ra_psf_err</th><th>dec_psf_err</th><th>bbox_xmin</th><th>bbox_xmax</th><th>bbox_ymin</th><th>bbox_ymax</th><th>segment_area</th><th>semimajor</th><th>semiminor</th><th>fwhm</th><th>ellipticity</th><th>orientation_pix</th><th>orientation_sky</th><th>cxx</th><th>cxy</th><th>cyy</th><th>kron_radius</th><th>nn_label</th><th>nn_distance</th><th>det_template</th><th>det_significance</th><th>sharpness</th><th>roundness1</th><th>is_extended</th><th>fluxfrac_radius_50</th><th>aper_bkg_flux</th><th>aper_bkg_flux_err</th><th>aper01_flux</th><th>aper01_flux_err</th><th>aper02_flux</th><th>aper02_flux_err</th><th>aper04_flux</th><th>aper04_flux_err</th><th>aper08_flux</th><th>aper08_flux_err</th><th>aper16_flux</th><th>aper16_flux_err</th><th>psf_flux</th><th>psf_flux_err</th><th>segment_flux</th><th>segment_flux_err</th><th>kron_flux</th><th>kron_flux_err</th><th>kron_nomask_flux</th><th>kron_nomask_flux_err</th><th>kron_abmag</th><th>kron_abmag_err</th><th>warning_flags</th><th>image_flags</th><th>image_flags2</th><th>psf_flags</th><th>psf_gof</th><th>psf_cfit</th><th>dust_ebv</th></tr></thead>
 <thead><tr><th></th><th></th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th></th><th></th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th></th><th></th><th>arcsec2</th><th>arcsec</th><th>arcsec</th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>1 / arcsec2</th><th>1 / arcsec2</th><th>1 / arcsec2</th><th>arcsec</th><th></th><th>arcsec</th><th></th><th></th><th></th><th></th><th></th><th>arcsec</th><th>nJy / arcsec2</th><th>nJy / arcsec2</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>mag(AB)</th><th>mag(AB)</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>int32</th><th>int64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int32</th><th>float32</th><th>uint8</th><th>float32</th><th>float32</th><th>float32</th><th>bool</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
@@ -1108,7 +1109,7 @@ max         1.537942
 <hr class="docutils" />
 <section id="opening-openuniverse-simulated-data">
 <h2>Opening OpenUniverse Simulated Data<a class="headerlink" href="#opening-openuniverse-simulated-data" title="Link to this heading">#</a></h2>
-<p>The OpenUniverse data are hosted in its own S3 bucket (see the <a class="reference external" href="https://registry.opendata.aws/openuniverse2024/">OpenUniverse AWS Open Data</a> website for more information). Additionally, IPAC has created two <a class="reference external" href="https://irsa.ipac.caltech.edu/docs/notebooks/">OpenUniverse notebooks</a> showcasing how to interact with the original data and catalog files. In this notebook, we focus on how to access the files.</p>
+<p>The OpenUniverse data are hosted in their own S3 bucket (see the <a class="reference external" href="https://registry.opendata.aws/openuniverse2024/">OpenUniverse AWS Open Data</a> website for more information). Additionally, IPAC has created two <a class="reference external" href="https://irsa.ipac.caltech.edu/docs/notebooks/">OpenUniverse notebooks</a> showcasing how to interact with the original data and catalog files. In this notebook, we focus on how to access the files.</p>
 <p>The simulations are natively saved as FITS files and are divided by survey (the Wide Area Survey (WAS) or the Time Domain Survey (TDS)), optical element, and HEALPix cell (<a class="reference external" href="https://healpix.sourceforge.io">HEALPix</a> is a commonly used way to uniformly discretize the area of a sphere). Please see <a class="reference internal" href="#../../../markdown/simulated-data.md"><span class="xref myst">Simulated Data Products</span></a> for more information about specific OpenUniverse data products.</p>
 <p>Below we provide an example of streaming a simulated “calibrated” image FITS file from an S3 bucket. Unlike the MAST products above, which we accessed with <code class="docutils literal notranslate"><span class="pre">MastMissions</span></code>, these files are accessed directly from their S3 URIs. We pass anonymous credentials (the data are public) to <code class="docutils literal notranslate"><span class="pre">fits.open</span></code> through <code class="docutils literal notranslate"><span class="pre">fsspec_kwargs</span></code>, which allows it to create the file system for us. This shorthand is convenient when the URI is explicitly provided, but it does not allow exploration of the S3 directory structure. To browse the directory structure, initialize an <code class="docutils literal notranslate"><span class="pre">s3fs.S3FileSystem</span></code> separately.</p>
 <div class="cell docutils container">
@@ -1232,8 +1233,8 @@ No.    Name      Ver    Type      Cards   Dimensions   Format
 <section id="about-this-notebook">
 <h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>The data streaming information from this notebook largely builds on the TIKE data-access notebook by Thomas Dutkiewicz.</p>
-<p><strong>Author:</strong> W. C. Schultz, T. Desjardins, R. Diaz, S. Price  <br />
-<strong>Last Updated:</strong> 2026-12-05</p>
+<p><strong>Authors:</strong> T. Desjardins, R. Diaz, S. Price, W. C. Schultz  <br />
+<strong>Updated On:</strong> 2026-12-05</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">

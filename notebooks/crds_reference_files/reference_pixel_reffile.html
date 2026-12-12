@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -462,17 +463,17 @@
 <h1>Understanding the Roman WFI Reference Pixel Reference File<a class="headerlink" href="#understanding-the-roman-wfi-reference-pixel-reference-file" title="Link to this heading">#</a></h1>
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
 <p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>The purpose of this notebook is to understand the content and purpose of the <strong>Reference Pixel</strong> (<code class="docutils literal notranslate"><span class="pre">REFPIX</span></code>) reference file.</p>
-<p>The REFPIX file contains frequency-dependent coefficients used by the <code class="docutils literal notranslate"><span class="pre">refpix</span></code> step to correct corrects for bias drifts and other low-frequency noise using the reference pixels around the edge of the detector. It leverages the reference pixels (border reference rows/columns and amplifier 33) present in every WFI exposure.</p>
+<p>The REFPIX file contains frequency-dependent coefficients used by the <code class="docutils literal notranslate"><span class="pre">refpix</span></code> step to correct for bias drifts and other low-frequency noise using the reference pixels around the edge of the detector. It leverages the reference pixels (border reference rows/columns and amplifier 33) present in every WFI exposure.</p>
 <p>More details about this and other reference files can be found in the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/stable/roman/references_general/index.html">Reference File Information</a>.</p>
 <section id="local-run-settings">
 <h3>Local Run Settings<a class="headerlink" href="#local-run-settings" title="Link to this heading">#</a></h3>
-<p>If you want to run the notebook in your local machine, refer to the information in <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation</span></a> instructions before proceeding with the notebook. The instructions provide important information about setting up your environment and installing dependencies.</p>
+<p>If you want to run the notebook on your local machine, refer to the <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation instructions</span></a> before proceeding with the notebook. The instructions provide important information about setting up your environment and installing dependencies.</p>
 </section>
 </section>
 <section id="imports">
@@ -498,7 +499,7 @@
 </div>
 <section id="the-calibration-reference-data-system-crds">
 <h3>The Calibration Reference Data System (CRDS)<a class="headerlink" href="#the-calibration-reference-data-system-crds" title="Link to this heading">#</a></h3>
-<p>The reference files, developed and validated by STScI’s Science Operations Center, are continually updated as new WFI data become available. For more information about how CRDS works and how it assigns the most appropriate reference file for each calibration step, refer to the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference files</span></a>.</p>
+<p>The reference files, developed and validated by STScI’s Science Operations Center, are continually updated as new WFI data become available. For more information about how CRDS works and how it assigns the most appropriate reference file for each calibration step, refer to the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a>.</p>
 <p><strong>IMPORTANT NOTE:</strong> Reference files are a work in progress and will be updated several times before Roman launch. If you notice irregularities or missing information, please understand that they may be a known issue. If you have questions, please contact the <a class="reference external" href="https://romanhelp.stsci.edu">Roman Help Desk</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -513,9 +514,9 @@
 <h3>Reference Pixels<a class="headerlink" href="#reference-pixels" title="Link to this heading">#</a></h3>
 <p>The REFPIX reference file is used in the <code class="docutils literal notranslate"><span class="pre">romancal.refpix.RefPixStep()</span></code> to remove correlated 1/f noise from the raw data. The correction uses the reference pixels (4-pixel-wide border rows/columns on all four sides and the virtual 33rd amplifier) together with frequency-dependent coefficients stored in this reference file.</p>
 <p>The current reference files were derived from TVAC1 data and significantly reduce the 1/f noise (typically by a factor of ~20).</p>
-<p>For more details, see the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/latest/roman/refpix/index.html">romancal documentation</a> and the technical report on the IRRC algorithm and
-<a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-level-pipeline#ExposureLevelPipeline-refpix">Rdox documentation</a> for the reference pixel correction.</p>
-<p>Before proceeding, let’s check the environmental variables set for CRDS</p>
+<p>For more details, see the <a class="reference external" href="https://roman-pipeline.readthedocs.io/en/latest/roman/refpix/index.html">romancal documentation</a> and
+<a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/roman-wfi-data-pipelines/exposure-pipeline#ExposurePipeline-refpix">RDox documentation</a> for the reference pixel correction.</p>
+<p>Before proceeding, let’s check the environment variables set for CRDS.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CRDS server location: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'CRDS_SERVER_URL'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -530,10 +531,10 @@ CRDS context file: roman-edit
 </div>
 </div>
 </div>
-<p>If we want to change the context, we can do it by uncommenting the next cell. In this case, we choose context <code class="docutils literal notranslate"><span class="pre">roman_0061.pmap</span></code>.</p>
+<p>If we want to change the context, we can do it by uncommenting the next cell. As an example, we set the context to <code class="docutils literal notranslate"><span class="pre">roman_0104.pmap</span></code>; any other context could be used instead. You can check the available contexts, and what changed in each, in the <a class="reference external" href="https://roman-crds.stsci.edu/display_all_contexts/">CRDS context list</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># os.environ['CRDS_CONTEXT'] = 'roman_0061.pmap'</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># os.environ['CRDS_CONTEXT'] = 'roman_0104.pmap'</span>
 </pre></div>
 </div>
 </div>
@@ -541,17 +542,17 @@ CRDS context file: roman-edit
 </section>
 <section id="retrieving-reference-files">
 <h3>Retrieving Reference Files<a class="headerlink" href="#retrieving-reference-files" title="Link to this heading">#</a></h3>
-<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, these can be retrieved through the <code class="docutils literal notranslate"><span class="pre">crds</span></code> Python API.</p>
+<p>As you run the exposure pipeline, the most up-to-date reference files will be automatically selected for each step. However, if you would like to use a specific reference file, retrieve it using the <code class="docutils literal notranslate"><span class="pre">crds</span></code> Python API and feed it to the Exposure Level Pipeline; see the notebook <a class="reference internal" href="crds_reference_files.html"><span class="std std-doc">Understanding CRDS and How to Select Calibration Reference Files</span></a> for more details.</p>
 <p>For the REFPIX files, the required keywords are typically:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ROMAN.META.INSTRUMENT.NAME</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ROMAN.META.INSTRUMENT.DETECTOR</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ROMAN.META.EXPOSURE.START_TIME</span></code></p></li>
 </ul>
-<p>These keywords may be combined into a single dictionary to find and download the file using <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code></p>
+<p>These keywords may be combined into a single dictionary to find and download the file using <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We set the CRDS context to 'roman-edit' or latest context available</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We set the CRDS context to 'roman-edit' or the latest context available</span>
 <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'roman-edit'</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CRDS context file: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'CRDS_CONTEXT'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
@@ -569,114 +570,6 @@ CRDS context file: roman-edit
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS context file: roman-edit
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 33 files
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_specpsf_0003.rmap      857 bytes  (1 / 33 files) (0 / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_skycells_0003.rmap      712 bytes  (2 / 33 files) (857 / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_sflat_0003.rmap      829 bytes  (3 / 33 files) (1.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_saturation_0006.rmap    2.4 K bytes  (4 / 33 files) (2.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_relflux_0003.rmap      840 bytes  (5 / 33 files) (4.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_refpix_0005.rmap    2.3 K bytes  (6 / 33 files) (5.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_readnoise_0009.rmap    3.8 K bytes  (7 / 33 files) (8.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_photom_0007.rmap    3.4 K bytes  (8 / 33 files) (11.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-refpixstep_0003.rmap      870 bytes  (9 / 33 files) (15.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-exposurepipeline_0004.rmap    1.2 K bytes  (10 / 33 files) (16.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_optmodel_0003.rmap      902 bytes  (11 / 33 files) (17.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_matable_0004.rmap      690 bytes  (12 / 33 files) (18.2 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_mask_0006.rmap    5.5 K bytes  (13 / 33 files) (18.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_linearity_0008.rmap    2.4 K bytes  (14 / 33 files) (24.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_ipc_0003.rmap    3.3 K bytes  (15 / 33 files) (26.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_inverselinearity_0008.rmap    2.6 K bytes  (16 / 33 files) (30.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_integralnonlinearity_0002.rmap    2.8 K bytes  (17 / 33 files) (32.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_gain_0005.rmap    2.3 K bytes  (18 / 33 files) (35.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_flat_0019.rmap   93.3 K bytes  (19 / 33 files) (37.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_etc_0002.rmap    2.3 K bytes  (20 / 33 files) (131.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_epsf_0006.rmap   15.5 K bytes  (21 / 33 files) (133.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dustmap_0003.rmap      855 bytes  (22 / 33 files) (148.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_distortion_0007.rmap    8.3 K bytes  (23 / 33 files) (149.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_detectorstatus_0002.rmap      773 bytes  (24 / 33 files) (158.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_darkdecaysignal_0002.rmap      783 bytes  (25 / 33 files) (158.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dark_0013.rmap    6.0 K bytes  (26 / 33 files) (159.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_bam_0012.rmap      895 bytes  (27 / 33 files) (165.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_area_0006.rmap    6.6 K bytes  (28 / 33 files) (166.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_apcorr_0003.rmap    2.3 K bytes  (29 / 33 files) (172.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_abvegaoffset_0002.rmap    2.5 K bytes  (30 / 33 files) (175.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_absflux_0003.rmap      840 bytes  (31 / 33 files) (177.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_0102.imap    2.5 K bytes  (32 / 33 files) (178.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_0104.pmap       344 bytes  (33 / 33 files) (181.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 1 files
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/references/roman/wfi/roman_wfi_refpix_0025.asdf  440.4 M bytes  (1 / 1 files) (0 / 440.4 M bytes)
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'refpix': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_refpix_0025.asdf'}
@@ -750,7 +643,7 @@ Some nodes not shown.
 </div>
 </div>
 </div>
-<p>The REFPIX reference file typically contains metadata and arrays of frequency-dependent coefficients (weights) used by the IRRC algorithm for the different reference signals:</p>
+<p>The REFPIX reference file typically contains metadata and arrays of frequency-dependent coefficients (weights) used by the Improved Reference Roman Correction (IRRC) algorithm for the different reference signals:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code>: Reference output (amplifier 33) correction coefficients</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code>: Left column correction coefficients</p></li>
@@ -828,7 +721,7 @@ Some nodes not shown.
 <img alt="../../_images/042bdf227d2f58b17ef4c47373e57253dec131569d3a9ce9fb9a0f1dab4ff252.png" src="../../_images/042bdf227d2f58b17ef4c47373e57253dec131569d3a9ce9fb9a0f1dab4ff252.png" />
 </div>
 </div>
-<p>Now let’s plot a fast visualization example of the REFPIX coefficients</p>
+<p>Now let’s plot a quick visualization example of the REFPIX coefficients.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
@@ -869,7 +762,7 @@ Some nodes not shown.
 <img alt="../../_images/d758045869bc67d0375c272614113b91f6ec0092f659a01b9074f6d60032645d.png" src="../../_images/d758045869bc67d0375c272614113b91f6ec0092f659a01b9074f6d60032645d.png" />
 </div>
 </div>
-<p>We can also plot the full set of coefficient arrays (note generating this plot will take some time)</p>
+<p>We can also plot the full set of coefficient arrays (note that generating this plot will take some time).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># plt.figure(figsize=(10, 6))</span>
@@ -920,16 +813,16 @@ Some nodes not shown.
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "astro_cut"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "astro_cut",
+            name: "romannexus-2026.3",
             path: "./notebooks/crds_reference_files"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'astro_cut'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               

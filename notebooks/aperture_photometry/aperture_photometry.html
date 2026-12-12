@@ -193,7 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data_visualization/jdaviz_data_visualization.html">Visualizing Data in Roman ASDF Files with <code class="docutils literal notranslate"><span class="pre">jdaviz</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html">Calibrating WFI Exposures with RomanCal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../footprint_visualization/footprint_visualization.html">Visualization of Roman APT Products</a></li>
 
 
 <li class="toctree-l1"><a class="reference internal" href="../grism_spectral_extraction/grism_spectral_extraction.html">Roman Spectroscopy: Grism Spectral Extraction</a></li>
@@ -210,6 +210,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../synphot/synphot.html">Roman WFI Synthetic Photometry with synphot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../target_visibility_tool/roman_target_visibility_tool.html">Roman Target Visibility Tool (RTVT)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../time_domain_analysis/time_domain_analysis.html">Time Domain Analysis: Photometry of Simulated Transients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_domain_simulations/time_domain_simulations.html">Time Domain Analysis: Simulations of Transients with Roman I-Sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../working_with_asdf/working_with_asdf.html">How to Open Roman Data Files (ASDF)</a></li>
 </ul>
 
@@ -445,13 +446,19 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tutorial-data">Tutorial Data</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#image-data">Image Data</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#source-catalog">Source Catalog</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-isolated-stars">Selecting Isolated Stars</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forced-aperture-photometry">Forced Aperture Photometry</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correcting-for-pixel-area">Correcting for Pixel Area</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#background-subtraction-options">Background Subtraction Options</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-apertures">Create Apertures</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#source-visualization">Source Visualization</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aperture-photometry-with-photutils">Aperture Photometry with Photutils</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-to-ab-magnitudes">Converting to AB Magnitudes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uncertainty-propagation">Uncertainty Propagation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#encircled-energy-correction">Encircled Energy Correction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-with-romancal">Comparison with RomanCal</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
@@ -472,26 +479,26 @@
 <hr class="docutils" />
 <section id="kernel-information-and-read-only-status">
 <h2>Kernel Information and Read-Only Status<a class="headerlink" href="#kernel-information-and-read-only-status" title="Link to this heading">#</a></h2>
-<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example “Roman Research Nexus 2026.2”.</p>
+<p>To run this notebook, please select “Roman Research Nexus {VERSION}” kernel at the top right of your window. For example, “Roman Research Nexus 2026.3”.</p>
 <p>This notebook is read-only. You can run cells and make edits, but you must save changes to a different location. We recommend saving the notebook within your home directory, or to a new folder within your home (e.g. <span style="font-variant:small-caps;">file &gt; save notebook as &gt; my-nbs/nb.ipynb</span>). Note that a directory must exist before you attempt to add a notebook to it.</p>
 </section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
-<p>This notebook explains how to perform <strong>forced aperture photometry</strong> (also known as <em>forced photometry</em> or <em>aperture photometry</em>) on Roman WFI images. Aperture photometry is useful for measuring the integrated fluxes for a set of specified source positions and aperture sizes. This technique is often valuable for extracting fluxes of known sources when it is impractical to fit for their positions and light distributions, or when simplicity and speed are high priorities. For example, aperture photometry can be used for:</p>
+<p>This notebook explains how to perform <strong>forced aperture photometry</strong> (also known as <em>forced photometry</em>) on Roman WFI images. Aperture photometry is useful for measuring the integrated fluxes for a set of specified source positions and aperture sizes. This technique is often valuable for extracting fluxes of known sources when it is impractical to fit for their positions and light distributions, or when simplicity and speed are high priorities. For example, aperture photometry can be used for:</p>
 <ul class="simple">
 <li><p><strong>Faint sources.</strong> If a source is too faint, then it can be difficult to fit for the source centroid, light profile, and flux.</p></li>
-<li><p><strong>Sources detected at other wavelengths.</strong> If a source is detected in a given bandpass, and the source size is expected to be the same across wavelengths, then it can be useful to define one aperture and measure the source fluxes across multiple filters.</p></li>
+<li><p><strong>Sources detected at other wavelengths.</strong> If a source is detected in a given bandpass, and the source size is expected to be the same across wavelengths, then it can be useful to define one aperture and measure the source fluxes across multiple filters. This is very useful, for example, if the source is bright in some filters, but undetectable in others.</p></li>
 <li><p><strong>Time-series evolution of sources.</strong> If a source brightness is decreasing over time, then we can use earlier observations obtained when the source was bright to specify an aperture and extract the flux in a time series.</p></li>
 </ul>
 <p>Here, we cover a simple example using the <code class="docutils literal notranslate"><span class="pre">photutils</span></code> package to extract fluxes from a catalog of known sources.</p>
-<p>Please note that the WFI calibration is currently measured from ground test data, and changes are expected after launch.</p>
+<p>Please note that photometry can be very complex and the choices made in the analysis directly influence the results. We have made choices in this tutorial that mimic what the Roman WFI science data pipeline RomanCal does for aperture photometry, though there are some differences. We will explain our choices and their impacts throughout the tutorial; however, depending upon your analysis goals and the astronomical scene you are analyzing, other analysis choices may be more appropriate and such a discussion is beyond the scope of this tutorial.</p>
 </section>
 <section id="reference-data">
 <h2>Reference Data<a class="headerlink" href="#reference-data" title="Link to this heading">#</a></h2>
-<p>The cell below will check to ensure ancillary reference files for <code class="docutils literal notranslate"><span class="pre">stpsf</span></code> package are installed. If not, it will download the ancillary reference files and install them under your home directory (i.e., <code class="docutils literal notranslate"><span class="pre">${HOME}/refdata/</span></code>).</p>
+<p>The cell below will check to ensure ancillary reference files for the <code class="docutils literal notranslate"><span class="pre">stpsf</span></code> package are installed. If not, it will download the ancillary reference files and install them under your home directory (i.e., <code class="docutils literal notranslate"><span class="pre">${HOME}/refdata/</span></code>).</p>
 <section id="local-run-settings">
 <h3>Local Run Settings<a class="headerlink" href="#local-run-settings" title="Link to this heading">#</a></h3>
-<p>If you want to run the notebook in your local machine, refer to the information in <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation</span></a> instructions before proceeding with the notebook. The instructions provide inportant information about setting up your environment, installing dependnecies, and adding to your working directory scripts to help with the reference data installation.</p>
+<p>If you want to run the notebook on your local machine, refer to the <a class="reference internal" href="../../markdown/local-run.html"><span class="std std-doc">local installation instructions</span></a> before proceeding with the notebook. The instructions provide important information about setting up your environment, installing dependencies, and adding to your working directory scripts to help with the reference data installation.</p>
 <p>Depending on which (if any) reference data are missing, this cell may take several minutes to execute.</p>
 </section>
 <section id="on-the-roman-research-nexus">
@@ -530,34 +537,37 @@ Reference data paths set to:
 </section>
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
-<p>We are using standard libraries from the Numpy and Astropy stack.</p>
+<p>We are using standard libraries from the NumPy and Astropy stack.</p>
 <ul class="simple">
-<li><p><em>astropy</em></p></li>
-<li><p><em>numpy</em></p></li>
-<li><p><em>copy</em></p></li>
-<li><p><em>matplotlib</em></p></li>
+<li><p><em>astropy</em> for reading catalogs (<code class="docutils literal notranslate"><span class="pre">Table</span></code>), units, and sigma-clipped statistics</p></li>
+<li><p><em>numpy</em> for array manipulation</p></li>
+<li><p><em>matplotlib</em> for plotting images</p></li>
 <li><p><em>photutils</em> is an Astropy-affiliated package for photometry</p></li>
 <li><p><em>roman_datamodels</em> opens and validates WFI data files</p></li>
 <li><p><em>crds</em> for access to calibration reference files</p></li>
 <li><p><em>os</em> for checking if files exist</p></li>
 <li><p><em>stpsf</em> for retrieving the encircled energy profile of stars</p></li>
+<li><p><em>scipy</em> for finding neighboring sources</p></li>
+<li><p><em>astroquery</em> for accessing Roman data from MAST</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">astropy.units</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">u</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">SigmaClip</span><span class="p">,</span> <span class="n">sigma_clipped_stats</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">crds</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">photutils.aperture</span><span class="w"> </span><span class="kn">import</span> <span class="n">CircularAperture</span><span class="p">,</span> <span class="n">CircularAnnulus</span><span class="p">,</span>  <span class="n">ApertureStats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">photutils.aperture</span><span class="w"> </span><span class="kn">import</span> <span class="n">CircularAperture</span><span class="p">,</span> <span class="n">CircularAnnulus</span><span class="p">,</span> <span class="n">ApertureStats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">photutils.background</span><span class="w"> </span><span class="kn">import</span> <span class="n">Background2D</span><span class="p">,</span> <span class="n">MedianBackground</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">roman_datamodels</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rdm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">cKDTree</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">stpsf</span>
 
 <span class="c1"># Import the MAST missions module from astroquery for accessing mission data</span>
-<span class="c1"># from astroquery.mast import MastMissions</span>
-<span class="c1"># import copy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.mast</span><span class="w"> </span><span class="kn">import</span> <span class="n">MastMissions</span>
 </pre></div>
 </div>
 </div>
@@ -568,77 +578,43 @@ Reference data paths set to:
 <h2>Tutorial Data<a class="headerlink" href="#tutorial-data" title="Link to this heading">#</a></h2>
 <section id="image-data">
 <h3>Image Data<a class="headerlink" href="#image-data" title="Link to this heading">#</a></h3>
-<p>In this tutorial, we use a Level 2 (L2; calibrated rate image) WFI data file that is the result of RomanCal processing of a Level 1 (L1; uncalibrated ramp cube). If you have already worked through the tutorial “Calibrating WFI Exposures with RomanCal,” then you may already have these files saved locally. If not, then these files can be streamed from MAST directly into memory. For more information on how to access these data, see the <a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a> tutorial.</p>
-<p>As a reminder, the file we are using is a L2 file meaning that the data were processed to flag and/or correct for detector-level effects (e.g., saturation, classic non-linearity, etc.), and that the ramp was fitted into a count rate image in units of Data Numbers (DN) per second.</p>
-<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
+<p>In this tutorial, we use a Level 2 (L2; calibrated rate image) WFI data file that is the result of RomanCal processing of a Level 1 (L1; uncalibrated ramp cube). If you have already worked through the tutorial <a class="reference internal" href="../exposure_pipeline/exposure_pipeline.html"><span class="std std-doc">Calibrating WFI Exposures with RomanCal</span></a>, then you may already have these files saved locally. If not, then these files can be streamed from MAST directly into memory. For more information on how to access these data, see the <a class="reference internal" href="../data_discovery_and_access/data_discovery_and_access.html"><span class="std std-doc">Data Discovery and Access</span></a> tutorial.</p>
+<p>The tutorial image contains a fairly crowded star field with tens of thousands of sources visible on a single WFI detector. This can be a challenging field for aperture photometry. For the most crowded fields, or in situations where you know there are overlapping sources, other techniques, such as point spread function (PSF) fitting are more appropriate; however, we will focus only on aperture photometry in this tutorial.</p>
+<p>As a reminder, the file we are using is an L2 file, meaning that the data were processed to flag and/or correct for detector-level effects (e.g., saturation, classic nonlinearity, etc.), and that the ramp was fit to produce a count rate image in units of Data Numbers (DN) per second.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># import os</span>
-<span class="c1"># from dotenv import load_dotenv</span>
-<span class="c1">#</span>
-<span class="c1"># In the case you need a tonken set token to True</span>
-<span class="c1"># from astroquery.mast import MastMissions</span>
-
-<span class="c1"># token = True</span>
-<span class="c1"># if token:</span>
-<span class="c1">#     #We can now load that token and </span>
-<span class="c1">#     _ = load_dotenv(dotenv_path="./myvar")</span>
-
-<span class="c1"># Create MastMissions object and assign mission to 'roman'</span>
-<span class="c1"># missions = MastMissions(mission='roman')</span>
-
-<span class="c1"># if token:</span>
-<span class="c1">#     # Login to search and retrieve Roman data</span>
-<span class="c1">#     token = os.getenv("MAST_API_TOKEN")</span>
-<span class="c1">#    missions.login(token=token)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">missions</span> <span class="o">=</span> <span class="n">MastMissions</span><span class="p">(</span><span class="n">mission</span><span class="o">=</span><span class="s1">'roman'</span><span class="p">)</span>
+               
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Mission: </span><span class="si">{</span><span class="n">missions</span><span class="o">.</span><span class="n">mission</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Service: </span><span class="si">{</span><span class="n">missions</span><span class="o">.</span><span class="n">service</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mission: roman
+Service: search
 </pre></div>
 </div>
 </div>
 </div>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<p>For this exercise we choose a single in-flight exposure from the touchstone field in the Large Magellanic Cloud taken during commissioning.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># l2_file='r0xxxx01001001002005_0003_wfi04_f062_cal.asdf'</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dataset from PID 1006</span>
+<span class="n">l2_file</span> <span class="o">=</span> <span class="s1">'r0100601001001003001_0001_wfi02_f106_cal.asdf'</span>
 
-<span class="c1"># if not os.path.exists(l2_file):</span>
-<span class="c1">#     af = missions.get_product(l2_file)</span>
-<span class="c1">#     dm = rdm.open(af).copy()</span>
-
-<span class="c1"># image = dm.data</span>
-<span class="c1"># err = dm.err</span>
-<span class="c1"># dq = np.bool(dm.dq)</span>
-<span class="c1"># meta = dm.meta</span>
-<span class="c1"># wcs = dm.meta.wcs</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># dm.info(max_rows=50)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Stream the files from the S3 bucket if they are not in local storage</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">s3fs</span>
-<span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">'Fund the data in disk'</span><span class="p">)</span>
-    <span class="n">f</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">l2_file</span><span class="p">):</span>
+    <span class="n">af</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">get_product</span><span class="p">(</span><span class="n">l2_file</span><span class="p">)</span>
+    <span class="n">dm</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">af</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">fs</span> <span class="o">=</span> <span class="n">s3fs</span><span class="o">.</span><span class="n">S3FileSystem</span><span class="p">(</span><span class="n">anon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">asdf_dir_uri</span> <span class="o">=</span> <span class="s2">"s3://stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/"</span>
-    <span class="n">asdf_file_uri</span> <span class="o">=</span> <span class="n">asdf_dir_uri</span> <span class="o">+</span> <span class="s1">'r0003201001001001004_0001_wfi01_f106_cal.asdf'</span>
-    <span class="n">f</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">fs</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">asdf_file_uri</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">))</span>
+    <span class="n">dm</span> <span class="o">=</span> <span class="n">rdm</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">l2_file</span><span class="p">)</span>
 
-<span class="n">image</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">data</span>
-<span class="n">err</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">err</span>
-<span class="n">dq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bool</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">dq</span><span class="p">)</span>
-<span class="n">meta</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">meta</span>
-<span class="n">wcs</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">wcs</span>
+<span class="c1"># Make simple aliases for different parts of the L2 file</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">data</span>
+<span class="n">err</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">err</span>
+<span class="n">dq</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">dq</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>  <span class="c1"># non-zero = True</span>
+<span class="n">meta</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">meta</span>
+<span class="n">wcs</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">wcs</span>
 </pre></div>
 </div>
 </div>
@@ -646,44 +622,21 @@ Reference data paths set to:
 </section>
 <section id="source-catalog">
 <h3>Source Catalog<a class="headerlink" href="#source-catalog" title="Link to this heading">#</a></h3>
-<p>We also need access to a source catalog derived from this dataset.</p>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
+<p>We also need access to a source catalog derived from this dataset. This is the catalog produced by the pipeline for this exposure, which we stream from MAST. If the file is already present in your local storage, we will use that instead.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># parquet_file='r0XXXX01001001002005_0003_wfi04_f062_cat.parquet'</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Stream the files from the S3 bucket if they are not in local storage</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parquet_file</span> <span class="o">=</span> <span class="n">l2_file</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_cal.asdf'</span><span class="p">,</span> <span class="s1">'_cat.parquet'</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s1">'full_catalog.ecsv'</span><span class="p">):</span>
-    <span class="n">cat</span> <span class="o">=</span> <span class="n">Table</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'full_catalog.ecsv'</span><span class="p">)</span>
+<span class="c1"># Stream the parquet file from MAST if it doesn't exist locally and read it into a table</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">parquet_file</span><span class="p">):</span>
+    <span class="n">cat</span> <span class="o">=</span> <span class="n">missions</span><span class="o">.</span><span class="n">get_product</span><span class="p">(</span><span class="n">parquet_file</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">fs</span> <span class="o">=</span> <span class="n">s3fs</span><span class="o">.</span><span class="n">S3FileSystem</span><span class="p">(</span><span class="n">anon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">asdf_dir_uri</span> <span class="o">=</span> <span class="s2">"s3://stpubdata/roman/nexus/soc_simulations/tutorial_data/roman-2026.2/"</span>
-    <span class="n">asdf_file_uri</span> <span class="o">=</span> <span class="n">asdf_dir_uri</span> <span class="o">+</span> <span class="s1">'full_catalog.ecsv'</span>
-    <span class="n">cat</span> <span class="o">=</span> <span class="n">Table</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">fs</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">asdf_file_uri</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'ascii.ecsv'</span><span class="p">)</span>
+    <span class="n">cat</span> <span class="o">=</span> <span class="n">Table</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">parquet_file</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download the parquet file if it doesn't exist locally and read it into a table</span>
-<span class="c1"># if not os.path.exists(parquet_file):</span>
-<span class="c1">#    status, msg, url = missions.download_file(parquet_file, local_path=parquet_file)</span>
-
-<span class="c1"># Now read the parquet file into a table</span>
-<span class="c1"># cat = Table.read(parquet_file)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>Here the first five rows and all columns of the catalog:</p>
+<p>Here are the first five rows and all columns of the catalog:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
@@ -692,102 +645,97 @@ Reference data paths set to:
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table125299522018128" class="table-striped table-bordered table-condensed">
-<thead><tr><th>ra</th><th>dec</th><th>type</th><th>n</th><th>half_light_radius</th><th>pa</th><th>ba</th><th>F062</th><th>F087</th><th>F106</th><th>F129</th><th>F146</th><th>F158</th><th>F184</th><th>F213</th></tr></thead>
-<thead><tr><th>float64</th><th>float64</th><th>str3</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>271.86797231182135</td><td>-0.10060992664038153</td><td>SER</td><td>3.064821092346019</td><td>0.22179590165615082</td><td>328.8581237792969</td><td>0.6489765644073486</td><td>4.62805687106993e-08</td><td>1.1826716495022538e-08</td><td>1.9471634971068852e-08</td><td>3.299811979218248e-09</td><td>3.051070152082502e-08</td><td>6.060460133738843e-09</td><td>7.480496577727536e-08</td><td>8.626697933777905e-08</td></tr>
-<tr><td>270.4161305830895</td><td>-0.37283942030466505</td><td>SER</td><td>2.5419602400859977</td><td>0.3625498414039612</td><td>138.93472290039062</td><td>0.6627748608589172</td><td>2.158348522129927e-08</td><td>1.488693257556406e-08</td><td>7.240752442072562e-09</td><td>8.929413652936091e-09</td><td>2.792325126677042e-08</td><td>5.2164409680699464e-08</td><td>5.958277871087603e-09</td><td>1.0692545515667007e-08</td></tr>
-<tr><td>270.56658828524866</td><td>0.46410059029533407</td><td>SER</td><td>2.659218232044962</td><td>0.2777780592441559</td><td>187.53790283203125</td><td>0.9456375241279602</td><td>2.474494351645262e-07</td><td>1.7863710510823694e-08</td><td>6.3534995042857645e-09</td><td>1.0875492506556839e-08</td><td>5.335698105568554e-08</td><td>1.0764163782539526e-08</td><td>1.128531490479645e-08</td><td>4.1413489526576086e-08</td></tr>
-<tr><td>271.4397696606312</td><td>0.07672348452285427</td><td>SER</td><td>1.576983039236253</td><td>1.3547520637512207</td><td>77.55632781982422</td><td>0.5476042032241821</td><td>1.5251904628144075e-08</td><td>7.4091137669540785e-09</td><td>6.188007262153405e-08</td><td>2.5844295592492017e-08</td><td>2.2233322738429706e-08</td><td>1.7721962564110072e-08</td><td>2.9496657560912354e-08</td><td>2.7914321965027966e-09</td></tr>
-<tr><td>270.3872787138648</td><td>-0.902312215150426</td><td>SER</td><td>3.987882824874642</td><td>2.4688353538513184</td><td>167.9614715576172</td><td>0.8177796006202698</td><td>1.1970143987127813e-06</td><td>4.969771794094413e-07</td><td>2.729062998696463e-06</td><td>4.431883269262471e-07</td><td>1.0845534461623174e-06</td><td>1.8597178268464631e-06</td><td>1.0823684988281457e-06</td><td>1.2809421150450362e-06</td></tr>
+<table id="table125616119913680" class="table-striped table-bordered table-condensed">
+<thead><tr><th>label</th><th>flagged_spatial_id</th><th>x_centroid</th><th>y_centroid</th><th>x_centroid_err</th><th>y_centroid_err</th><th>x_centroid_win</th><th>y_centroid_win</th><th>x_centroid_win_err</th><th>y_centroid_win_err</th><th>x_psf</th><th>x_psf_err</th><th>y_psf</th><th>y_psf_err</th><th>ra</th><th>dec</th><th>ra_centroid</th><th>dec_centroid</th><th>ra_centroid_err</th><th>dec_centroid_err</th><th>ra_centroid_win</th><th>dec_centroid_win</th><th>ra_centroid_win_err</th><th>dec_centroid_win_err</th><th>ra_psf</th><th>dec_psf</th><th>ra_psf_err</th><th>dec_psf_err</th><th>bbox_xmin</th><th>bbox_xmax</th><th>bbox_ymin</th><th>bbox_ymax</th><th>segment_area</th><th>semimajor</th><th>semiminor</th><th>fwhm</th><th>ellipticity</th><th>orientation_pix</th><th>orientation_sky</th><th>cxx</th><th>cxy</th><th>cyy</th><th>kron_radius</th><th>nn_label</th><th>nn_distance</th><th>det_template</th><th>det_significance</th><th>sharpness</th><th>roundness1</th><th>is_extended</th><th>fluxfrac_radius_50</th><th>aper_bkg_flux</th><th>aper_bkg_flux_err</th><th>aper01_flux</th><th>aper01_flux_err</th><th>aper02_flux</th><th>aper02_flux_err</th><th>aper04_flux</th><th>aper04_flux_err</th><th>aper08_flux</th><th>aper08_flux_err</th><th>aper16_flux</th><th>aper16_flux_err</th><th>psf_flux</th><th>psf_flux_err</th><th>segment_flux</th><th>segment_flux_err</th><th>kron_flux</th><th>kron_flux_err</th><th>kron_nomask_flux</th><th>kron_nomask_flux_err</th><th>kron_abmag</th><th>kron_abmag_err</th><th>warning_flags</th><th>image_flags</th><th>image_flags2</th><th>psf_flags</th><th>psf_gof</th><th>psf_cfit</th><th>dust_ebv</th></tr></thead>
+<thead><tr><th></th><th></th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th></th><th></th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th>arcsec</th><th>arcsec</th><th></th><th></th><th></th><th></th><th>arcsec2</th><th>arcsec</th><th>arcsec</th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>1 / arcsec2</th><th>1 / arcsec2</th><th>1 / arcsec2</th><th>arcsec</th><th></th><th>arcsec</th><th></th><th></th><th></th><th></th><th></th><th>arcsec</th><th>nJy / arcsec2</th><th>nJy / arcsec2</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>nJy</th><th>mag(AB)</th><th>mag(AB)</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
+<thead><tr><th>int32</th><th>int64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>float64</th><th>float64</th><th>float32</th><th>float32</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int32</th><th>float32</th><th>uint8</th><th>float32</th><th>float32</th><th>float32</th><th>bool</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
+<tr><td>1</td><td>0</td><td>27.980057</td><td>1815.8145</td><td>0.0020173304</td><td>0.0020170922</td><td>27.911474</td><td>1815.9078</td><td>0.0040739183</td><td>0.004060071</td><td>nan</td><td>nan</td><td>nan</td><td>nan</td><td>79.97208052706615</td><td>-69.45931561761374</td><td>79.97208052706615</td><td>-69.45931561761374</td><td>0.0002136505</td><td>0.00022026642</td><td>79.9720890559911</td><td>-69.45931731993966</td><td>0.00043220283</td><td>0.0004427199</td><td>nan</td><td>nan</td><td>nan</td><td>nan</td><td>0</td><td>59</td><td>1786</td><td>1847</td><td>31.544762</td><td>0.8633326</td><td>0.8440018</td><td>2.0103614</td><td>0.02239094</td><td>76.818306</td><td>9.964274</td><td>1.4005933</td><td>-0.027603883</td><td>1.3448963</td><td>0.15054609</td><td>8341</td><td>2.3354397</td><td>1</td><td>99.39355</td><td>nan</td><td>nan</td><td>True</td><td>0.85912776</td><td>76428.44</td><td>5701.907</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>541309.4</td><td>1382.9948</td><td>1.805586e+07</td><td>13143.979</td><td>3.345478e+07</td><td>14455.564</td><td>nan</td><td>nan</td><td>3.998886e+07</td><td>14886.008</td><td>3.9650924e+07</td><td>14864.535</td><td>3.9730092e+07</td><td>14868.508</td><td>12.404367</td><td>0.00040698054</td><td>1</td><td>1073745926</td><td>0</td><td>1681</td><td>nan</td><td>nan</td><td>1.1025726</td></tr>
+<tr><td>2</td><td>0</td><td>2966.641</td><td>310.08115</td><td>0.0016680298</td><td>0.0017725118</td><td>2966.6638</td><td>310.05435</td><td>0.0026582323</td><td>0.0022166406</td><td>2966.6233</td><td>0.0012022922</td><td>310.04468</td><td>0.0014294598</td><td>79.81540141075645</td><td>-69.37677492419151</td><td>79.81540141075645</td><td>-69.37677492419151</td><td>0.00018490385</td><td>0.00018272844</td><td>79.8153989742511</td><td>-69.37677434782738</td><td>0.00023332062</td><td>0.0002889263</td><td>79.81539861609211</td><td>-69.37677560398448</td><td>0.0001492726</td><td>0.00013164869</td><td>2958</td><td>2976</td><td>293</td><td>324</td><td>4.5575714</td><td>0.2457168</td><td>0.21248698</td><td>0.5409106</td><td>0.13523625</td><td>82.44877</td><td>69.40214</td><td>22.05159</td><td>-1.4552469</td><td>16.659126</td><td>0.14962645</td><td>4220</td><td>1.0077842</td><td>0</td><td>96.18038</td><td>0.8715391</td><td>-0.31534916</td><td>False</td><td>0.11438113</td><td>1279.2166</td><td>178.76224</td><td>1.7953982e+06</td><td>4689.3345</td><td>3.1949862e+06</td><td>6769.2188</td><td>3.8118562e+06</td><td>7180.339</td><td>4.144801e+06</td><td>7219.49</td><td>4.35249e+06</td><td>7255.3354</td><td>4.30011e+06</td><td>7708.788</td><td>4.307809e+06</td><td>7241.9746</td><td>4.1431765e+06</td><td>7219.1543</td><td>4.143788e+06</td><td>7219.16</td><td>14.8566675</td><td>0.0018901004</td><td>0</td><td>1073745926</td><td>0</td><td>0</td><td>52.613373</td><td>-0.015850386</td><td>1.3947409</td></tr>
+<tr><td>3</td><td>0</td><td>3276.201</td><td>2249.8162</td><td>0.0020110388</td><td>0.0021738643</td><td>3276.1833</td><td>2249.7332</td><td>0.0021130415</td><td>0.002326563</td><td>3276.25</td><td>0.0013673588</td><td>2249.6587</td><td>0.0011960218</td><td>79.97161544636494</td><td>-69.35967292178438</td><td>79.97161544636494</td><td>-69.35967292178438</td><td>0.00022952908</td><td>0.00022057346</td><td>79.97160878028951</td><td>-69.35967378965923</td><td>0.00024604198</td><td>0.00023132669</td><td>79.97160189952565</td><td>-69.35967208460643</td><td>0.00012682269</td><td>0.00014936186</td><td>3268</td><td>3284</td><td>2241</td><td>2259</td><td>2.8710463</td><td>0.20236799</td><td>0.18704788</td><td>0.45885685</td><td>0.0757042</td><td>-87.462265</td><td>79.339584</td><td>28.573956</td><td>0.36835977</td><td>24.426516</td><td>0.15063375</td><td>54377</td><td>1.2173918</td><td>0</td><td>96.13057</td><td>0.8417869</td><td>-0.02540078</td><td>False</td><td>0.11605753</td><td>409.6311</td><td>196.5566</td><td>588676.6</td><td>1381.571</td><td>1.1010742e+06</td><td>2080.359</td><td>1.2978086e+06</td><td>2259.619</td><td>1.4107475e+06</td><td>2304.9233</td><td>1.4848408e+06</td><td>2362.6074</td><td>1.4576009e+06</td><td>2584.0344</td><td>1.4400892e+06</td><td>2320.605</td><td>1.3863846e+06</td><td>2293.7607</td><td>1.3863846e+06</td><td>2293.7607</td><td>16.045292</td><td>0.0017948722</td><td>0</td><td>4102</td><td>0</td><td>0</td><td>39.39313</td><td>-0.008618821</td><td>0.88625175</td></tr>
+<tr><td>4</td><td>0</td><td>1251.2982</td><td>919.1989</td><td>0.0023036657</td><td>0.0028749243</td><td>1251.4689</td><td>919.7716</td><td>0.004034053</td><td>0.0051213526</td><td>1250.1283</td><td>0.01623179</td><td>918.7264</td><td>0.010797413</td><td>79.88415374567417</td><td>-69.42597314440125</td><td>79.88415374567417</td><td>-69.42597314440125</td><td>0.0003029012</td><td>0.00025091518</td><td>79.88419902254054</td><td>-69.42596577146121</td><td>0.00053689274</td><td>0.0004427505</td><td>79.88412784006454</td><td>-69.4260102011828</td><td>0.001148188</td><td>0.0017651889</td><td>1222</td><td>1274</td><td>892</td><td>946</td><td>22.001223</td><td>0.9021632</td><td>0.7337428</td><td>1.936313</td><td>0.1866851</td><td>-86.62288</td><td>85.76632</td><td>1.8552476</td><td>0.07395079</td><td>1.2308365</td><td>0.15006074</td><td>38</td><td>1.1377771</td><td>1</td><td>95.69605</td><td>nan</td><td>nan</td><td>True</td><td>0.8360593</td><td>54568.957</td><td>2204.562</td><td>0.0</td><td>0.0</td><td>6715.459</td><td>61.625263</td><td>1.313728e+06</td><td>3443.5325</td><td>8.99097e+06</td><td>7504.1294</td><td>1.6076532e+07</td><td>8408.748</td><td>3.2703918e+06</td><td>99613.16</td><td>1.895293e+07</td><td>8714.56</td><td>1.9035062e+07</td><td>8719.132</td><td>2.2601522e+07</td><td>9248.232</td><td>13.201114</td><td>0.0004971556</td><td>1</td><td>1073747974</td><td>0</td><td>1</td><td>6282.1245</td><td>nan</td><td>1.3735968</td></tr>
+<tr><td>5</td><td>0</td><td>2571.5764</td><td>62.59022</td><td>0.0020548892</td><td>0.0019627996</td><td>2571.6907</td><td>62.677914</td><td>0.002164992</td><td>0.0021869505</td><td>2571.6355</td><td>0.0011051403</td><td>62.62068</td><td>0.0011241372</td><td>79.79938627898208</td><td>-69.38962074201015</td><td>79.79938627898208</td><td>-69.38962074201015</td><td>0.00020276022</td><td>0.00022654522</td><td>79.79939222413242</td><td>-69.38961696512317</td><td>0.00022893894</td><td>0.0002358466</td><td>79.79938813558701</td><td>-69.38961884739409</td><td>0.00011749648</td><td>0.0001205808</td><td>2562</td><td>2581</td><td>53</td><td>71</td><td>2.737007</td><td>0.21520571</td><td>0.20016368</td><td>0.48938066</td><td>0.06989607</td><td>39.05771</td><td>20.175095</td><td>22.92884</td><td>-3.2949774</td><td>23.622276</td><td>0.14950661</td><td>657</td><td>0.7047682</td><td>0</td><td>94.41524</td><td>0.7752658</td><td>0.19242987</td><td>False</td><td>0.11326964</td><td>1866.8739</td><td>246.69174</td><td>674651.5</td><td>1407.6478</td><td>1.254863e+06</td><td>2196.9275</td><td>1.5026759e+06</td><td>2417.4424</td><td>1.6574422e+06</td><td>2474.3264</td><td>1.7720565e+06</td><td>2537.58</td><td>1.6457766e+06</td><td>2720.1753</td><td>1.6980421e+06</td><td>2493.8325</td><td>1.6369175e+06</td><td>2466.363</td><td>2.0512951e+06</td><td>2732.1455</td><td>15.864934</td><td>0.0016346327</td><td>0</td><td>4102</td><td>0</td><td>0</td><td>24.585201</td><td>-0.0022666303</td><td>1.4628614</td></tr>
 </table></div></div></div>
 </div>
-<p>We now convert (RA, Dec) to (x, y) positions on the WFI01 detector. Note that several of these positions may be NaN (Not a Number) as they fall outside the bounding box of the WCS.</p>
+<p>The catalog already contains estimates of the source positions, both as centroids and as PSF-fitted positions. Source positions are in both right ascension (RA) and declination (Dec) in units of degrees, or in X and Y in units of (zero-indexed) pixels. We will use the <code class="docutils literal notranslate"><span class="pre">x_centroid</span></code> and <code class="docutils literal notranslate"><span class="pre">y_centroid</span></code> positions for this example.</p>
+<p>It might be helpful to quantify the number of sources there are before we try to visualize them. First, let’s reject sources with warning flags from the catalog. We then divide the remaining sources into point sources (stars) and extended sources.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x_cat</span><span class="p">,</span> <span class="n">y_cat</span> <span class="o">=</span> <span class="n">wcs</span><span class="o">.</span><span class="n">invert</span><span class="p">(</span><span class="n">cat</span><span class="p">[</span><span class="s2">"ra"</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">cat</span><span class="p">[</span><span class="s2">"dec"</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
-<span class="n">cat</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span> <span class="o">=</span> <span class="n">x_cat</span>
-<span class="n">cat</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">=</span> <span class="n">y_cat</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Select the good sources with no warning flags</span>
+<span class="n">good</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="s2">"warning_flags"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="c1"># Classify the sources into stars and extended sources</span>
+<span class="n">stars</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">good</span> <span class="o">&amp;</span> <span class="p">(</span><span class="o">~</span><span class="n">cat</span><span class="p">[</span><span class="s2">"is_extended"</span><span class="p">])]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># copy to allow adding columns later</span>
+<span class="n">extended</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">good</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">cat</span><span class="p">[</span><span class="s2">"is_extended"</span><span class="p">])]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of good point sources: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">stars</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="se">\n</span><span class="s2">Number of good extended sources: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">extended</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of good point sources: 77,766
+Number of good extended sources: 53,604
 </pre></div>
 </div>
 </div>
 </div>
-<p>It might be helpful to quantify the number of sources there are before we try to visualize them! We first create a mask of sources that actually fall on the detector, and then divide the remaining sources into stars and galaxies.</p>
-<p><span style="color:orange">The following cell was included for the purpose of testing. This should be removed before release.</span></p>
+</section>
+<section id="selecting-isolated-stars">
+<h3>Selecting Isolated Stars<a class="headerlink" href="#selecting-isolated-stars" title="Link to this heading">#</a></h3>
+<p>Aperture photometry assumes that the light inside the aperture (and in the background annulus if using a local background) comes from the target source. If another source lies close by, its light contaminates the measurement. To avoid this, we select <strong>isolated stars</strong>: stars that have no other catalog source within some distance, which for this example we choose 10 pixels (approximately 1.1 arcseconds). We check against all sources on the detector (including extended sources and sources with warning flags) because any of them can contaminate a measurement. We use a k-d tree (k-dimensional tree), which is a tree structure used to organize points in multidimensional space for fast spatial searches, to efficiently find the neighbors of each star.</p>
+<p>Note that a 10-pixel separation protects the star aperture, but the local background annulus (extending to 25 pixels) can still contain neighboring sources. The sigma clipping applied to the annulus reduces, but does not eliminate, their impact.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a mask with the sources falling on the detector</span>
-<span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x_cat</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y_cat</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of sources on detector: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Build a tree from all of the sources on the detector</span>
+<span class="n">tree</span> <span class="o">=</span> <span class="n">cKDTree</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">cat</span><span class="p">[</span><span class="s1">'x_centroid'</span><span class="p">],</span> <span class="n">cat</span><span class="p">[</span><span class="s1">'y_centroid'</span><span class="p">]]))</span>
 
-<span class="c1"># Classify the sources in stars and galaxies</span>
-<span class="n">stars</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">cat</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"PSF"</span><span class="p">)]</span>
-<span class="n">galaxies</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">cat</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"SER"</span><span class="p">)]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of stars: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">stars</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">Number of galaxies: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">galaxies</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="c1"># Convert to AB magnitudes</span>
-<span class="n">stars</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">stars</span><span class="p">[</span><span class="s1">'F106'</span><span class="p">])</span>
-<span class="n">galaxies</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">galaxies</span><span class="p">[</span><span class="s1">'F106'</span><span class="p">])</span>
+<span class="c1"># Count the sources within 10 pixels of each star. Each star finds itself, so isolated stars have a count of 1.</span>
+<span class="n">isolation_radius</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># pixels</span>
+<span class="n">star_xy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">stars</span><span class="p">[</span><span class="s1">'x_centroid'</span><span class="p">],</span> <span class="n">stars</span><span class="p">[</span><span class="s1">'y_centroid'</span><span class="p">]])</span>
+<span class="n">n_within</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">tree</span><span class="o">.</span><span class="n">query_ball_point</span><span class="p">(</span><span class="n">star_xy</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="n">isolation_radius</span><span class="p">)])</span>
 
-<span class="c1"># Create an histogram to identify the number</span>
-<span class="c1"># of stars and galaxies with different AB magnitides.</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">stars</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mi">16</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Stars'</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">galaxies</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mi">16</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Galaxies'</span><span class="p">)</span>
+<span class="n">isolated</span> <span class="o">=</span> <span class="n">stars</span><span class="p">[</span><span class="n">n_within</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of isolated stars: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">isolated</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">stars</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of isolated stars: 7,527 of 77,766
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can now plot the distribution of source fluxes using a histogram. We will plot the flux from the source catalog in units of AB magnitudes for all sources, all stars, all extended sources, and the isolated stars. The series are semi-transparent with solid outlines so that they can be seen where they overlap. Here we are plotting the catalog magnitudes measured from Kron apertures, which are elliptical apertures designed to measure light based on the sizes and shapes of sources.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a histogram to identify the number of all sources, stars, extended sources,</span>
+<span class="c1"># and isolated stars with different AB magnitudes.</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">kw</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mi">16</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Filled series, drawn largest to smallest so the smaller ones stay visible</span>
+<span class="n">series</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="n">stars</span><span class="p">,</span> <span class="s1">'All stars'</span><span class="p">,</span> <span class="s1">'tab:blue'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">extended</span><span class="p">,</span> <span class="s1">'All extended sources'</span><span class="p">,</span> <span class="s1">'tab:orange'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">isolated</span><span class="p">,</span> <span class="s1">'Isolated stars'</span><span class="p">,</span> <span class="s1">'tab:green'</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">tab</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">series</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">tab</span><span class="p">[</span><span class="s1">'kron_abmag'</span><span class="p">],</span> <span class="n">histtype</span><span class="o">=</span><span class="s1">'stepfilled'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>   <span class="c1"># fill</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">tab</span><span class="p">[</span><span class="s1">'kron_abmag'</span><span class="p">],</span> <span class="n">histtype</span><span class="o">=</span><span class="s1">'step'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>  <span class="c1"># outline</span>
+
+<span class="c1"># Thick black outline for all sources on top</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">cat</span><span class="p">[</span><span class="n">good</span><span class="p">][</span><span class="s1">'kron_abmag'</span><span class="p">],</span> <span class="n">histtype</span><span class="o">=</span><span class="s1">'step'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s1">'All sources'</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$m_{\mathrm{AB, F106}}$'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Number of Sources'</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_inverted</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">5e4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'upper right'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of sources on detector: 1624
-Number of stars: 1579
-Number of galaxies: 45
-</pre></div>
-</div>
-<img alt="../../_images/167db6250a19e1836a3552a5e0a8f36e289883d415bc81c29dcff86662061e40.png" src="../../_images/167db6250a19e1836a3552a5e0a8f36e289883d415bc81c29dcff86662061e40.png" />
-</div>
-</div>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a mask with the sources falling on the detector</span>
-<span class="c1"># mask = (np.isfinite(x_cat) &amp; np.isfinite(y_cat))</span>
-<span class="c1"># print(f"Number of sources on detector: {sum(mask)}")</span>
-
-<span class="c1"># Select the good sources with no warning flags</span>
-<span class="c1"># good = mask &amp; (cat["warning_flags"] == 0)</span>
-
-<span class="c1"># Classify the sources in stars and galaxies</span>
-<span class="c1"># stars    = cat[good &amp; (~cat["is_extended"])]</span>
-<span class="c1"># galaxies = cat[good &amp; ( cat["is_extended"])]</span>
-<span class="c1"># print(f"Number of stars: {len(stars)}\nNumber of galaxies: {len(galaxies)}")</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>We can now plot the distribution of source fluxes using a histogram. We will plot the flux from the input catalog in units of AB magnitudes.</p>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a histogram to identify the number</span>
-<span class="c1"># of stars and galaxies with different AB magnitides.</span>
-<span class="c1"># fig, ax = plt.subplots()</span>
-<span class="c1"># ax.hist(stars['kron_abmag'], bins=50, range=[16, 24], log=True, label='Stars')</span>
-<span class="c1"># ax.hist(galaxies['kron_abmag'], bins=50, range=[16, 24], log=True, label='Galaxies')</span>
-
-<span class="c1"># ax.set_xlabel(r'$m_{\mathrm{AB, F106}}$')</span>
-<span class="c1"># ax.set_ylabel('Number of Sources')</span>
-<span class="c1"># ax.xaxis.set_inverted(True)</span>
-<span class="c1"># ax.legend()</span>
-
-<span class="c1"># ax.grid(alpha=0.3)</span>
-</pre></div>
-</div>
+<img alt="../../_images/be202be948aa6578cdace68f37ac43d5c57067086a757c7ef316dd5e601f9dc1.png" src="../../_images/be202be948aa6578cdace68f37ac43d5c57067086a757c7ef316dd5e601f9dc1.png" />
 </div>
 </div>
 </section>
@@ -797,8 +745,8 @@ Number of galaxies: 45
 <p>Forced aperture photometry uses predefined source positions to place apertures and measure the flux within them. We use the source catalog information provided above for this. If source positions are unavailable, you will need to perform source detection first to determine their locations (see <a class="reference internal" href="#Additional-Resources"><span class="xref myst">Additional Resources</span></a>).</p>
 <section id="correcting-for-pixel-area">
 <h3>Correcting for Pixel Area<a class="headerlink" href="#correcting-for-pixel-area" title="Link to this heading">#</a></h3>
-<p>First, we need to correct our data for geometric distortion, which causes pixels to have different areas projected on the sky. The WFI distortion is described by a 2-D polynomial, and the area of each pixel is given by the determinant of the Jacobian matrix of this polynomial. A reference file, called the Pixel Area Map (PAM), provides the area per pixel of each WFI detector normalized to the nominal pixel area. The nominal pixel area is the pixel area at the tangent point about which the distortion polynomial is defined.</p>
-<p>First, we can use the <code class="docutils literal notranslate"><span class="pre">crds</span></code> Python package to request the best pixel area map reference file that matches our observation. For this, CRDS needs to know the instrument name (WFI), detector name, and the start time of the exposure. We can pull all of this information out of the metadata of the L2 file. Note that we need to specify the start time as a string, so we use <code class="docutils literal notranslate"><span class="pre">meta.exposure.start_time.isot</span></code> to convert the <code class="docutils literal notranslate"><span class="pre">astropy.time.Time</span></code> object in the metadata to an ISOT string (i.e., it has the format YYYY-MM-DDTHH:MM:SS.SSS). You can set the argument <code class="docutils literal notranslate"><span class="pre">ignore_cache=True</span></code> below to force CRDS to update the files in our local cache. We also specify that the observatory is “roman” and that we want the “area” reference file type:</p>
+<p>First, we need to correct our data for geometric distortion, which causes pixels to have different areas projected on the sky. The WFI distortion is mostly described by a 2-D polynomial, and the area of each pixel is given by the determinant of the Jacobian matrix of this polynomial. A reference file, called the Pixel Area Map (area), provides the area per pixel of each WFI detector normalized to the nominal pixel area. The nominal pixel area is the pixel area at the tangent point about which the distortion polynomial is defined.</p>
+<p>To do this, we can use the <code class="docutils literal notranslate"><span class="pre">crds</span></code> Python package to request the best pixel area map reference file that matches our observation. For this, CRDS needs to know the instrument name (WFI), detector name, and the start time of the exposure. We can pull all of this information out of the metadata of the L2 file. Note that we need to specify the start time as a string, so we use <code class="docutils literal notranslate"><span class="pre">meta.exposure.start_time.isot</span></code> to convert the <code class="docutils literal notranslate"><span class="pre">astropy.time.Time</span></code> object in the metadata to an ISOT string (i.e., it has the format YYYY-MM-DDTHH:MM:SS.SSS). You can set the argument <code class="docutils literal notranslate"><span class="pre">ignore_cache=True</span></code> below to force CRDS to update the files in your local cache. We also specify that the observatory is “roman” and that we want the “area” reference file type:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">crds_result</span> <span class="o">=</span> <span class="n">crds</span><span class="o">.</span><span class="n">getreferences</span><span class="p">({</span><span class="s1">'ROMAN.META.INSTRUMENT.DETECTOR'</span><span class="p">:</span> <span class="n">meta</span><span class="o">.</span><span class="n">instrument</span><span class="o">.</span><span class="n">detector</span><span class="p">,</span>
@@ -811,120 +759,12 @@ Number of galaxies: 45
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 33 files
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_specpsf_0003.rmap      857 bytes  (1 / 33 files) (0 / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_skycells_0003.rmap      712 bytes  (2 / 33 files) (857 / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_sflat_0003.rmap      829 bytes  (3 / 33 files) (1.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_saturation_0006.rmap    2.4 K bytes  (4 / 33 files) (2.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_relflux_0003.rmap      840 bytes  (5 / 33 files) (4.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_refpix_0005.rmap    2.3 K bytes  (6 / 33 files) (5.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_readnoise_0009.rmap    3.8 K bytes  (7 / 33 files) (8.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_photom_0007.rmap    3.4 K bytes  (8 / 33 files) (11.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-refpixstep_0003.rmap      870 bytes  (9 / 33 files) (15.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_pars-exposurepipeline_0004.rmap    1.2 K bytes  (10 / 33 files) (16.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_optmodel_0003.rmap      902 bytes  (11 / 33 files) (17.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_matable_0004.rmap      690 bytes  (12 / 33 files) (18.2 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_mask_0006.rmap    5.5 K bytes  (13 / 33 files) (18.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_linearity_0008.rmap    2.4 K bytes  (14 / 33 files) (24.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_ipc_0003.rmap    3.3 K bytes  (15 / 33 files) (26.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_inverselinearity_0008.rmap    2.6 K bytes  (16 / 33 files) (30.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_integralnonlinearity_0002.rmap    2.8 K bytes  (17 / 33 files) (32.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_gain_0005.rmap    2.3 K bytes  (18 / 33 files) (35.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_flat_0019.rmap   93.3 K bytes  (19 / 33 files) (37.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_etc_0002.rmap    2.3 K bytes  (20 / 33 files) (131.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_epsf_0006.rmap   15.5 K bytes  (21 / 33 files) (133.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dustmap_0003.rmap      855 bytes  (22 / 33 files) (148.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_distortion_0007.rmap    8.3 K bytes  (23 / 33 files) (149.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_detectorstatus_0002.rmap      773 bytes  (24 / 33 files) (158.0 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_darkdecaysignal_0002.rmap      783 bytes  (25 / 33 files) (158.7 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_dark_0013.rmap    6.0 K bytes  (26 / 33 files) (159.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_bam_0012.rmap      895 bytes  (27 / 33 files) (165.5 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_area_0006.rmap    6.6 K bytes  (28 / 33 files) (166.4 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_apcorr_0003.rmap    2.3 K bytes  (29 / 33 files) (172.9 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_abvegaoffset_0002.rmap    2.5 K bytes  (30 / 33 files) (175.3 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_absflux_0003.rmap      840 bytes  (31 / 33 files) (177.8 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_wfi_0102.imap    2.5 K bytes  (32 / 33 files) (178.6 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/mappings/roman/roman_0104.pmap       344 bytes  (33 / 33 files) (181.1 K / 181.5 K bytes)
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Syncing 1 files
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CRDS - INFO -  Fetching  /home/runner/crds_cache/references/roman/wfi/roman_wfi_area_0088.asdf   66.8 M bytes  (1 / 1 files) (0 / 66.8 M bytes)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'area': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_area_0088.asdf'}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'area': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_area_0082.asdf'}
 </pre></div>
 </div>
 </div>
 </div>
-<p>We see that a dictionary is returned. The keys of the dictionary are the reference file types (e.g., “area”), and the values are the path to the correct file in your local CRDS cache. If the file is not in your cache, then the <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code> function will download the file to your local cache. At this time, CRDS does not support streaming reference files into memory from the CRDS server, but work is ongoing to adapt CRDS to cloud applications.</p>
+<p>We see that a dictionary is returned. The keys of the dictionary are the reference file types (e.g., “area”), and the values are the path to the correct file in your local CRDS cache. If the file is not in your cache, then the <code class="docutils literal notranslate"><span class="pre">crds.getreferences()</span></code> function will download the file to your local cache. At this time, the CRDS S3 cache is mounted directly through your <code class="docutils literal notranslate"><span class="pre">$HOME/crds_cache</span></code>. The cache updates automatically, is read-only, and only contains the five most recent contexts. Users who want to use their own files need to set the environment variable <code class="docutils literal notranslate"><span class="pre">CRDS_PATH</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">${HOME}/my_cache</span></code>) to point to their own CRDS cache directory.</p>
 <p>Let’s take a look at the pixel area map:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -940,10 +780,10 @@ Number of galaxies: 45
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x71f5904d86e0&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x723f304b63c0&gt;
 </pre></div>
 </div>
-<img alt="../../_images/ed2df663bc3171f81a9e1277043fc2d4d9bef2f57cfc0c4822f70ed31fce232e.png" src="../../_images/ed2df663bc3171f81a9e1277043fc2d4d9bef2f57cfc0c4822f70ed31fce232e.png" />
+<img alt="../../_images/012dd9168d575e6dda0b955054348722934a83fab9dde09caa83378d55c0cfcd.png" src="../../_images/012dd9168d575e6dda0b955054348722934a83fab9dde09caa83378d55c0cfcd.png" />
 </div>
 </div>
 <p>Now let’s multiply the science data and the uncertainty array by the PAM to adjust for the relative sizes of the pixels on the sky:</p>
@@ -956,23 +796,79 @@ Number of galaxies: 45
 </div>
 </div>
 </section>
-<section id="create-apertures">
-<h3>Create Apertures<a class="headerlink" href="#create-apertures" title="Link to this heading">#</a></h3>
-<p>For simplicity, we will focus on the stars from this point on. From the catalogs, we now know the positions of every star. We can define a set aperture radii in units of pixels. In here we choose radii of 3 pixels:</p>
+<section id="background-subtraction-options">
+<h3>Background Subtraction Options<a class="headerlink" href="#background-subtraction-options" title="Link to this heading">#</a></h3>
+<p>There are two common ways to remove the sky background before measuring fluxes, and you can decide which one to use:</p>
+<ol class="arabic simple">
+<li><p><strong>Global 2-D background.</strong> A smooth 2-D background map is estimated from the whole image with <code class="docutils literal notranslate"><span class="pre">Background2D</span></code> and subtracted from the image before the photometry. This is the approach used by the <code class="docutils literal notranslate"><span class="pre">source_catalog</span></code> step of RomanCal, so it is the better choice if you want to compare directly with the catalog <code class="docutils literal notranslate"><span class="pre">aperXX_flux</span></code> values.</p></li>
+<li><p><strong>Local background.</strong> The background is estimated for each star from a nearby annulus and subtracted from the aperture flux. If measured after the 2-D global background, this is the residual local background.</p></li>
+</ol>
+<p>RomanCal subtracts the global 2-D background fit prior to performing photometry. In this example, we will use the global 2-D background subtraction and show how to compute the local background in annuli (which would be the local residual background after our 2-D background subtraction), but we will not apply the local background correction. This best matches RomanCal for our final comparison. Let’s fit the global 2-D background now:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rad</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># aperture radius in pixels</span>
-
-<span class="n">star_positions</span> <span class="o">=</span> <span class="p">[(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stars</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">stars</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">)]</span>
-<span class="n">star_apertures</span> <span class="o">=</span> <span class="n">CircularAperture</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">star_positions</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="n">rad</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use a 55-arcsecond mesh box (the RomanCal default) and ignore bad pixels</span>
+<span class="n">box_size</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="mi">55</span> <span class="o">/</span> <span class="mf">0.11</span><span class="p">)</span>  <span class="c1"># pixels</span>
+<span class="n">bad_pixels</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">image</span><span class="p">)</span> <span class="o">|</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">err</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">err</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="n">dq</span>
+<span class="n">bkg2d</span> <span class="o">=</span> <span class="n">Background2D</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">box_size</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">bad_pixels</span><span class="p">,</span>
+                     <span class="n">filter_size</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+                     <span class="n">sigma_clip</span><span class="o">=</span><span class="n">SigmaClip</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">stdfunc</span><span class="o">=</span><span class="s2">"mad_std"</span><span class="p">),</span>
+                     <span class="n">bkg_estimator</span><span class="o">=</span><span class="n">MedianBackground</span><span class="p">(),</span>
+                     <span class="n">exclude_percentile</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">image</span> <span class="o">-=</span> <span class="n">bkg2d</span><span class="o">.</span><span class="n">background</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>Also, let’s create annulus apertures with $r_{in} = 20$ pixels and $r_{out} = 25$ pixels to measure local sky background values:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">star_bkg_apertures</span> <span class="o">=</span> <span class="n">CircularAnnulus</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">star_positions</span><span class="p">,</span> <span class="n">r_in</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">r_out</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bad_pixels</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4088
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that the 2-D background model is computed with <code class="docutils literal notranslate"><span class="pre">exclude_percentile=50</span></code>. The <code class="docutils literal notranslate"><span class="pre">exclude_percentile</span></code> argument sets the maximum percentage of masked or non-finite pixels allowed in a mesh box. Boxes above this limit are left out of the background estimate and filled in by interpolation. We raise it from the default of 10% to 50% because many boxes in this image contain masked pixels. RomanCal instead sets this threshold adaptively.</p>
+</section>
+<section id="create-apertures">
+<h3>Create Apertures<a class="headerlink" href="#create-apertures" title="Link to this heading">#</a></h3>
+<p>For simplicity, we will focus on the isolated stars from this point on. From the catalog, we now know the positions of every isolated star. We define the aperture radius on the sky, 0.4 arcseconds, which is the same radius used for the <code class="docutils literal notranslate"><span class="pre">aper04_flux</span></code> column of the RomanCal source catalog (the number is the radius in tenths of an arcsecond).</p>
+<p>To convert this to a radius in pixels, we need the pixel scale. Because of geometric distortion, the pixel scale varies slightly across the detector, so we calculate it at each star as the square root of the local pixel solid angle (the pixel area map multiplied by the nominal pixel area). The radius is then <code class="docutils literal notranslate"><span class="pre">0.4</span> <span class="pre">/</span> <span class="pre">pixel_scale</span></code>, which is about 3.6 pixels (0.4 / 0.11). A <code class="docutils literal notranslate"><span class="pre">CircularAperture</span></code> takes a single radius, so we group stars with nearly identical pixel scales and create one set of apertures per group.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rad_arcsec</span> <span class="o">=</span> <span class="mf">0.4</span>  <span class="c1"># aperture radius in arcseconds</span>
+
+<span class="n">star_positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">isolated</span><span class="p">[</span><span class="s1">'x_centroid'</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">isolated</span><span class="p">[</span><span class="s1">'y_centroid'</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
+
+<span class="c1"># Local pixel scale (arcsec / pixel) at the pixel containing each star</span>
+<span class="n">ix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">star_positions</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">iy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">star_positions</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">pixel_solid_angle</span> <span class="o">=</span> <span class="n">pam</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">iy</span><span class="p">,</span> <span class="n">ix</span><span class="p">]</span> <span class="o">*</span> <span class="n">meta</span><span class="o">.</span><span class="n">photometry</span><span class="o">.</span><span class="n">pixel_area</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">sr</span>  <span class="c1"># solid angle of each star's pixel</span>
+<span class="n">local_scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">pixel_solid_angle</span><span class="o">.</span><span class="n">to_value</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">arcsec</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># Group stars with nearly identical pixel scales (within ~0.01%)</span>
+<span class="n">bin_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">local_scale</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1e-4</span> <span class="o">*</span> <span class="n">local_scale</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="p">[(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">bin_ids</span> <span class="o">==</span> <span class="n">b</span><span class="p">),</span> <span class="n">local_scale</span><span class="p">[</span><span class="n">bin_ids</span> <span class="o">==</span> <span class="n">b</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">bin_ids</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Aperture radius: </span><span class="si">{</span><span class="n">rad_arcsec</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">local_scale</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> to </span><span class="si">{</span><span class="n">rad_arcsec</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">local_scale</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> pixels'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Number of groups: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Aperture radius: 3.692 to 3.749 pixels
+Number of groups: 154
+</pre></div>
+</div>
+</div>
+</div>
+<p>Also, let’s define annulus apertures with $r_{in} = 2.4$ arcseconds and $r_{out} = 2.8$ arcseconds (the radii used by RomanCal, about 22 and 25 pixels) to measure local sky background values. They are converted to pixels in the same way as the star apertures.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">annulus_arcsec</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.4</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">)</span>  <span class="c1"># inner and outer annulus radii in arcseconds</span>
 </pre></div>
 </div>
 </div>
@@ -980,21 +876,34 @@ Number of galaxies: 45
 </section>
 <section id="source-visualization">
 <h3>Source Visualization<a class="headerlink" href="#source-visualization" title="Link to this heading">#</a></h3>
-<p>Let’s plot our apertures on a subsection of the image to visually confirm that we have placed our apertures correctly. There may be a few small, fuzzy galaxies in the image that are not marked. This is fine since we are focusing on stars. Similarly, there may be several small features, detector imperfections, that are also not marked. Those will be masked in the data quality array.</p>
+<p>Let’s plot our apertures on a subsection of the image to visually confirm that we have placed our apertures correctly. To keep the plot responsive, we only draw the apertures that fall within the region shown. Extended sources and detector artifacts are not marked, since we are focusing on isolated stars. Pixels flagged in the data quality array are excluded from the background estimate below.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="p">,</span> <span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span> <span class="o">=</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">1536</span><span class="p">,</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">1536</span>  <span class="c1"># 512 x 512 pixel region (roughly 1/64th of the image)</span>
 
-<span class="c1"># show the simulated image</span>
+<span class="c1"># Select the stars in the plotting region, padded by the outer annulus radius so partially visible </span>
+<span class="c1"># apertures are drawn (the pixel scale varies so little across the detector that we use the mean radius </span>
+<span class="c1"># for plotting)</span>
+<span class="n">pad</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">xy</span> <span class="o">=</span> <span class="n">star_positions</span>
+<span class="n">in_view</span> <span class="o">=</span> <span class="p">((</span><span class="n">xy</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">xmin</span> <span class="o">-</span> <span class="n">pad</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">xy</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">xmax</span> <span class="o">+</span> <span class="n">pad</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">xy</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">ymin</span> <span class="o">-</span> <span class="n">pad</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">xy</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">ymax</span> <span class="o">+</span> <span class="n">pad</span><span class="p">))</span>
+<span class="n">mean_scale</span> <span class="o">=</span> <span class="n">local_scale</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">plot_apertures</span> <span class="o">=</span> <span class="n">CircularAperture</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">xy</span><span class="p">[</span><span class="n">in_view</span><span class="p">],</span> <span class="n">r</span><span class="o">=</span><span class="n">rad_arcsec</span> <span class="o">/</span> <span class="n">mean_scale</span><span class="p">)</span>
+<span class="n">plot_bkg_apertures</span> <span class="o">=</span> <span class="n">CircularAnnulus</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">xy</span><span class="p">[</span><span class="n">in_view</span><span class="p">],</span> <span class="n">r_in</span><span class="o">=</span><span class="n">annulus_arcsec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">mean_scale</span><span class="p">,</span> 
+                                     <span class="n">r_out</span><span class="o">=</span><span class="n">annulus_arcsec</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">mean_scale</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+
+<span class="c1"># show the image</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray_r'</span><span class="p">)</span>
 
-<span class="c1"># plot circles over bright galaxies and stars</span>
-<span class="n">star_apertures</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'cornflowerblue'</span><span class="p">)</span>
-<span class="n">star_bkg_apertures</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'cornflowerblue'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">':'</span><span class="p">)</span>
+<span class="c1"># plot circles over the stars in the region</span>
+<span class="n">plot_apertures</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'cornflowerblue'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">plot_bkg_apertures</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'cornflowerblue'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">':'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
 
-<span class="c1"># zoom in on 1/16th of the image</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">1536</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">1536</span><span class="p">)</span>
+<span class="c1"># zoom in on the region</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -1002,84 +911,190 @@ Number of galaxies: 45
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/f5ad031641ad3baed6258180004420ffa8f5a8242373d616f8569e2b70db1e1a.png" src="../../_images/f5ad031641ad3baed6258180004420ffa8f5a8242373d616f8569e2b70db1e1a.png" />
+<img alt="../../_images/0363f37a410ef32ba902ab61ea3dd55e5912c2473632c73134619af8548e8f48.png" src="../../_images/0363f37a410ef32ba902ab61ea3dd55e5912c2473632c73134619af8548e8f48.png" />
 </div>
 </div>
+<p>In the 512 x 512-pixel cutout above, you can see, even among isolated stars, a few apertures contain light from nearby bright sources. In particular, there is a source aperture near the bright star in the center of the cutout that has significant light from the bright star. The local background annuli also often have sources in them, but that is mitigated by using a sigma-clipped median for the local backgrounds.</p>
 </section>
 <section id="aperture-photometry-with-photutils">
 <h3>Aperture Photometry with Photutils<a class="headerlink" href="#aperture-photometry-with-photutils" title="Link to this heading">#</a></h3>
 <p>We can now perform aperture photometry on the selected sources. First we measure the photometry in a circular aperture on each source:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">columns</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'id'</span><span class="p">,</span> <span class="s1">'x_centroid'</span><span class="p">,</span> <span class="s1">'y_centroid'</span><span class="p">,</span> <span class="s1">'sum'</span><span class="p">,</span> <span class="s1">'sum_err'</span><span class="p">)</span>
-<span class="n">star_phot</span> <span class="o">=</span> <span class="n">ApertureStats</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">star_apertures</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="n">err</span><span class="p">)</span>
-<span class="n">phot_tab</span> <span class="o">=</span> <span class="n">star_phot</span><span class="o">.</span><span class="n">to_table</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_stars</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">isolated</span><span class="p">)</span>
+<span class="n">star_sum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_stars</span><span class="p">)</span>
+<span class="n">star_sum_err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_stars</span><span class="p">)</span>
+<span class="n">star_area</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_stars</span><span class="p">)</span>
+<span class="n">x_centroid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_stars</span><span class="p">)</span>
+<span class="n">y_centroid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_stars</span><span class="p">)</span>
+
+<span class="c1"># Measure each group of stars with a radius in pixels set by the local pixel scale</span>
+<span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">scale</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+    <span class="n">apertures</span> <span class="o">=</span> <span class="n">CircularAperture</span><span class="p">(</span><span class="n">star_positions</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="n">r</span><span class="o">=</span><span class="n">rad_arcsec</span> <span class="o">/</span> <span class="n">scale</span><span class="p">)</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">ApertureStats</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">apertures</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="n">err</span><span class="p">)</span>
+    <span class="n">star_sum</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">sum</span>
+    <span class="n">star_sum_err</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">sum_err</span>
+    <span class="n">star_area</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">sum_aper_area</span><span class="o">.</span><span class="n">value</span>
+    <span class="n">x_centroid</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">x_centroid</span>
+    <span class="n">y_centroid</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">y_centroid</span>
+
+<span class="n">phot_tab</span> <span class="o">=</span> <span class="n">Table</span><span class="p">({</span><span class="s1">'id'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_stars</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="s1">'x_centroid'</span><span class="p">:</span> <span class="n">x_centroid</span><span class="p">,</span> <span class="s1">'y_centroid'</span><span class="p">:</span> <span class="n">y_centroid</span><span class="p">,</span>
+                  <span class="s1">'sum'</span><span class="p">:</span> <span class="n">star_sum</span><span class="p">,</span> <span class="s1">'sum_err'</span><span class="p">:</span> <span class="n">star_sum_err</span><span class="p">})</span>
 <span class="n">phot_tab</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div><i>DeprecatedColumnQTable length=5</i>
-<table id="table125299198346576" class="table-striped table-bordered table-condensed">
+<div class="output text_html"><div><i>Table length=5</i>
+<table id="table125615718192368" class="table-striped table-bordered table-condensed">
 <thead><tr><th>id</th><th>x_centroid</th><th>y_centroid</th><th>sum</th><th>sum_err</th></tr></thead>
 <thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>1</td><td>299.2918984299408</td><td>200.0138593297913</td><td>93.11095691033412</td><td>0.9583511059159512</td></tr>
-<tr><td>2</td><td>769.137195738935</td><td>479.335863303771</td><td>214.89757806332153</td><td>1.3898462823697175</td></tr>
-<tr><td>3</td><td>558.7728132184691</td><td>890.0096271213172</td><td>1187.2468730972225</td><td>3.0681189462483154</td></tr>
-<tr><td>4</td><td>413.02634419486577</td><td>977.3072934310117</td><td>101.34282946213175</td><td>0.9896591058721025</td></tr>
-<tr><td>5</td><td>3917.260379530493</td><td>645.804529137764</td><td>300.074269835147</td><td>1.562285955547024</td></tr>
+<tr><td>1</td><td>3276.210287455132</td><td>2249.757704041101</td><td>8143.567279411213</td><td>14.17730851469509</td></tr>
+<tr><td>2</td><td>3620.343757763118</td><td>3791.796364332198</td><td>7679.96954628969</td><td>13.723591708322324</td></tr>
+<tr><td>3</td><td>3980.5410547026204</td><td>1523.7711185270002</td><td>9550.194320128583</td><td>15.317270138890493</td></tr>
+<tr><td>4</td><td>3978.9197137477054</td><td>245.72012294156502</td><td>18981.006514515215</td><td>40.44121211639598</td></tr>
+<tr><td>5</td><td>3523.8570630161444</td><td>910.8811612088508</td><td>19133.559505473284</td><td>41.34799725781154</td></tr>
 </table></div></div></div>
 </div>
-<p>And now let’s do the same for the background annuli using the <code class="docutils literal notranslate"><span class="pre">ApertureStats</span></code> class. We will use the median of the pixels within the annulus as our estimate of the sky background <strong>per pixel</strong>. We will need to adjust this to the area of the star circular apertures (after accounting for the masked pixels).</p>
+<p>And now let’s do the same for the background annuli using the <code class="docutils literal notranslate"><span class="pre">ApertureStats</span></code> class. We will use the sigma-clipped median of the unmasked pixels within the annulus as our estimate of the sky background <strong>per pixel</strong>. We will need to scale this by the area of the star circular apertures.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">columns</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'id'</span><span class="p">,</span> <span class="s1">'x_centroid'</span><span class="p">,</span> <span class="s1">'y_centroid'</span><span class="p">,</span> <span class="s1">'median'</span><span class="p">,</span> <span class="s1">'std'</span><span class="p">)</span>
-<span class="n">sigclip</span> <span class="o">=</span> <span class="n">SigmaClip</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">maxiters</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-<span class="n">star_bkg</span> <span class="o">=</span> <span class="n">ApertureStats</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">star_bkg_apertures</span><span class="p">,</span> <span class="n">sigma_clip</span><span class="o">=</span><span class="n">sigclip</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">dq</span><span class="p">)</span>
-<span class="n">star_bkg</span><span class="o">.</span><span class="n">to_table</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sigclip</span> <span class="o">=</span> <span class="n">SigmaClip</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">maxiters</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">bkg_median</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_stars</span><span class="p">)</span>
+<span class="n">bkg_std</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_stars</span><span class="p">)</span>
+<span class="n">bkg_npix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_stars</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">scale</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+    <span class="n">annuli</span> <span class="o">=</span> <span class="n">CircularAnnulus</span><span class="p">(</span><span class="n">star_positions</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="n">r_in</span><span class="o">=</span><span class="n">annulus_arcsec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span> <span class="n">r_out</span><span class="o">=</span><span class="n">annulus_arcsec</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">scale</span><span class="p">)</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">ApertureStats</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">annuli</span><span class="p">,</span> <span class="n">sigma_clip</span><span class="o">=</span><span class="n">sigclip</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">dq</span><span class="p">)</span>
+    <span class="n">bkg_median</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">median</span>
+    <span class="n">bkg_std</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">std</span>
+    <span class="n">bkg_npix</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">sum_aper_area</span><span class="o">.</span><span class="n">value</span>
+
+<span class="n">bkg_tab</span> <span class="o">=</span> <span class="n">Table</span><span class="p">({</span><span class="s1">'id'</span><span class="p">:</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="s1">'median'</span><span class="p">:</span> <span class="n">bkg_median</span><span class="p">,</span> <span class="s1">'std'</span><span class="p">:</span> <span class="n">bkg_std</span><span class="p">,</span> <span class="s1">'npix'</span><span class="p">:</span> <span class="n">bkg_npix</span><span class="p">})</span>
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output text_html"><div><i>DeprecatedColumnQTable length=5</i>
-<table id="table125299216770032" class="table-striped table-bordered table-condensed">
-<thead><tr><th>id</th><th>x_centroid</th><th>y_centroid</th><th>median</th><th>std</th></tr></thead>
-<thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>1</td><td>299.02319707347516</td><td>199.9500593261171</td><td>0.6494036912918091</td><td>0.10184904258045553</td></tr>
-<tr><td>2</td><td>769.1542689592309</td><td>479.35905275230516</td><td>0.6541995406150818</td><td>0.09820131096093807</td></tr>
-<tr><td>3</td><td>558.8925758119515</td><td>889.9924007837003</td><td>0.6506295204162598</td><td>0.10003572774839192</td></tr>
-<tr><td>4</td><td>413.1378540046902</td><td>977.4975652946946</td><td>0.6394510269165039</td><td>0.09784909273881603</td></tr>
-<tr><td>5</td><td>3917.191855534232</td><td>645.6513109820135</td><td>0.6517126262187958</td><td>0.10561500789463259</td></tr>
-</table></div></div></div>
 </div>
-<p>For our next steps, we will need the nominal pixel area in steradians (sr) and the zeropoint in megaJanskys per steradian (MJy/sr), both of which can be retrieved from the L2 metadata. Note that the pre-launch zeropoint is based on the unit response of the throughput curve of the integrated optical system (i.e., including all of the mirror reflectivities, optical element transmission, and detector quantum efficiency). The zeropoint also includes a factor of the median measured gain of the detector. The pre-launch zeropoint uncertainty is based solely on the standard deviation of the measured gain. After launch, these values will be updated using on-orbit observations of spectrophotometric standard stars and the photometric touchstone fields.</p>
+<p>For our next steps, we will need the nominal pixel area in steradians (sr) and the zeropoint in megajanskys per steradian (MJy/sr), both of which can be retrieved from the L2 metadata. Note that the zeropoint is based on the unit response of the throughput curve of the integrated optical system (i.e., including all of the mirror reflectivities, optical element transmission, and detector quantum efficiency). The zeropoint also includes a factor of the median measured gain of the detector as well as a correction to the gain for interpixel capacitance.</p>
+<p>The zeropoint also has an uncertainty, which we read from the metadata. Because it scales all sources by the same factor, it acts as a systematic offset in magnitude, and it does not average down when combining many sources. We therefore report it separately and add it in quadrature only for the total magnitude error (<code class="docutils literal notranslate"><span class="pre">abmag_err_total</span></code> includes the zeropoint error, while <code class="docutils literal notranslate"><span class="pre">abmag_err</span></code> does not). We do not include it in the comparison with the RomanCal catalog below, since both use the same zeropoint.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">zpt</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">photometry</span><span class="o">.</span><span class="n">conversion_megajanskys</span>
+<span class="n">zpt_err</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">photometry</span><span class="o">.</span><span class="n">conversion_megajanskys_uncertainty</span>
 <span class="n">pixel_area</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">photometry</span><span class="o">.</span><span class="n">pixel_area</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Zeropoint = </span><span class="si">{</span><span class="n">zpt</span><span class="si">}</span><span class="s1"> (MJy/sr) / (DN/s)'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Zeropoint = </span><span class="si">{</span><span class="n">zpt</span><span class="si">}</span><span class="s1"> +/- </span><span class="si">{</span><span class="n">zpt_err</span><span class="si">}</span><span class="s1"> (MJy/sr) / (DN/s)'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Nominal pixel area = </span><span class="si">{</span><span class="n">pixel_area</span><span class="si">}</span><span class="s1"> sr'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Zeropoint = 0.7417487930165987 (MJy/sr) / (DN/s)
-Nominal pixel area = 2.8083389953727505e-13 sr
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Zeropoint = 0.5857387781143188 +/- 0.030222050845623016 (MJy/sr) / (DN/s)
+Nominal pixel area = 2.7208191754300726e-13 sr
 </pre></div>
 </div>
 </div>
 </div>
-<p>Next, we subtract the sky background values from the source fluxes and propagate the uncertainty in the background into the total uncertainty:</p>
+<p>Next, if desired, we can subtract the local residual background from the source fluxes. By default, we use the global 2-D background option above. If you want to subtract the local residual background <em>in addition</em> to the global background, then set <code class="docutils literal notranslate"><span class="pre">subtract_local_background</span> <span class="pre">=</span> <span class="pre">True</span></code> in the cell below. For now, we will leave it as <code class="docutils literal notranslate"><span class="pre">False</span></code> to better match RomanCal for comparison.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flux_bkgsub</span> <span class="o">=</span> <span class="n">star_phot</span><span class="o">.</span><span class="n">sum</span> <span class="o">-</span> <span class="p">(</span><span class="n">star_bkg</span><span class="o">.</span><span class="n">median</span> <span class="o">*</span> <span class="n">star_apertures</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># If you want to subtract the local backgrounds from the annuli set this to True.</span>
+<span class="c1"># This is False by default because we only want to use the 2-D background subtraction.</span>
+<span class="n">subtract_local_background</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">if</span> <span class="n">subtract_local_background</span><span class="p">:</span>
+    <span class="n">flux_bkgsub</span> <span class="o">=</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'sum'</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">bkg_tab</span><span class="p">[</span><span class="s1">'median'</span><span class="p">]</span> <span class="o">*</span> <span class="n">star_area</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">flux_bkgsub</span> <span class="o">=</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'sum'</span><span class="p">]</span>
+    
 <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy'</span><span class="p">]</span> <span class="o">=</span> <span class="n">flux_bkgsub</span> <span class="o">*</span> <span class="n">zpt</span> <span class="o">*</span> <span class="mf">1e6</span> <span class="o">*</span> <span class="n">pixel_area</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>We also need to correct our fluxes for the fraction of the starlight that falls outside of the aperture. The amount of light within the aperture as a function of the total light within a hypothetical infinite aperture is called the encircled energy and can be either measured from the image data using a series of apertures or can be determined from STPSF. In the future, a reference file in CRDS will also provide this information. For now, let’s use STPSF:</p>
+</section>
+<section id="converting-to-ab-magnitudes">
+<h3>Converting to AB Magnitudes<a class="headerlink" href="#converting-to-ab-magnitudes" title="Link to this heading">#</a></h3>
+<p>Now we convert the flux in Jy to maggies and AB magnitudes. Maggies are linear units defined such that 1 maggie is equal to the reference flux for the AB magnitude system, which is 3,631 Jy. Thus, to convert our measurements from Janskys to maggies, we divide our fluxes by 3,631 Jy. Any source with a flux less than or equal to zero cannot be converted to a magnitude, so we set its flux values (in both Jy and maggies) to NaN, which also yields a NaN AB magnitude. Such sources exist where the background flux was statistically higher than the measured source flux. For sources with zero or negative flux measurements, you can use the sky background in the aperture to statistically estimate an upper limit for the flux of the source, which is particularly useful when using apertures from other observation epochs or wavelengths in which the source was detectable.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_maggies'</span><span class="p">]</span> <span class="o">=</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy'</span><span class="p">]</span> <span class="o">/</span> <span class="mi">3631</span>
+
+<span class="c1"># Mask out things with flux &lt;= 0</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_maggies'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_maggies'</span><span class="p">][</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy'</span><span class="p">][</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+<span class="c1"># Convert the flux to AB magnitudes</span>
+<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_maggies'</span><span class="p">])</span>
+
+<span class="n">phot_tab</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div><i>Table length=5</i>
+<table id="table125615718191312" class="table-striped table-bordered table-condensed">
+<thead><tr><th>id</th><th>x_centroid</th><th>y_centroid</th><th>sum</th><th>sum_err</th><th>flux_jy</th><th>flux_maggies</th><th>abmag</th></tr></thead>
+<thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
+<tr><td>1</td><td>3276.210287455132</td><td>2249.757704041101</td><td>8143.567279411213</td><td>14.17730851469509</td><td>0.0012978316031216667</td><td>3.574309014380795e-07</td><td>16.117019758955472</td></tr>
+<tr><td>2</td><td>3620.343757763118</td><td>3791.796364332198</td><td>7679.96954628969</td><td>13.723591708322324</td><td>0.0012239485284767453</td><td>3.3708304281926336e-07</td><td>16.180657735986617</td></tr>
+<tr><td>3</td><td>3980.5410547026204</td><td>1523.7711185270002</td><td>9550.194320128583</td><td>15.317270138890493</td><td>0.0015220042494094863</td><td>4.1916944351679604e-07</td><td>15.944025959834946</td></tr>
+<tr><td>4</td><td>3978.9197137477054</td><td>245.72012294156502</td><td>18981.006514515215</td><td>40.44121211639598</td><td>0.003024982697186871</td><td>8.330990628440845e-07</td><td>15.198258385172792</td></tr>
+<tr><td>5</td><td>3523.8570630161444</td><td>910.8811612088508</td><td>19133.559505473284</td><td>41.34799725781154</td><td>0.0030492949041132722</td><td>8.397947959551838e-07</td><td>15.189567052320186</td></tr>
+</table></div></div></div>
+</div>
+</section>
+<section id="uncertainty-propagation">
+<h3>Uncertainty Propagation<a class="headerlink" href="#uncertainty-propagation" title="Link to this heading">#</a></h3>
+<p>Let’s also estimate the uncertainties on our measured fluxes and magnitudes. The error array already includes the noise (Poisson and read noise) from the pixels inside the aperture, so it is our starting point. If we also subtract the local background, we add in quadrature the uncertainty on the sky level, which we estimate from the annulus. We then convert the flux uncertainty to a magnitude uncertainty using:</p>
+<p>$\sigma_m = \dfrac{2.5}{\ln(10)},\left(\dfrac{\sigma_f}{f}\right) \approx 1.0857,\left(\dfrac{\sigma_f}{f}\right)$</p>
+<p>These uncertainties are approximate. For example, they ignore correlated noise between pixels (e.g., from interpixel capacitance), and the uncertainty on the 2-D background model is not included (it is assumed to be small). In crowded fields, neighboring sources in the annulus can also bias the local background and its scatter.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Flux uncertainty in DN/s. The error array already includes the noise from the pixels in the</span>
+<span class="c1"># aperture (source plus sky), so that is our starting point.</span>
+<span class="n">total_err</span> <span class="o">=</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'sum_err'</span><span class="p">]</span>
+
+<span class="k">if</span> <span class="n">subtract_local_background</span><span class="p">:</span>
+    <span class="c1"># Add the uncertainty on the subtracted sky level: the error on the annulus median</span>
+    <span class="c1"># (about 1.253 * std / sqrt(N_annulus)) per pixel, scaled by the aperture area</span>
+    <span class="n">bkg_level_err</span> <span class="o">=</span> <span class="mf">1.253</span> <span class="o">*</span> <span class="n">bkg_tab</span><span class="p">[</span><span class="s1">'std'</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">bkg_tab</span><span class="p">[</span><span class="s1">'npix'</span><span class="p">])</span> <span class="o">*</span> <span class="n">star_area</span>
+    <span class="n">total_err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">total_err</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">bkg_level_err</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">conv</span> <span class="o">=</span> <span class="n">zpt</span> <span class="o">*</span> <span class="mf">1e6</span> <span class="o">*</span> <span class="n">pixel_area</span>  <span class="c1"># DN/s -&gt; Jy, same factor as the flux</span>
+<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy_err'</span><span class="p">]</span> <span class="o">=</span> <span class="n">total_err</span> <span class="o">*</span> <span class="n">conv</span>
+
+<span class="c1"># Magnitude error from the measurement alone (random, differs for each source)</span>
+<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'abmag_err'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0857</span> <span class="o">*</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy_err'</span><span class="p">]</span> <span class="o">/</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy'</span><span class="p">]</span>
+<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'abmag_err'</span><span class="p">][</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+<span class="c1"># Zeropoint uncertainty in magnitudes (systematic, the same for every source)</span>
+<span class="n">zpt_abmag_err</span> <span class="o">=</span> <span class="mf">1.0857</span> <span class="o">*</span> <span class="n">zpt_err</span> <span class="o">/</span> <span class="n">zpt</span>
+<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'abmag_err_total'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">phot_tab</span><span class="p">[</span><span class="s1">'abmag_err'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">zpt_abmag_err</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">phot_tab</span><span class="p">[:</span><span class="mi">5</span><span class="p">][</span><span class="s1">'abmag'</span><span class="p">,</span> <span class="s1">'abmag_err'</span><span class="p">,</span> <span class="s1">'abmag_err_total'</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div><i>Table length=5</i>
+<table id="table125615718194304" class="table-striped table-bordered table-condensed">
+<thead><tr><th>abmag</th><th>abmag_err</th><th>abmag_err_total</th></tr></thead>
+<thead><tr><th>float64</th><th>float64</th><th>float64</th></tr></thead>
+<tr><td>16.117019758955472</td><td>0.0018901180927576667</td><td>0.05605016119768232</td></tr>
+<tr><td>16.180657735986617</td><td>0.0019400732552284437</td><td>0.05605186801630482</td></tr>
+<tr><td>15.944025959834946</td><td>0.0017413216561199256</td><td>0.05604534079646296</td></tr>
+<tr><td>15.198258385172792</td><td>0.002313208415011839</td><td>0.056066023196343115</td></tr>
+<tr><td>15.189567052320186</td><td>0.00234621898815871</td><td>0.05606739486922858</td></tr>
+</table></div></div></div>
+</div>
+</section>
+<section id="encircled-energy-correction">
+<h3>Encircled Energy Correction<a class="headerlink" href="#encircled-energy-correction" title="Link to this heading">#</a></h3>
+<p>A circular aperture only captures part of a star’s light. The remainder falls outside of the aperture in the wings of the point spread function (PSF). The fraction of the total light (i.e., within a hypothetical infinite aperture) that falls inside a given aperture is called the encircled energy. Dividing a measured flux by the encircled energy fraction gives an estimate of the total flux of the star. This is called the encircled energy correction or aperture correction. You would apply it when you need total fluxes, for example to compare with measurements made using different aperture sizes or with models, or to calibrate against a catalog of total magnitudes. It can be either measured from the image data using a series of apertures or determined from a model such as those provided by STPSF. A reference file in CRDS (“apcorr”) also provides this information, and it will be updated in the near future with in-flight measurements. For now, we show how to use STPSF to estimate the encircled energy correction.</p>
+<p>To directly compare with RomanCal, <strong>we do not apply the correction in this notebook</strong>, so our measured fluxes represent only the light inside the aperture. Here we show how the correction can be derived from STPSF:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wfi</span> <span class="o">=</span> <span class="n">stpsf</span><span class="o">.</span><span class="n">roman</span><span class="o">.</span><span class="n">WFI</span><span class="p">()</span>
@@ -1100,75 +1115,73 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/b9108eec845c6a6b9bff0565dd62be13e2e479779be69991d446f4475e62be13.png" src="../../_images/b9108eec845c6a6b9bff0565dd62be13e2e479779be69991d446f4475e62be13.png" />
+<img alt="../../_images/df82ca23f858d6564eac1db3158f5d84d571fe0e0c179fc7f77560bc9dfa6e85.png" src="../../_images/df82ca23f858d6564eac1db3158f5d84d571fe0e0c179fc7f77560bc9dfa6e85.png" />
 </div>
 </div>
-<p>With these settings, our encircled energy measurement is an average for the whole detector, measured at the center of the detector, and for the default STPSF spectral energy distribution (SED), which is a 5700 K blackbody (similar to a G2V star). The variable <code class="docutils literal notranslate"><span class="pre">ee_func</span></code> above is a function that takes as its single argument the aperture radius in arcseconds and returns the percentage of the PSF contained within that aperture. The inverse of that encircled energy fraction is the correction factor that we must apply to our measurements. This is called the encircled energy correction or aperture correction. Let’s calculate that now for a circular aperture with a 3-pixel radius and assuming a pixel scale of 0.11 arcseconds per pixel (i.e., radius = 0.33 arcseconds):</p>
+<p>With these settings, our encircled energy measurement is calculated for a PSF at the center of the detector and for the default STPSF spectral energy distribution (SED), which is a 5700 K blackbody (similar to a G2V star). The variable <code class="docutils literal notranslate"><span class="pre">ee_func</span></code> above is a function that takes as its single argument the aperture radius in arcseconds and returns the fraction of the PSF contained within that aperture. The inverse of that encircled energy fraction is the correction factor. Let’s calculate it for our circular aperture with a radius of 0.4 arcseconds:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ee_correction</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">ee_func</span><span class="p">(</span><span class="n">rad</span> <span class="o">*</span> <span class="mf">0.11</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ee_correction</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">ee_func</span><span class="p">(</span><span class="n">rad_arcsec</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Encircled energy correction = </span><span class="si">{</span><span class="n">ee_correction</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Encircled energy correction = 1.2199165259183535
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Encircled energy correction = 1.1899338684425202
 </pre></div>
 </div>
 </div>
 </div>
-<p>Now we can apply the aperture correction to our flux, and then convert the flux in Jy to maggies and AB magnitudes. For any source with a flux in maggies less than 0, we will assign a value of NaN for the AB magnitude. Recall that maggies are defined such that 1 maggie is equal to the reference flux for the AB magnitude system, which is 3,631 Jy. Thus, to convert our measurements from Jankys to maggies, we divide our fluxes by 3,631 Jy. We will also mask out any sources that have a flux of less than or equal to zero as those will not convert to magnitudes. Such sources exist where the background flux was statistically higher than the measured source flux.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy'</span><span class="p">]</span> <span class="o">*=</span> <span class="n">ee_correction</span>
-<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_maggies'</span><span class="p">]</span> <span class="o">=</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy'</span><span class="p">]</span> <span class="o">/</span> <span class="mi">3631</span>
-
-<span class="c1"># Mask out things with flux &lt;= 0</span>
-<span class="n">mask</span> <span class="o">=</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_maggies'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span>
-<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_maggies'</span><span class="p">][</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_jy'</span><span class="p">][</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-
-<span class="c1"># Convert the flux to AB magnitudes</span>
-<span class="n">phot_tab</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">phot_tab</span><span class="p">[</span><span class="s1">'flux_maggies'</span><span class="p">])</span>
-
-<span class="n">phot_tab</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><div><i>DeprecatedColumnQTable length=5</i>
-<table id="table125299216763952" class="table-striped table-bordered table-condensed">
-<thead><tr><th>id</th><th>x_centroid</th><th>y_centroid</th><th>sum</th><th>sum_err</th><th>flux_jy</th><th>flux_maggies</th><th>abmag</th></tr></thead>
-<thead><tr><th>int64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>1</td><td>299.2918984299408</td><td>200.0138593297913</td><td>93.11095691033412</td><td>0.9583511059159512</td><td>1.8995240040618205e-05</td><td>5.231407336992069e-09</td><td>20.703453657147747</td></tr>
-<tr><td>2</td><td>769.137195738935</td><td>479.335863303771</td><td>214.89757806332153</td><td>1.3898462823697175</td><td>4.990903016457697e-05</td><td>1.374525755014513e-08</td><td>19.654617795506372</td></tr>
-<tr><td>3</td><td>558.7728132184691</td><td>890.0096271213172</td><td>1187.2468730972225</td><td>3.0681189462483154</td><td>0.00029702674482083114</td><td>8.180301427177943e-08</td><td>17.71807673295244</td></tr>
-<tr><td>4</td><td>413.02634419486577</td><td>977.3072934310117</td><td>101.34282946213175</td><td>0.9896591058721025</td><td>2.115862239807529e-05</td><td>5.827216303518395e-09</td><td>20.58634715201122</td></tr>
-<tr><td>5</td><td>3917.260379530493</td><td>645.804529137764</td><td>300.074269835147</td><td>1.562285955547024</td><td>7.157188235648255e-05</td><td>1.9711341877301722e-08</td><td>19.263209523767316</td></tr>
-</table></div></div></div>
-</div>
-<p>Let’s evaluate our results by plotting the difference between the simulated catalog and measured AB magnitudes. The blue points show the photometry of the stars, while the orange line shows the median offset between the input catalog and the measurements. The labeled uncertainty on the median is the standard deviation of the distribution. We also include a black line at an offset of 0 AB magnitudes as a reference.</p>
+<p>To apply it, you would multiply the fluxes by this factor (e.g., <code class="docutils literal notranslate"><span class="pre">phot_tab['flux_jy']</span> <span class="pre">*=</span> <span class="pre">ee_correction</span></code>) and then convert to AB magnitudes, as shown above. As RomanCal does not apply this correction, we skipped this step to directly compare with the catalog values.</p>
+</section>
+<section id="comparison-with-romancal">
+<h3>Comparison with RomanCal<a class="headerlink" href="#comparison-with-romancal" title="Link to this heading">#</a></h3>
+<p>Let’s evaluate our results by comparing our measurements with the <code class="docutils literal notranslate"><span class="pre">aper04_flux</span></code> column of the source catalog, which is the flux in the 0.4 arcsecond circular aperture measured by RomanCal. We convert the catalog flux to AB magnitudes in the same way as above and plot the difference between the catalog and measured AB magnitudes. Neither measurement includes an aperture correction, so we expect them to agree well if the background treatments are consistent (see the background options above). The blue points show the photometry of the isolated stars, while the orange line shows the median offset between the source catalog and the measurements. The labeled scatter is the standard deviation of all the differences. We include a black line at an offset of 0 AB magnitudes as a reference. Finally, we create bins in apparent magnitude and plot the median difference between our measurements and the RomanCal catalog with error bars.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
 
-<span class="c1"># Compute the offset between the input catalogs (stars) and measured (phot_tab) AB magnitudes and plot them</span>
-<span class="n">offset</span> <span class="o">=</span> <span class="n">stars</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">]</span> <span class="o">-</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">]</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">stars</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">],</span> <span class="n">offset</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'cornflowerblue'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="c1"># Convert the catalog aper04_flux to AB magnitudes (the catalog is in nJy if the column has no unit)</span>
+<span class="n">cat_flux</span> <span class="o">=</span> <span class="n">isolated</span><span class="p">[</span><span class="s1">'aper04_flux'</span><span class="p">]</span>
+<span class="n">cat_flux_njy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cat_flux</span><span class="p">)</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">Unit</span><span class="p">(</span><span class="n">cat_flux</span><span class="o">.</span><span class="n">unit</span> <span class="ow">or</span> <span class="s1">'nJy'</span><span class="p">)</span>
+<span class="n">cat_flux_njy</span><span class="p">[</span><span class="n">cat_flux_njy</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="n">cat_abmag</span> <span class="o">=</span> <span class="n">cat_flux_njy</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">ABmag</span><span class="p">)</span><span class="o">.</span><span class="n">value</span>
+
+<span class="c1"># Compute the offset between the source catalog (isolated stars) and measured (phot_tab) AB magnitudes and plot them</span>
+<span class="n">offset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cat_abmag</span> <span class="o">-</span> <span class="n">phot_tab</span><span class="p">[</span><span class="s1">'abmag'</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">cat_abmag</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'cornflowerblue'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">rasterized</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Bin by catalog magnitude and compute the sigma-clipped median offset in each bin, with the</span>
+<span class="c1"># uncertainty on the median as the error bar</span>
+<span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">16.5</span><span class="p">,</span> <span class="mf">21.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span>
+<span class="n">centers</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">bins</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">bins</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+<span class="n">good</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">cat_abmag</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+<span class="n">bin_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">digitize</span><span class="p">(</span><span class="n">cat_abmag</span><span class="p">[</span><span class="n">good</span><span class="p">],</span> <span class="n">bins</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">offset_good</span> <span class="o">=</span> <span class="n">offset</span><span class="p">[</span><span class="n">good</span><span class="p">]</span>
+
+<span class="n">bin_med</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">centers</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<span class="n">bin_err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">centers</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">centers</span><span class="p">)):</span>
+    <span class="n">vals</span> <span class="o">=</span> <span class="n">offset_good</span><span class="p">[</span><span class="n">bin_idx</span> <span class="o">==</span> <span class="n">i</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">bin_med</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">bin_std</span> <span class="o">=</span> <span class="n">sigma_clipped_stats</span><span class="p">(</span><span class="n">vals</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">maxiters</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">bin_err</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.253</span> <span class="o">*</span> <span class="n">bin_std</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vals</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">errorbar</span><span class="p">(</span><span class="n">centers</span><span class="p">,</span> <span class="n">bin_med</span><span class="p">,</span> <span class="n">yerr</span><span class="o">=</span><span class="n">bin_err</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">capsize</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="s1">'Binned median offset'</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mf">1e5</span><span class="p">)</span>
 
 <span class="c1"># Compute the median offset ignoring NaNs and plot the median and a reference line at 0</span>
-<span class="n">_</span><span class="p">,</span> <span class="n">med</span><span class="p">,</span> <span class="n">std</span> <span class="o">=</span> <span class="n">sigma_clipped_stats</span><span class="p">(</span><span class="n">offset</span><span class="p">[</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">offset</span><span class="p">)],</span> <span class="n">sigma</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">maxiters</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">med</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'darkorange'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">fr</span><span class="s1">'Median $\Delta m = </span><span class="si">{</span><span class="n">med</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">$ AB mag, Std. $\Delta m = </span><span class="si">{</span><span class="n">std</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">$ AB mag'</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mf">1e4</span><span class="p">)</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">med</span><span class="p">,</span> <span class="n">std</span> <span class="o">=</span> <span class="n">sigma_clipped_stats</span><span class="p">(</span><span class="n">offset</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">offset</span><span class="p">)],</span> <span class="n">sigma</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">maxiters</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">med</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'darkorange'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">fr</span><span class="s1">'Median $\Delta m = $</span><span class="si">{</span><span class="n">med</span><span class="si">:</span><span class="s1">.2e</span><span class="si">}</span><span class="s1"> AB mag, Std. $\Delta m = </span><span class="si">{</span><span class="n">std</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">$ AB mag'</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mf">1e4</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=-</span><span class="mi">100</span><span class="p">)</span>
 
 <span class="c1"># Restrict the axis limits for visibility. You may need to change these if you alter the input</span>
 <span class="c1"># data for this tutorial.</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="mf">16.5</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.005</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">)</span>
 
 <span class="c1"># Label the axes</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$m_{\mathrm{AB, input}}$'</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$m_{\mathrm{AB, input}} - m_{\mathrm{AB, measured}}$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$m_{\mathrm{AB, catalog\ aper04}}$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$m_{\mathrm{AB, catalog\ aper04}} - m_{\mathrm{AB, measured}}$'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'lower right'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 
 <span class="c1"># Overplot a reference grid</span>
@@ -1178,59 +1191,29 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/00f5983660bdb58285ada4406ec702c37acbd7b2d523048e85d8419d7f92baa3.png" src="../../_images/00f5983660bdb58285ada4406ec702c37acbd7b2d523048e85d8419d7f92baa3.png" />
+<img alt="../../_images/3a86c7ff4079b7481f4a261eaea06c7d9d2e87fec49e6b26ab6d8733ed3cde1c.png" src="../../_images/3a86c7ff4079b7481f4a261eaea06c7d9d2e87fec49e6b26ab6d8733ed3cde1c.png" />
 </div>
 </div>
-<p><span style="color:#FFC0CB">The following cells were left intentionally commented pre-release. These should be activated after embargo release and the dataset informationis included.</span></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fig, ax = plt.subplots(figsize=(7, 7))</span>
-
-<span class="c1"># Compute the offset between the input catalogs (stars) and measured (phot_tab) AB magnitudes and plot them</span>
-<span class="c1"># offset = stars['kron_abmag'] - phot_tab['abmag']</span>
-<span class="c1"># ax.scatter(stars['kron_abmag'], offset, s=5, color='cornflowerblue', alpha=0.3)</span>
-
-<span class="c1"># Compute the median offset ignoring NaNs and plot the median and a reference line at 0</span>
-<span class="c1"># _, med, std = sigma_clipped_stats(offset[~np.isnan(offset)], sigma=5, maxiters=2)</span>
-<span class="c1"># ax.axhline(med, c='darkorange', label=fr'Median $\Delta m = {med:.3f}$ AB mag, Std. $\Delta m = {std:.3f}$ AB mag', zorder=1e4)</span>
-<span class="c1"># ax.axhline(0, color='black', zorder=-100)</span>
-
-<span class="c1"># Restrict the axis limits for visibility. You may need to change these if you alter the input</span>
-<span class="c1"># data for this tutorial.</span>
-<span class="c1"># ax.set_xlim(21, 16.5)</span>
-<span class="c1"># ax.set_ylim(-0.5, 0.5)</span>
-
-<span class="c1"># Label the axes</span>
-<span class="c1"># ax.set_xlabel(r'$m_{\mathrm{AB, input}}$')</span>
-<span class="c1"># ax.set_ylabel(r'$m_{\mathrm{AB, input}} - m_{\mathrm{AB, measured}}$')</span>
-<span class="c1"># ax.legend(loc='lower right', fontsize=10)</span>
-
-<span class="c1"># Overplot a reference grid</span>
-<span class="c1"># ax.grid(alpha=0.1)</span>
-<span class="c1"># plt.savefig('photometry.png')</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>Our measurements of stars in the image agree well with the input catalog fluxes at the level of approximately 0.9%. There could be several reasons why we see a small offset between the input and output magnitudes. First, we use a single value of the gain for our zeropoint, but we could do better and use a gain per pixel to convert the image from DN/s to photo-electrons per second and apply the zeropoint (with the gain removed). This would likely decrease the scatter in the plot. Secondly, we used a single aperture correction for the whole image based on the model of a star with an average SED and located at the center of the detector. A more detailed handling of the aperture correction may also decrease the scatter, and may also help bring the measurements into better alignment with the input catalog. Finally, a more careful treatment of other systematics (e.g., interpixel capacitance) may yield even better results.</p>
-<p>A similar exercise in photometry can be repeated for the galaxies in the input catalog, but care should be taken when selecting apertures for galaxies as fixed aperture sizes will correspond to different physical sizes at the distances of galaxies. Other choices for galaxy apertures include, e.g., Kron apertures or isophotal apertures.</p>
+<p>Our measurements of isolated stars in the image agree very well with the source catalog fluxes to within about 0.2 millimagnitudes. A rough approximation for small differences in magnitude is that the percentage difference is approximately $\Delta m\times100$, or $\approx 0.02$% for our example above. This agreement improves for brighter stars ($m \lesssim 19.5$ AB mag), while there appears to be some small bias at faint magnitudes such that RomanCal reports brighter fluxes. We also see that the error bar in the bin near 18.5 AB mag is much larger, which may be dominated by a few outliers.</p>
+<p>There could be several reasons why we see a small offset between the catalog and measured magnitudes. For example, RomanCal has a more sophisticated handling of pixels that have light from other nearby sources (using a segmentation map). Presently, RomanCal also estimates the pixel area using an internal calculation rather than applying the pixel area map, which should agree very closely. Finally, a more careful treatment of other systematics (e.g., interpixel capacitance) may yield even better results.</p>
+<p>A similar exercise in photometry can be repeated for the extended sources in the source catalog, but care should be taken when selecting apertures for extended sources as fixed aperture sizes will correspond to different physical sizes at the distances of the sources. Other choices for extended source apertures include, e.g., Kron apertures or isophotal apertures.</p>
 </section>
 </section>
 <hr class="docutils" />
 <section id="additional-resources">
 <h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h2>
-<p>The <a class="reference external" href="https://photutils.readthedocs.io/en/stable/">Photutils documentation</a> has additional tutorials for detecting and fitting sources in images:</p>
+<p>The <a class="reference external" href="https://docs.astropy.org/projects/photutils/en/stable/index.html">Photutils documentation</a> has additional tutorials for detecting and fitting sources in images:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://photutils.readthedocs.io/en/stable/aperture.html">Aperture photometry</a></p></li>
-<li><p><a class="reference external" href="https://photutils.readthedocs.io/en/stable/background.html">Background estimation</a></p></li>
-<li><p><a class="reference external" href="https://photutils.readthedocs.io/en/stable/detection.html">Source detection</a></p></li>
-<li><p><a class="reference external" href="https://photutils.readthedocs.io/en/stable/psf.html">PSF photometry</a></p></li>
+<li><p><a class="reference external" href="https://docs.astropy.org/projects/photutils/en/stable/user_guide/aperture.html">Aperture photometry</a></p></li>
+<li><p><a class="reference external" href="https://docs.astropy.org/projects/photutils/en/stable/user_guide/background.html">Background estimation</a></p></li>
+<li><p><a class="reference external" href="https://docs.astropy.org/projects/photutils/en/stable/user_guide/detection.html">Source detection</a></p></li>
+<li><p><a class="reference external" href="https://docs.astropy.org/projects/photutils/en/stable/user_guide/psf.html">PSF photometry</a></p></li>
 </ul>
 </section>
 <section id="about-this-notebook">
 <h2>About This Notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
-<p><strong>Author:</strong> John F. Wu, Tyler Desjardins, Rosa Diaz<br />
-<strong>Updated On:</strong> 2026-11-22</p>
+<p><strong>Authors:</strong> T. Desjardins, R. Diaz, J.F. Wu<br />
+<strong>Updated On:</strong> 2026-12-07</p>
 <table width="100%" style="border:none; border-collapse:collapse;">
   <tr style="border:none;">
     <td style="border:none; width:180px; white-space:nowrap;">
@@ -1255,16 +1238,16 @@ Nominal pixel area = 2.8083389953727505e-13 sr
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "roman_cal"
+            mode: "romannexus-2026.3"
         },
         kernelOptions: {
-            name: "roman_cal",
+            name: "romannexus-2026.3",
             path: "./notebooks/aperture_photometry"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'roman_cal'</script>
+    <script>kernelName = 'romannexus-2026.3'</script>
 
                 </article>
               
@@ -1323,13 +1306,19 @@ Nominal pixel area = 2.8083389953727505e-13 sr
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tutorial-data">Tutorial Data</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#image-data">Image Data</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#source-catalog">Source Catalog</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-isolated-stars">Selecting Isolated Stars</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forced-aperture-photometry">Forced Aperture Photometry</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correcting-for-pixel-area">Correcting for Pixel Area</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#background-subtraction-options">Background Subtraction Options</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-apertures">Create Apertures</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#source-visualization">Source Visualization</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aperture-photometry-with-photutils">Aperture Photometry with Photutils</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-to-ab-magnitudes">Converting to AB Magnitudes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uncertainty-propagation">Uncertainty Propagation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#encircled-energy-correction">Encircled Energy Correction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-with-romancal">Comparison with RomanCal</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
