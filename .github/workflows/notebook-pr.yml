@@ -8,9 +8,6 @@ on:
     branches: [ main ]
     paths:
       - 'notebooks/**'
-      - '.github/workflows/notebook-pr.yml'
-      - 'scripts/collect_pr_links.py'
-      - 'scripts/test_collect_pr_links.py'
       - 'requirements.txt'
       - 'pyproject.toml'
       - '*.yml'
@@ -60,7 +57,6 @@ jobs:
     uses: spacetelescope/notebook-ci-actions/.github/workflows/notebook-ci-unified.yml@v1
     with:
       execution-mode: 'pr'
-      enable-link-check: false                  # Use the Roman link policy below.
       python-version: '3.13'                    # Adjust as needed
       # conda-environment: 'hstcal'             # Uncomment and adjust for custom conda env
       # custom-requirements: 'custom-reqs.txt'  # Uncomment for custom requirements
@@ -79,71 +75,7 @@ jobs:
       CASJOBS_USERID: ${{ secrets.CASJOBS_USERID }}
       CASJOBS_PW: ${{ secrets.CASJOBS_PW }}
 
-  link-check-pr:
-    name: Link Check (Roman PR)
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
 
-      - name: Collect changed documents
-        id: documents
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.sha }}
-        run: |
-          python -m pip install nbconvert
-          python -m unittest discover -s scripts -p test_collect_pr_links.py
-          # Keep temporary inputs in the checkout for the link checker.
-          folder="$(mktemp -d .pr-links-XXXXXXXX)"
-          count="$(python scripts/collect_pr_links.py collect "$BASE_SHA" "$HEAD_SHA" "$folder")"
-          if [ "$count" -gt 0 ]; then
-            printf 'folder=%s\n' "$folder" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::No changed Markdown or notebooks to link-check."
-          fi
 
-      - name: Verify external links
-        id: lychee
-        if: steps.documents.outputs.folder != ''
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: >-
-            --no-progress
-            --scheme http
-            --scheme https
-            --method get
-            --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/151 Safari/537.36"
-            --header "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-            --max-concurrency 16
-            --host-concurrency 2
-            --host-request-interval 500ms
-            --max-retries 3
-            --accept "100..=103,200..=299,403,405"
-            "${{ steps.documents.outputs.folder }}/**/*.md"
-          token: ${{ github.token }}
-          # Inspect the structured result before deciding whether this check fails.
-          lycheeVersion: v0.24.2
-          format: json
-          checkbox: false
-          fail: false
-          failIfEmpty: false
-          jobSummary: false
-          output: ${{ steps.documents.outputs.folder }}/report.json
 
-      - name: Separate broken links from verification errors
-        if: steps.documents.outputs.folder != ''
-        env:
-          REPORT: ${{ steps.documents.outputs.folder }}/report.json
-          LYCHEE_EXIT: ${{ steps.lychee.outputs.exit_code }}
-        run: |
-          python scripts/collect_pr_links.py summarize \
-            "$REPORT" "$LYCHEE_EXIT" "$GITHUB_STEP_SUMMARY"
