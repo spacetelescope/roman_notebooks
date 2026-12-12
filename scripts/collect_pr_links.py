@@ -1,112 +1,109 @@
-"""Write newly introduced reader-facing HTTP(S) links to a Markdown manifest."""
+"""Collect whole changed documents and report Lychee failures by kind."""
 
 import argparse
-from html.parser import HTMLParser
+from html import escape
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
-from urllib.parse import urlsplit
-
-from markdown_it import MarkdownIt
 
 
-# Share one parser so reference-style links and autolinks work like regular links.
-markdown = MarkdownIt("gfm-like")
-
-
-class HTMLLinks(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links = set()
-
-    def handle_starttag(self, tag, attrs):
-        for key, value in attrs:
-            if value and (tag, key) in {("a", "href"), ("img", "src")}:
-                self.links.add(value)
-
-
-def markdown_links(source):
-    links = set()
-    html = HTMLLinks()
-
-    def walk(tokens):
-        for token in tokens:
-            if token.type in {"link_open", "image"}:
-                target = token.attrGet("href" if token.type == "link_open" else "src")
-                if target:
-                    links.add(target)
-            elif token.type in {"html_inline", "html_block"}:
-                html.feed(token.content)
-            walk(token.children or ())
-
-    walk(markdown.parse(source))
-    html.close()
-    # Do not send local image paths, special schemes, or incomplete URLs to Lychee.
-    result = set()
-    for link in links | html.links:
-        try:
-            parsed = urlsplit(link)
-        except ValueError:
+def collect(base, head, target):
+    # Keep the entire changed document: unrelated edits must not hide stale URLs.
+    start = subprocess.check_output(["git", "merge-base", base, head]).strip()
+    paths = subprocess.check_output([
+        "git", "diff", "--name-only", "--diff-filter=ACMR", "-z",
+        os.fsdecode(start), head, "--", "*.md", "*.ipynb",
+    ])
+    count = 0
+    for raw in paths.split(b"\0"):
+        if not raw:
             continue
-        if parsed.scheme in {"http", "https"} and parsed.netloc:
-            result.add(link)
-    return result
+        source = Path(os.fsdecode(raw))
+        folder = target / source.parent
+        folder.mkdir(parents=True, exist_ok=True)
+        if source.suffix == ".md":
+            shutil.copyfile(source, folder / source.name)
+        else:
+            subprocess.run([
+                "jupyter", "nbconvert", "--to", "markdown", "--output-dir",
+                str(folder), "--output", source.stem + ".notebook.md",
+                str(source),
+            ], check=True)
+        count += 1
+    return count
 
 
-def file_links(path, content):
-    if path.endswith(".ipynb"):
-        # Scan Markdown cells, not code samples, output, or notebook metadata.
-        notebook = json.loads(content)
-        return set().union(*(
-            markdown_links("".join(cell.get("source", "")))
-            for cell in notebook["cells"]
-            if cell["cell_type"] == "markdown"
-        ))
-    if path.endswith(".md"):
-        return markdown_links(content)
-    return set()
+def classify(report):
+    # Lychee v0.24.2 puts timeouts beside, not inside, the main error map.
+    blocking, unverified = [], []
+    for name, count_key in (("error_map", "errors"), ("timeout_map", "timeouts")):
+        actual = 0
+        for path, entries in report[name].items():
+            for entry in entries:
+                actual += 1
+                status = entry["status"]
+                message = status["text"]
+                details = status.get("details", "")
+                code = status.get("code")
+                # Explicit HTTP responses (including 404/410) remain blocking.
+                # Warn only on recognized transport failures, never unknown errors.
+                transport = code is None and (
+                    name == "timeout_map"
+                    or message.startswith(("Network error:", "SSL ", "TLS "))
+                    or details.startswith(("SSL ", "TLS "))
+                )
+                span = entry.get("span") or {}
+                line = span.get("line", "?")
+                dest = unverified if transport else blocking
+                dest.append(f'{path}:{line} | {entry["url"]} | {details or message}')
+        if actual != report[count_key]:
+            raise ValueError(f"Lychee {name} did not account for every reported result")
+    return blocking, unverified
 
 
-def git(*args):
-    return subprocess.check_output(["git", *args])
+def summarize(report_path, exit_code, summary):
+    if exit_code not in (0, 2):
+        raise ValueError(f"Link checker did not complete normally (exit {exit_code})")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    blocking, unverified = classify(report)
+    if bool(blocking or unverified) != (exit_code == 2):
+        raise ValueError("Lychee exit code did not match the reported failures")
 
-
-def new_links(base, head):
-    # Compare with the merge base; changes already on main aren't part of the PR.
-    start = git("merge-base", base, head).decode().strip()
-    changes = iter(git("diff", "--name-status", "-z", "-M", start, head).split(b"\0"))
-    additions = set()
-    for status in changes:
-        if not status:
-            break
-        before = next(changes).decode()
-        after = next(changes).decode() if status.startswith(b"R") else before
-        if status.startswith(b"D") or not after.endswith((".md", ".ipynb")):
-            continue
-        # Diff per file, so reusing a URL from some other document still tests it
-        # when it appears for the first time in this one.
-        prior = set()
-        if not status.startswith(b"A") and before.endswith((".md", ".ipynb")):
-            prior = file_links(before, git("show", f"{start}:{before}").decode())
-        current = file_links(after, git("show", f"{head}:{after}").decode())
-        additions.update(current - prior)
-    return additions
+    with summary.open("a", encoding="utf-8") as out:
+        print("## PR link check\n", file=out)
+        print(
+            f'{report["total"]} link references: {len(blocking)} blocking, '
+            f'{len(unverified)} could not be verified.\n', file=out,
+        )
+        for heading, entries in (("Blocking link errors", blocking),
+                                 ("Could not verify (not blocking)", unverified)):
+            if entries:
+                print(f"### {heading}\n", file=out)
+                print(f"<pre>{escape(chr(10).join(entries))}</pre>\n", file=out)
+    if unverified:
+        print(f"::warning::{len(unverified)} link references could not be verified; see the job summary.")
+    return int(bool(blocking))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("base")
-    parser.add_argument("head")
-    parser.add_argument("manifest", type=Path)
+    sub = parser.add_subparsers(dest="command", required=True)
+    gather = sub.add_parser("collect")
+    gather.add_argument("base")
+    gather.add_argument("head")
+    gather.add_argument("target", type=Path)
+    results = sub.add_parser("summarize")
+    results.add_argument("report", type=Path)
+    results.add_argument("exit_code", type=int)
+    results.add_argument("summary", type=Path)
     args = parser.parse_args()
-    links = sorted(new_links(args.base, args.head))
-    # Angle-bracket autolinks retain query strings, parentheses, and fragments.
-    args.manifest.write_text(
-        "".join(f"- <{link}>\n" for link in links),
-        encoding="utf-8",
-    )
-    print(f"Found {len(links)} new or changed external link(s).")
+    if args.command == "collect":
+        print(collect(args.base, args.head, args.target))
+        return 0
+    return summarize(args.report, args.exit_code, args.summary)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

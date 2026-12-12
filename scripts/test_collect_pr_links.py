@@ -1,85 +1,85 @@
 import json
-import os
 from pathlib import Path
 import tempfile
 import unittest
 
-from collect_pr_links import file_links, git, markdown_links, new_links
+from collect_pr_links import classify, summarize
 
 
-class LinkParsingTests(unittest.TestCase):
-    def test_markdown_html_reference_and_autolinks(self):
-        links = markdown_links(
-            '[reference][doc] and <https://example.test/auto>\n\n'
-            '<div><a href="https://example.test/html?a=1&amp;b=2">HTML</a>'
-            '<img src="https://example.test/image.png"></div>\n\n'
-            '[doc]: https://example.test/reference\n\n'
-            '[parentheses](https://example.test/a_(b)#x)\n'
-            'https://example.test/plain\n'
-        )
-        self.assertEqual(links, {
-            'https://example.test/auto',
-            'https://example.test/html?a=1&b=2',
-            'https://example.test/image.png',
-            'https://example.test/reference',
-            'https://example.test/a_(b)#x',
-            'https://example.test/plain',
-        })
-
-    def test_notebook_does_not_scan_local_images_metadata_or_code(self):
-        source = json.dumps({
-            'metadata': {'url': 'https://example.test/meta'},
-            'cells': [
-                {'cell_type': 'code', 'source': ['https://example.test/code']},
-                {'cell_type': 'markdown', 'source': [
-                    '![plot](plot.png) <img src="plot.png">\n',
-                    '`https://example.test/inline-code`\n',
-                    '[read](https://example.test/doc)\n',
-                ]},
-            ],
-        })
-        self.assertEqual(file_links('guide.ipynb', source), {
-            'https://example.test/doc',
-        })
+def result(status):
+    return {"url": "https://example.test/a", "status": status,
+            "span": {"line": 8, "column": 1}}
 
 
-class GitDiffTests(unittest.TestCase):
-    def setUp(self):
-        home = os.getcwd()
-        directory = tempfile.TemporaryDirectory()
-        self.addCleanup(directory.cleanup)
-        os.chdir(directory.name)
-        self.addCleanup(os.chdir, home)
-        git('init', '-q')
-        git('config', 'user.name', 'Fixture')
-        git('config', 'user.email', 'fixture@example.test')
-        Path('existing.md').write_text('[old](https://example.test/old)\n')
-        Path('rename me.md').write_text('[same](https://example.test/same)\n')
-        Path('deleted.md').write_text('[gone](https://example.test/gone)\n')
-        self.base = self.commit('base')
-
-    @staticmethod
-    def commit(message):
-        git('add', '-A')
-        git('commit', '-qm', message)
-        return git('rev-parse', 'HEAD').decode().strip()
-
-    def test_prose_rename_deletion_and_local_image_are_not_new_links(self):
-        Path('existing.md').write_text(
-            'New prose and ![plot](plot.png). [old](https://example.test/old)\n'
-        )
-        git('mv', 'rename me.md', 'renamed.md')
-        Path('deleted.md').unlink()
-        self.assertEqual(new_links(self.base, self.commit('edit')), set())
-
-    def test_replacement_and_link_in_new_file_are_checked(self):
-        Path('existing.md').write_text('[new](https://example.test/new#section)\n')
-        Path('added.md').write_text('[reused](https://example.test/same)\n')
-        self.assertEqual(new_links(self.base, self.commit('edit')), {
-            'https://example.test/new#section',
-            'https://example.test/same',
-        })
+def report(errors=(), timeouts=()):
+    return {
+        "total": len(errors) + len(timeouts),
+        "errors": len(errors),
+        "timeouts": len(timeouts),
+        "error_map": {"tutorial.md": list(errors)},
+        "timeout_map": {"tutorial.md": list(timeouts)},
+    }
 
 
-if __name__ == '__main__':
+class ReportTests(unittest.TestCase):
+    def test_explicit_http_errors_stay_blocking(self):
+        failures = [result({"code": code, "text": f"Rejected status code: {code}"})
+                    for code in (404, 410, 500)]
+        blocking, unverified = classify(report(failures))
+        self.assertEqual(len(blocking), 3)
+        self.assertEqual(unverified, [])
+
+    def test_network_tls_and_timeout_are_unverified(self):
+        failures = [
+            result({"text": "Network error: Connection closed"}),
+            result({"text": "Error", "details": "SSL certificate not trusted"}),
+        ]
+        timeout = result({"text": "Timeout", "details": "Request timed out"})
+        blocking, unverified = classify(report(failures, [timeout]))
+        self.assertEqual(blocking, [])
+        self.assertEqual(len(unverified), 3)
+
+    def test_mixed_results_block_and_still_report_network_problem(self):
+        payload = report([
+            result({"text": "Rejected status code: 404", "code": 404}),
+            result({"text": "Network error: Connection closed"}),
+        ])
+        with tempfile.TemporaryDirectory() as root:
+            doc = Path(root) / "report.json"
+            summary = Path(root) / "summary.md"
+            doc.write_text(json.dumps(payload))
+            self.assertEqual(summarize(doc, 2, summary), 1)
+            self.assertIn("Blocking link errors", summary.read_text())
+            self.assertIn("Could not verify", summary.read_text())
+
+    def test_transport_only_succeeds_but_keeps_warning_in_summary(self):
+        payload = report([result({"text": "Network error: Connection closed"})])
+        with tempfile.TemporaryDirectory() as root:
+            doc = Path(root) / "report.json"
+            summary = Path(root) / "summary.md"
+            doc.write_text(json.dumps(payload))
+            self.assertEqual(summarize(doc, 2, summary), 0)
+            self.assertIn("Could not verify", summary.read_text())
+
+    def test_unknown_failure_and_bad_reports_do_not_pass(self):
+        payload = report([result({"text": "Something unexpected"})])
+        self.assertEqual(len(classify(payload)[0]), 1)
+        payload["errors"] = 2
+        with self.assertRaises(ValueError):
+            classify(payload)
+        with self.assertRaises(ValueError):
+            summarize(Path("missing.json"), 1, Path("unused.md"))
+
+    def test_checker_crash_or_missing_json_cannot_be_treated_as_clean(self):
+        with tempfile.TemporaryDirectory() as root:
+            doc = Path(root) / "report.json"
+            summary = Path(root) / "summary.md"
+            with self.assertRaises(FileNotFoundError):
+                summarize(doc, 2, summary)
+            doc.write_text(json.dumps(report()))
+            with self.assertRaises(ValueError):
+                summarize(doc, 2, summary)
+
+
+if __name__ == "__main__":
     unittest.main()
