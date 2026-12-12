@@ -565,23 +565,17 @@
 <li><p>and a series of snapshot observations in F062, F106, F219, F158, and F184.</p></li>
 </ol>
 <p>The simulation APT program was designed to mimic the on-orbit implementation of the GBTDS at the time the simulations were run (approximately February 2026). This includes standard subpixel dither patterns for the snapshot observations (i.e., the subpixel patterns were selected from the options in APT) and custom subpixel dither patterns using mosaic patterns for the time-series observations. The footprint of the GBTDS simulation is shown in Figure 1 below:</p>
-<center>
-    <div style="width: 70%">
-        <img src="./gbtds_footprint.png" width="80%" height="auto"> <br />
-        <b>Figure 1:</b> Footprint of the GBTDS Simulation. Each color shown corresponds to a single pointing of the WFI. The GBTDS simulation uses the fall season mosaic pattern with six fields: five in a strip along the Galactic plane and a single field overlapping the Galactic Center. The axes show Galactic coordinates (longitude on the X-axis and latitude on the Y-axis) in units of degrees.
-    </div>
-</center>
+<a class="reference internal image-reference" href="../../_images/gbtds_footprint.png"><img alt="Footprint of the GBTDS simulation" src="../../_images/gbtds_footprint.png" style="width: 56%;" />
+</a>
+<p><strong>Figure 1:</strong> Footprint of the GBTDS Simulation. Each color shown corresponds to a single pointing of the WFI. The GBTDS simulation uses the fall season mosaic pattern with six fields: five in a strip along the Galactic plane and a single field overlapping the Galactic Center. The axes show Galactic coordinates (longitude on the X-axis and latitude on the Y-axis) in units of degrees.</p>
 </section>
 <section id="input-catalog">
 <h3>Input Catalog<a class="headerlink" href="#input-catalog" title="Link to this heading">#</a></h3>
 <p>The input catalog for the GBTDS simulation was created using the population synthesis code <a class="reference external" href="https://synthpop.readthedocs.io/en/latest/">Synthpop</a> (version 1.0.4; <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2025AJ....169..317K/abstract">Klüter et al. 2025</a>). Note that we simulated only point sources and no extended sources for the GBTDS simulation, though it is expected there will be extended sources visible in the real GBTDS data. We used <a class="reference external" href="https://stev.oapd.inaf.it/cgi-bin/cmd">PARSEC</a> isochrones updated to the March 2024 Roman WFI filter throughput curves. For each imaging filter, we averaged the throughput curves from each of the 18 WFI detectors into an average filter throughput curve to reduce the complexity of the simulation inputs, i.e., rather than different input catalogs per detector each containing all sources, a single input catalog could be used for sources on any detector. We set the limiting magnitude of the population synthesis to be $m_{\mathrm{F146}} = 26.4$ AB magnitudes, which corresponds to a signal-to-noise ratio S/N = 1 in a single exposure.</p>
 <p>The input catalog was broken down into HEALPixels (<a class="reference external" href="https://iopscience.iop.org/article/10.1086/427976/pdf">Górski et al. 2004</a>) with $n_{\mathrm{side}} = 512$ and saved as FITS tables for input into Roman I-Sim. With a value of $n_{\mathrm{side}} = 512$, HEALPixels are approximately the same size (6.9 arcminutes on a side) as individual WFI detectors (7.5 arcminutes on a side). Note that to conform to Roman I-Sim expectations, the HEALPixels were defined in Galactic coordinates using the NESTED ordering scheme, with filenames of the input catalogs like <code class="docutils literal notranslate"><span class="pre">cat-{HEALPIX_ID}.fits</span></code>. We generated input catalogs for all HEALPixels that partially touched a WFI detector using the pointing information from the APT program of the simulation, and, to be sure there was contiguous coverage of the simulation footprint, we grew the list of HEALPixels by one in all directions. Figure 2 shows the number of sources per HEALPixel in the GBTDS simulation:</p>
-<center>
-    <div style="width: 70%">
-        <img src="gbtds_healpix_count.png" width="80%" height="auto"> <br />
-        <b>Figure 2:</b> Number of simulated point sources per HEALPixel in the GBTDS simulation footprint. The axes are the same as in Figure 1. The colorbar uses a log scale such that the numbers correspond to log<sub>10</sub><i>(N)</i>, where <i>N</i> is the number of point sources in a HEALPixel tile. The HEALPixels use an <i>n</i><sub>side</sub> value of 512. The axes show Galactic coordinates (longitude on the X-axis and latitude on the Y-axis) in units of degrees.
-    </div>
-</center><br />
+<a class="reference internal image-reference" href="../../_images/gbtds_healpix_count.png"><img alt="GBTDS simulation HEALPix counts" src="../../_images/gbtds_healpix_count.png" style="width: 56%;" />
+</a>
+<p><strong>Figure 2:</strong> Number of simulated point sources per HEALPixel in the GBTDS simulation footprint. The axes are the same as in Figure 1. The colorbar uses a log scale such that the numbers correspond to log<sub>10</sub><i>(N)</i>, where <i>N</i> is the number of point sources in a HEALPixel tile. The HEALPixels use an <i>n</i><sub>side</sub> value of 512. The axes show Galactic coordinates (longitude on the X-axis and latitude on the Y-axis) in units of degrees.<br /></p>
 <p>The number of sources ranged from 3.5 – 13.2 million stars per HEALPixel. In addition to creating a realistic mix of spectral types and luminosity classes within the GBTDS footprint, the simulation also included dust reddening and extinction, as well as star clustering. Several artifacts are present in the input catalog, such as large-scale (~100-pixel) features related to the dust map resolution and simple assumptions used by Synthpop; however, these are not expected to affect pipeline testing and are likely only cosmetic.</p>
 <p><a id="gbtds_caveats"></a></p>
 </section>
@@ -624,12 +618,9 @@
 </section>
 <section id="simulated-products">
 <h3>Simulated Products<a class="headerlink" href="#simulated-products" title="Link to this heading">#</a></h3>
-<center>
-    <div style="width: 70%">
-        <img src="gbtds_color.png" width="60%" height="auto"> <br />
-        <b>Figure 3:</b> A three-color image of a single WFI detector in the GBTDS simulation.
-    </div>
-</center><br />
+<a class="reference internal image-reference" href="../../_images/gbtds_color.png"><img alt="Color composite of the GBTDS simulation" src="../../_images/gbtds_color.png" style="width: 42%;" />
+</a>
+<p><strong>Figure 3:</strong> A three-color image of a single WFI detector in the GBTDS simulation.<br /></p>
 <p>For more information about SOC data products, please see the RDox article <a class="reference external" href="https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products">WFI Data Levels and Products</a>. For the GBTDS simulation, the SOC has produced L1 and L2 data products, which include:</p>
 <ul class="simple">
 <li><p>Uncalibrated L1 ramp cubes in units of DN (<code class="docutils literal notranslate"><span class="pre">*_uncal.asdf</span></code>)</p></li>
@@ -656,12 +647,9 @@
 <li><p>We run all exposures consecutively in the simulation, whereas the on-orbit execution will include pauses for calibrations and non-HLWAS science observations.</p></li>
 </ol>
 <p>The SOC simulations only encompass the WFI imaging mode and do not include simulations of the grism observations. Figure 4 below shows the footprint of the HLWAS simulation.</p>
-<center>
-    <div style="width: 70%">
-        <img src="hlwas_footprint.png" width="80%" height="auto"> <br />
-        <b>Figure 4:</b> Footprint of the HLWAS Simulation. This shows only the first exposure per visit in one pass of the HLWAS and does not show the dither patterns or multiple passes overlaid. Each color corresponds to one pointing of the WFI. The axes show celestial coordinates (right ascension on the X-axis and declination on the Y-axis) in units of degrees.
-    </div>
-</center>
+<a class="reference internal image-reference" href="../../_images/hlwas_footprint.png"><img alt="Footprint of the HLWAS simulation" src="../../_images/hlwas_footprint.png" style="width: 56%;" />
+</a>
+<p><strong>Figure 4:</strong> Footprint of the HLWAS Simulation. This shows only the first exposure per visit in one pass of the HLWAS and does not show the dither patterns or multiple passes overlaid. Each color corresponds to one pointing of the WFI. The axes show celestial coordinates (right ascension on the X-axis and declination on the Y-axis) in units of degrees.</p>
 </section>
 <section id="id2">
 <h3>Input Catalog<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
@@ -750,7 +738,7 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table136871198345424" class="table-striped table-bordered table-condensed">
+<table id="table134862878345424" class="table-striped table-bordered table-condensed">
 <thead><tr><th>wfi_ra</th><th>wfi_dec</th><th>wfi_pa</th><th>detector_ra</th><th>detector_dec</th><th>detector</th><th>optical_element</th><th>start_time</th><th>end_time</th><th>ma_table_id</th><th>exptime</th><th>pass</th><th>segment</th><th>observation</th><th>visit</th><th>exposure</th><th>l1_s3_uri</th><th>l2_s3_uri</th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>str5</th><th>str4</th><th>str23</th><th>str23</th><th>str7</th><th>float64</th><th>int64</th><th>int64</th><th>int64</th><th>int64</th><th>int64</th><th>str100</th><th>str98</th></tr></thead>
 <tr><td>268.536419</td><td>-28.539441</td><td>90.46325045085938</td><td>268.11703729056586</td><td>-28.493460496328897</td><td>WFI09</td><td>F146</td><td>2027-10-07T01:23:41.000</td><td>2027-10-07T01:24:47.412</td><td>SCI1002</td><td>66.41188</td><td>4</td><td>1</td><td>25</td><td>17</td><td>1</td><td>s3://stpubdata/roman/nexus/soc_simulations/r00340/l1/r0034001004001025017_0001_wfi09_f146_uncal.asdf</td><td>s3://stpubdata/roman/nexus/soc_simulations/r00340/l2/r0034001004001025017_0001_wfi09_f146_cal.asdf</td></tr>
@@ -797,7 +785,7 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table136870639873104" class="table-striped table-bordered table-condensed">
+<table id="table134862877813840" class="table-striped table-bordered table-condensed">
 <thead><tr><th>wfi_ra</th><th>wfi_dec</th><th>wfi_pa</th><th>detector_ra</th><th>detector_dec</th><th>detector</th><th>optical_element</th><th>start_time</th><th>end_time</th><th>ma_table_id</th><th>exptime</th><th>pass</th><th>segment</th><th>observation</th><th>visit</th><th>exposure</th><th>l1_s3_uri</th><th>l2_s3_uri</th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>str5</th><th>str4</th><th>str23</th><th>str23</th><th>str7</th><th>float64</th><th>int64</th><th>int64</th><th>int64</th><th>int64</th><th>int64</th><th>str100</th><th>str98</th></tr></thead>
 <tr><td>8.096021</td><td>-43.708709</td><td>0.40705870754605994</td><td>8.493435848846008</td><td>-43.639085407254484</td><td>WFI15</td><td>F129</td><td>2027-07-13T12:59:05.000</td><td>2027-07-13T13:03:59.110</td><td>SCI1018</td><td>294.10974</td><td>10</td><td>1</td><td>5</td><td>7</td><td>3</td><td>s3://stpubdata/roman/nexus/soc_simulations/r00342/l1/r0034201010001005007_0003_wfi15_f129_uncal.asdf</td><td>s3://stpubdata/roman/nexus/soc_simulations/r00342/l2/r0034201010001005007_0003_wfi15_f129_cal.asdf</td></tr>
@@ -863,7 +851,7 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table136870640202240" class="table-striped table-bordered table-condensed">
+<table id="table134862878142976" class="table-striped table-bordered table-condensed">
 <thead><tr><th>skycell_ra</th><th>skycell_dec</th><th>skycell_name</th><th>grouping</th><th>exptime</th><th>max_exptime</th><th>optical_element</th><th>l3_s3_uri</th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>str12</th><th>str15</th><th>float64</th><th>float64</th><th>str4</th><th>str106</th></tr></thead>
 <tr><td>8.975205942985813</td><td>-43.26800876245513</td><td>010m42x30y36</td><td>v01001001004017</td><td>732.3993542471724</td><td>882.3294067382812</td><td>F146</td><td>s3://stpubdata/roman/nexus/soc_simulations/r00342/l3/r00342_p_v01001001004017_010m42x30y36_f146_coadd.asdf</td></tr>
@@ -935,7 +923,7 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table136870640310032" class="table-striped table-bordered table-condensed">
+<table id="table134862878250768" class="table-striped table-bordered table-condensed">
 <thead><tr><th>wfi_ra</th><th>wfi_dec</th><th>separation</th><th>l2_s3_uri</th></tr></thead>
 <thead><tr><th></th><th></th><th>deg</th><th></th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>float64</th><th>str98</th></tr></thead>
@@ -966,7 +954,7 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table136870640248656" class="table-striped table-bordered table-condensed">
+<table id="table134862878173008" class="table-striped table-bordered table-condensed">
 <thead><tr><th>l2_s3_uri</th><th>start_time</th></tr></thead>
 <thead><tr><th>str98</th><th>str23</th></tr></thead>
 <tr><td>s3://stpubdata/roman/nexus/soc_simulations/r00342/l2/r0034201008001002018_0003_wfi01_f129_cal.asdf</td><td>2027-07-10T10:48:02.000</td></tr>
@@ -1001,7 +989,7 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table136870640082048" class="table-striped table-bordered table-condensed">
+<table id="table134862878006928" class="table-striped table-bordered table-condensed">
 <thead><tr><th>wfi_ra</th><th>wfi_dec</th><th>exptime</th><th>detector</th><th>optical_element</th><th>l2_s3_uri</th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>float64</th><th>str5</th><th>str4</th><th>str98</th></tr></thead>
 <tr><td>9.365006</td><td>-44.185182</td><td>294.10974</td><td>WFI13</td><td>F158</td><td>s3://stpubdata/roman/nexus/soc_simulations/r00342/l2/r0034201003001005010_0002_wfi13_f158_cal.asdf</td></tr>
@@ -1055,7 +1043,7 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=6</i>
-<table id="table136870640082400" class="table-striped table-bordered table-condensed">
+<table id="table134862878007280" class="table-striped table-bordered table-condensed">
 <thead><tr><th>wfi_ra</th><th>wfi_dec</th><th>separation</th><th>start_time</th><th>optical_element</th><th>detector</th><th>l2_s3_uri</th></tr></thead>
 <thead><tr><th></th><th></th><th>deg</th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>float64</th><th>str23</th><th>str4</th><th>str5</th><th>str98</th></tr></thead>
@@ -1179,7 +1167,7 @@
 </pre></div>
 </div>
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table136870587456112" class="table-striped table-bordered table-condensed">
+<table id="table134862069700528" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ra</th><th>dec</th><th>type</th><th>n</th><th>half_light_radius</th><th>pa</th><th>ba</th><th>F062</th><th>F087</th><th>F106</th><th>F129</th><th>F158</th><th>F184</th><th>F146</th><th>F213</th><th>source_id</th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>str3</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int64</th></tr></thead>
 <tr><td>8.224220976849999</td><td>-43.62374634609125</td><td>SER</td><td>4.0</td><td>0.026187511160969734</td><td>-7837.499406084476</td><td>0.9190793699396409</td><td>2.1236773461804743e-12</td><td>2.020929656711365e-12</td><td>1.863445016467042e-12</td><td>1.995959368127208e-12</td><td>2.708228921234155e-12</td><td>3.399810313307699e-12</td><td>2.4363423274935717e-12</td><td>2.716980394487369e-12</td><td>13394</td></tr>
@@ -1802,13 +1790,13 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:49,560 - stpipe.step - INFO - SourceCatalogStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:43,184 - stpipe.step - INFO - SourceCatalogStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:50,150 - stpipe.step - INFO - Step SourceCatalogStep running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7c7b96185620&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:43,728 - stpipe.step - INFO - Step SourceCatalogStep running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7aa7facca2a0&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:50,152 - stpipe.step - INFO - Step SourceCatalogStep parameters are:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:43,731 - stpipe.step - INFO - Step SourceCatalogStep parameters are:
   pre_hooks: []
   post_hooks: []
   output_file: None
@@ -1836,106 +1824,106 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
   compute_skyvals: True
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:52,935 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/romancal/datamodels/fileio.py:69: MigrationWarning: Migration is adding keyword hga_move to the exposure block and arbitrarily setting it to False.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:46,536 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/romancal/datamodels/fileio.py:69: MigrationWarning: Migration is adding keyword hga_move to the exposure block and arbitrarily setting it to False.
   result = update_model_version(dataset)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:52,935 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/romancal/datamodels/fileio.py:69: MigrationWarning: Migration is adding an empty dq2 array.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:46,537 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/romancal/datamodels/fileio.py:69: MigrationWarning: Migration is adding an empty dq2 array.
   result = update_model_version(dataset)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:53,185 - romancal.source_catalog.source_catalog_step - INFO - Pixel scale 0.1093 arcsec/px; PSF kernel FWHM 0.2 arcsec = 1.83 px; background box 55.0 arcsec = 503 px
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:46,722 - romancal.source_catalog.source_catalog_step - INFO - Pixel scale 0.1093 arcsec/px; PSF kernel FWHM 0.2 arcsec = 1.83 px; background box 55.0 arcsec = 503 px
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:53,190 - romancal.source_catalog._calibrate - INFO - Using ePSF reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_epsf_0307.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:46,725 - romancal.source_catalog._calibrate - INFO - Using ePSF reference file: /home/runner/crds_cache/references/roman/wfi/roman_wfi_epsf_0307.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:53,293 - romancal.source_catalog.psf - INFO - Performed jitter convolution.  Image kernel: (8, 8, 0) Reference kernel: (10.3, 6.4, 116.4)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:46,836 - romancal.source_catalog.psf - INFO - Performed jitter convolution.  Image kernel: (8, 8, 0) Reference kernel: (10.3, 6.4, 116.4)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:53,294 - romancal.source_catalog._calibrate - INFO - Calculating and subtracting background
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:46,837 - romancal.source_catalog._calibrate - INFO - Calculating and subtracting background
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:53,778 - romancal.source_catalog._background - INFO - Sigma clipping removes 20.1% of the median background box; using exclude_percentile=30.1.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:47,230 - romancal.source_catalog._background - INFO - Sigma clipping removes 20.1% of the median background box; using exclude_percentile=30.1.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:39:55,765 - romancal.source_catalog.source_catalog_step - INFO - Detecting sources
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:48,711 - romancal.source_catalog.source_catalog_step - INFO - Detecting sources
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:04,741 - romancal.source_catalog._background - INFO - Sigma clipping removes 18.8% of the median background box; using exclude_percentile=28.8.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:53,662 - romancal.source_catalog._background - INFO - Sigma clipping removes 18.8% of the median background box; using exclude_percentile=28.8.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:15,217 - romancal.source_catalog._template_detection - INFO - Template FWHM=1.8 px: kernel 9 px, background box 8 px
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:55:59,809 - romancal.source_catalog._template_detection - INFO - Template FWHM=1.8 px: kernel 9 px, background box 8 px
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:16,791 - romancal.source_catalog._background - INFO - Sigma clipping removes 20.5% of the median background box; using exclude_percentile=30.5.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:00,788 - romancal.source_catalog._background - INFO - Sigma clipping removes 20.5% of the median background box; using exclude_percentile=30.5.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:20,107 - romancal.source_catalog._template_detection - INFO - Template FWHM=5.5 px: kernel 23 px, background box 22 px
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:03,276 - romancal.source_catalog._template_detection - INFO - Template FWHM=5.5 px: kernel 23 px, background box 22 px
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:21,061 - romancal.source_catalog._background - INFO - Sigma clipping removes 5.8% of the median background box; using exclude_percentile=15.8.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:04,189 - romancal.source_catalog._background - INFO - Sigma clipping removes 5.8% of the median background box; using exclude_percentile=15.8.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:23,669 - romancal.source_catalog._background - INFO - Sigma clipping removes 3.3% of the median background box; using exclude_percentile=13.3.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:06,172 - romancal.source_catalog._background - INFO - Sigma clipping removes 3.3% of the median background box; using exclude_percentile=13.3.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:26,345 - romancal.source_catalog._detection - INFO - Detected 53956 sources
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:08,244 - romancal.source_catalog._detection - INFO - Detected 53956 sources
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:26,345 - romancal.source_catalog._template_detection - INFO - 53956 sources after deblending
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:08,245 - romancal.source_catalog._template_detection - INFO - 53956 sources after deblending
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:30,575 - romancal.source_catalog._template_detection - INFO - Detected 52064 sources (1892 dropped with fewer than 9 usable positive pixels, 10 trimmed to their peak component)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:10,312 - romancal.source_catalog._template_detection - INFO - Detected 52064 sources (1892 dropped with fewer than 9 usable positive pixels, 10 trimmed to their peak component)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:30,659 - romancal.source_catalog.source_catalog_step - INFO - Creating ee_fractions model
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:10,388 - romancal.source_catalog.source_catalog_step - INFO - Creating ee_fractions model
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:30,665 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_apcorr_0027.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.30.0), which is not currently installed
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:10,393 - py.warnings - WARNING - /home/runner/micromamba/envs/ci-env/lib/python3.13/site-packages/asdf/_asdf.py:303: AsdfPackageVersionWarning: File 'file:///home/runner/crds_cache/references/roman/wfi/roman_wfi_apcorr_0027.asdf'was created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0' (from package roman_datamodels==0.30.0), which is not currently installed
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:30,728 - romancal.source_catalog.source_catalog_step - INFO - Creating source catalog
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:10,430 - romancal.source_catalog.source_catalog_step - INFO - Creating source catalog
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:31,033 - romancal.source_catalog._source_catalog - INFO - Calculating segment properties
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:10,689 - romancal.source_catalog._source_catalog - INFO - Calculating segment properties
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:35,834 - romancal.source_catalog._source_catalog - INFO - Calculating aperture photometry
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:14,409 - romancal.source_catalog._source_catalog - INFO - Calculating aperture photometry
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:40,797 - romancal.source_catalog._source_catalog - INFO - Calculating DAOFind properties
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:17,585 - romancal.source_catalog._source_catalog - INFO - Calculating DAOFind properties
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:42,070 - romancal.source_catalog._source_catalog - INFO - Calculating nearest neighbor properties
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:18,472 - romancal.source_catalog._source_catalog - INFO - Calculating nearest neighbor properties
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:40:42,130 - romancal.source_catalog._source_catalog - INFO - Calculating PSF photometry
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:56:18,517 - romancal.source_catalog._source_catalog - INFO - Calculating PSF photometry
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:23,242 - romancal.source_catalog._source_catalog - WARNING - meta.wcsinfo missing skycell_name/pixel_scale_ref; flagged_spatial_id will be zero.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:26,369 - romancal.source_catalog._source_catalog - WARNING - meta.wcsinfo missing skycell_name/pixel_scale_ref; flagged_spatial_id will be zero.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:23,684 - romancal.source_catalog._source_catalog - WARNING - No catalog schema definition for det_template, det_significance, kron_nomask_flux, kron_nomask_flux_err, image_flags2, psf_cfit; these columns are written without a description and should be added to the schema.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:26,803 - romancal.source_catalog._source_catalog - WARNING - No catalog schema definition for det_template, det_significance, kron_nomask_flux, kron_nomask_flux_err, image_flags2, psf_cfit; these columns are written without a description and should be added to the schema.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:36,382 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:36,031 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:36,440 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:36,053 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:36,441 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:36,055 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:37,116 - stpipe.step - INFO - Saved model in r0034001002001015025_0001_wfi10_f146_cat.parquet
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:36,582 - stpipe.step - INFO - Saved model in r0034001002001015025_0001_wfi10_f146_cat.parquet
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:37,356 - stpipe.step - INFO - Saved model in r0034001002001015025_0001_wfi10_f146_segm.asdf
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:37,090 - stpipe.step - INFO - Saved model in r0034001002001015025_0001_wfi10_f146_segm.asdf
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:37,356 - stpipe.step - INFO - Step SourceCatalogStep done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:37,091 - stpipe.step - INFO - Step SourceCatalogStep done
 </pre></div>
 </div>
 </div>
@@ -2005,7 +1993,7 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
       <td>0.003612</td>
       <td>...</td>
       <td>1826.775757</td>
-      <td>16.284687</td>
+      <td>16.284689</td>
       <td>0.001782</td>
       <td>1</td>
       <td>2</td>
@@ -2077,7 +2065,7 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
       <td>0.001954</td>
       <td>...</td>
       <td>1588.213501</td>
-      <td>16.291557</td>
+      <td>16.291559</td>
       <td>0.001555</td>
       <td>0</td>
       <td>2</td>
@@ -2101,7 +2089,7 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
       <td>0.003113</td>
       <td>...</td>
       <td>2253.502197</td>
-      <td>15.866691</td>
+      <td>15.866692</td>
       <td>0.001490</td>
       <td>1</td>
       <td>2</td>
@@ -2149,7 +2137,7 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
       <td>0.006564</td>
       <td>...</td>
       <td>854.920410</td>
-      <td>18.704939</td>
+      <td>18.704941</td>
       <td>0.002896</td>
       <td>0</td>
       <td>0</td>
@@ -2197,7 +2185,7 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
       <td>0.003895</td>
       <td>...</td>
       <td>301.320801</td>
-      <td>18.815750</td>
+      <td>18.815752</td>
       <td>0.003023</td>
       <td>0</td>
       <td>0</td>
@@ -2221,7 +2209,7 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
       <td>0.003567</td>
       <td>...</td>
       <td>240.984299</td>
-      <td>19.125174</td>
+      <td>19.125175</td>
       <td>0.003213</td>
       <td>0</td>
       <td>0</td>
@@ -2319,13 +2307,13 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
   warnings.warn(msg, AsdfPackageVersionWarning)
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:41,712 - stpipe.step - INFO - AssignWcsStep instance created.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:42,009 - stpipe.step - INFO - AssignWcsStep instance created.
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,320 - stpipe.step - INFO - Step AssignWcsStep running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7c7b969f4090&gt;,).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:42,573 - stpipe.step - INFO - Step AssignWcsStep running with args (&lt;roman_datamodels.datamodels._datamodels.ImageModel object at 0x7aa7fb72fd80&gt;,).
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,322 - stpipe.step - INFO - Step AssignWcsStep parameters are:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:42,575 - stpipe.step - INFO - Step AssignWcsStep parameters are:
   pre_hooks: []
   post_hooks: []
   output_file: None
@@ -2341,25 +2329,25 @@ y_centroid_win_err: [[0,0,0,0,0,...,0,0,0,0,0]]
   update_version: False
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,323 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:42,575 - romancal.assign_wcs.assign_wcs_step - INFO - reftype, distortion
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,326 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0110.asdf'} for assign_wcs
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:42,578 - romancal.assign_wcs.assign_wcs_step - INFO - Using reference files: {'distortion': '/home/runner/crds_cache/references/roman/wfi/roman_wfi_distortion_0110.asdf'} for assign_wcs
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,347 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  267.678012267 -30.043079934 267.750442806 -29.937638443 267.625457447 -29.874356556 267.553537599 -29.980158985
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:42,595 - stcal.alignment.util - INFO - Update S_REGION to POLYGON ICRS  267.678012267 -30.043079934 267.750442806 -29.937638443 267.625457447 -29.874356556 267.553537599 -29.980158985
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,348 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  267.678012267 -30.043079934 267.750442806 -29.937638443 267.625457447 -29.874356556 267.553537599 -29.980158985
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:42,596 - romancal.assign_wcs.assign_wcs - INFO - S_REGION VALUES: POLYGON ICRS  267.678012267 -30.043079934 267.750442806 -29.937638443 267.625457447 -29.874356556 267.553537599 -29.980158985
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,348 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  267.678012267 -30.043079934 267.750442806 -29.937638443 267.625457447 -29.874356556 267.553537599 -29.980158985
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:42,597 - romancal.assign_wcs.assign_wcs - INFO - Update S_REGION to POLYGON ICRS  267.678012267 -30.043079934 267.750442806 -29.937638443 267.625457447 -29.874356556 267.553537599 -29.980158985
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,824 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:43,049 - romancal.stpipe.core - INFO - Results used CRDS context: roman_0104.pmap
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 01:44:42,825 - stpipe.step - INFO - Step AssignWcsStep done
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-12-12 16:58:43,049 - stpipe.step - INFO - Step AssignWcsStep done
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Wrong coordinates = (267.69055, -29.92081)
