@@ -49,3 +49,11 @@ html:
   google_analytics_id:
   use_issues_button: true
   use_repository_button: true
+
+# Apply the fixes to every generated page, including stored notebook outputs.
+sphinx:
+  config:
+    html_css_files:
+      - roman-a11y.css
+    html_js_files:
+      - roman-a11y.js

@@ -1,0 +1,12 @@
+/* Theme defaults fall below 4.5:1 on striped table backgrounds. */
+html[data-theme="light"] .bd-article table a.reference {
+  color: #0b51a3;
+}
+
+html[data-theme="dark"] .bd-article table a.reference {
+  color: #a8ccff;
+}
+
+.bd-article table a.reference {
+  text-decoration: underline;
+}
