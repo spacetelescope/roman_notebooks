@@ -60,7 +60,7 @@ jobs:
     uses: spacetelescope/notebook-ci-actions/.github/workflows/notebook-ci-unified.yml@v1
     with:
       execution-mode: 'pr'
-      enable-link-check: false                  # Roman checks only new links below.
+      enable-link-check: false                  # Use the Roman link policy below.
       python-version: '3.13'                    # Adjust as needed
       # conda-environment: 'hstcal'             # Uncomment and adjust for custom conda env
       # custom-requirements: 'custom-reqs.txt'  # Uncomment for custom requirements
@@ -80,7 +80,7 @@ jobs:
       CASJOBS_PW: ${{ secrets.CASJOBS_PW }}
 
   link-check-pr:
-    name: Link Check (new PR links)
+    name: Link Check (Roman PR)
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -94,25 +94,26 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Collect new links
-        id: links
+      - name: Collect changed documents
+        id: documents
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: |
-          python -m pip install "markdown-it-py==3.0.0" "linkify-it-py==2.2.0"
+          python -m pip install nbconvert
           python -m unittest discover -s scripts -p test_collect_pr_links.py
-          # The containerized checker can read files in the checkout.
-          manifest="$(mktemp .pr-links-XXXXXXXX.md)"
-          python scripts/collect_pr_links.py "$BASE_SHA" "$PR_HEAD_SHA" "$manifest"
-          if [ -s "$manifest" ]; then
-            printf 'manifest=%s\n' "$manifest" >> "$GITHUB_OUTPUT"
+          # Keep temporary inputs in the checkout for the link checker.
+          folder="$(mktemp -d .pr-links-XXXXXXXX)"
+          count="$(python scripts/collect_pr_links.py collect "$BASE_SHA" "$HEAD_SHA" "$folder")"
+          if [ "$count" -gt 0 ]; then
+            printf 'folder=%s\n' "$folder" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::No new or changed external links."
+            echo "::notice::No changed Markdown or notebooks to link-check."
           fi
 
       - name: Verify external links
-        if: steps.links.outputs.manifest != ''
+        id: lychee
+        if: steps.documents.outputs.folder != ''
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
@@ -127,7 +128,22 @@ jobs:
             --host-request-interval 500ms
             --max-retries 3
             --accept "100..=103,200..=299,403,405"
-            "${{ steps.links.outputs.manifest }}"
+            "${{ steps.documents.outputs.folder }}/**/*.md"
           token: ${{ github.token }}
-          fail: true
-          jobSummary: true
+          # Inspect the structured result before deciding whether this check fails.
+          lycheeVersion: v0.24.2
+          format: json
+          checkbox: false
+          fail: false
+          failIfEmpty: false
+          jobSummary: false
+          output: ${{ steps.documents.outputs.folder }}/report.json
+
+      - name: Separate broken links from verification errors
+        if: steps.documents.outputs.folder != ''
+        env:
+          REPORT: ${{ steps.documents.outputs.folder }}/report.json
+          LYCHEE_EXIT: ${{ steps.lychee.outputs.exit_code }}
+        run: |
+          python scripts/collect_pr_links.py summarize \
+            "$REPORT" "$LYCHEE_EXIT" "$GITHUB_STEP_SUMMARY"
