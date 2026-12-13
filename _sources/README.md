@@ -1,5 +1,7 @@
 # Nancy Grace Roman Space Telescope Notebooks
 
+[![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24538817-blue.svg)](https://zenodo.org/records/24538817)
+
 The `roman_notebooks` repository contains several workflows and tutorials that demonstrate how to simulate images from, access, and analyze data from the [Nancy Grace Roman Space Telescope](https://roman.gsfc.nasa.gov/)
  (Roman), as well as how to plan observations. Python Jupyter notebooks provide [Tutorials](markdown/tutorials.md)
  on specific topics (e.g., how to run the science data pipeline to calibrate an exposure), while [Science Workflows](markdown/workflows.md) ombine multiple tutorials, along with documentation, to provide a guided, end-to-end experience for a specific science use case.
