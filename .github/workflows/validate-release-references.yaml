@@ -71,7 +71,7 @@ jobs:
       - name: Validate release version and kernel information
         run: |
           # run dedicated script
-          python ${{ env.version_update_script }} --version $TAG;
+          python ${{ env.version_update_script }} $TAG;
 
           # check for changes to the notebooks in this local branch
           if [[ `git status --porcelain --untracked-files=no` ]]; then
