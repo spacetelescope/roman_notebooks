@@ -551,7 +551,7 @@
     </style>
     <div>
         <a href="https://bokeh.org" target="_blank" class="bk-notebook-logo"></a>
-        <span id="cfcdcfa0-938a-489a-b13d-369d9e81e63e">Loading BokehJS ...</span>
+        <span id="ef67ae67-2530-40e6-95b2-2935a6f1be2b">Loading BokehJS ...</span>
     </div>
 </div><script type="application/javascript">'use strict';
 (function(root) {
@@ -716,7 +716,7 @@ const JS_MIME_TYPE = 'application/javascript';
      "</div>"}};
 
   function display_loaded(error = null) {
-    const el = document.getElementById("cfcdcfa0-938a-489a-b13d-369d9e81e63e");
+    const el = document.getElementById("ef67ae67-2530-40e6-95b2-2935a6f1be2b");
     if (el != null) {
       const html = (() => {
         if (typeof root.Bokeh === "undefined") {
@@ -850,7 +850,7 @@ function(Bokeh) {
       console.log("Bokeh: BokehJS failed to load within specified timeout.");
       root._bokeh_failed_load = true;
     } else if (force !== true) {
-      const cell = $(document.getElementById("cfcdcfa0-938a-489a-b13d-369d9e81e63e")).parents('.cell').data().cell;
+      const cell = $(document.getElementById("ef67ae67-2530-40e6-95b2-2935a6f1be2b")).parents('.cell').data().cell;
       cell.output_area.append_execute_result(NB_LOAD_WARNING)
     }
   }
@@ -864,11 +864,11 @@ function(Bokeh) {
       run_inline_js();
     });
   }
-}(window));</script><div class="output text_html"><script id="ceb52a4d-efe8-41e4-91ae-46f64e8a16d3">
+}(window));</script><div class="output text_html"><script id="df7aa339-0d34-45a6-84d6-920d9b89d39d">
   (function() {
     const xhr = new XMLHttpRequest()
     xhr.responseType = 'blob';
-    xhr.open('GET', "http://localhost:32917/autoload.js?bokeh-autoload-element=ceb52a4d-efe8-41e4-91ae-46f64e8a16d3&bokeh-absolute-url=http://localhost:32917&resources=none", true);
+    xhr.open('GET', "http://localhost:37235/autoload.js?bokeh-autoload-element=df7aa339-0d34-45a6-84d6-920d9b89d39d&bokeh-absolute-url=http://localhost:37235&resources=none", true);
     xhr.withCredentials = false;
     xhr.onload = function (event) {
       const script = document.createElement('script');
