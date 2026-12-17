@@ -68,10 +68,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install nbformat packaging pyyaml
 
-      - name: Validate release version and kernel information
+      - name: Validate release version, kernel information, and NB edit dates
         run: |
+          # get most recent release's tag
+          LAST_TAG=$(git describe --tags --abbrev=0 --match='2*.*.*')
+
+          # get dates of commits since tag where each notebook was last edited,
+          # if at all (per-line format for matches: path/to/nb YYYY-MM-DD)
+          NB_EDIT_DATES=$(find notebooks/ contributing/ -type f -maxdepth 2 -name "*.ipynb" |
+                          xargs -I {} env TZ=America/New_York \
+                          git -P log --format="{} %as" -n 1 $LAST_TAG..HEAD -- {})
+
           # run dedicated script
-          python ${{ env.version_update_script }} $TAG;
+          python ${{ env.version_update_script }} \
+            --new_tag "$TAG" \
+            --nb_edit_dates "$NB_EDIT_DATES"
 
           # check for changes to the notebooks in this local branch
           if [[ `git status --porcelain --untracked-files=no` ]]; then

@@ -55,17 +55,23 @@ def update_version_citation_file(new_version):
         citation_file_path.write_text(cite_text, encoding='utf-8')
 
 
-def update_version_notebooks(new_version):
+def update_version_notebooks(new_version, edit_dates):
     """
     Scan every notebook that uses a RomanNexus-kernel and, if the major.minor
     version number has changed, update the kernelspec metadata and Markdown user
-    instructions with the new number. If so, save the edited notebook.
+    instructions with the new number. If the notebook was edited since the
+    previous release, update its "Updated On" Markdown entry.
+
+    If either operation caused a change, save the modified notebook.
 
     Parameters
     ----------
 
     new_version : packaging.version.Version
         The new version of the roman_notebooks repository.
+    edit_dates : dict
+        Keys are the paths of notebooks edited since the last release;
+        values are the dates (YYYY-MM-DD) those edits took place.
     """
     # get paths of all notebooks
     notebook_paths = Path('notebooks').glob('*/*.ipynb')
@@ -92,9 +98,9 @@ def update_version_notebooks(new_version):
             nb_file.metadata.kernelspec.display_name = new_kernel_display_name
             nb_file.metadata.kernelspec.name = new_kernel_name
 
-        # update markdown instructions for selecting the proper kernel
         for cell in nb_file.cells:
             if cell.cell_type == "markdown":
+                # update markdown instructions for selecting the proper kernel
                 og_source = cell.source
                 cell.source = re.sub(
                     r'(Roman Research Nexus[ \t]+|RomanNexus-)\d+(\.\d+)+',
@@ -104,6 +110,13 @@ def update_version_notebooks(new_version):
                     r'(Roman Research Nexus[ \t]+|RomanNexus-)\{VERSION\}',
                     rf"{display_prefix}{{VERSION}}", cell.source
                 )
+                # if notebook changed since last release, edit "Updated On" date
+                if nb_path in edit_dates.keys():
+                    cell.source = re.sub(
+                        r'\*{0,2}Updated On:\*{0,2}.+',
+                        rf"**Updated On:** {edit_dates[nb_path]}", cell.source
+                    )
+                # record whether cell changed
                 changed |= (og_source != cell.source)
 
         # save edited notebook if changes were made
@@ -114,11 +127,23 @@ def update_version_notebooks(new_version):
 
 def main():
     parser = ArgumentParser()
-    parser.add_argument('version', type=str)
+    parser.add_argument('--new_tag',
+                        help=('The proposed tag to compare to release versions '
+                              'mentioned in citation file and notebook kernels'),
+                        type=str)
+    parser.add_argument('--nb_edit_dates',
+                        help=('Last edited dates for notebooks modified since '
+                              'last release. Per line: `path/to/nb YYYY-MM-DD`'),
+                        type=str)
     args = parser.parse_args()
 
-    update_version_citation_file(Version(args.version))
-    update_version_notebooks(Version(args.version))
+    # turn string argument into dict with relevant notebook paths as keys and
+    # last-updated dates as values
+    nb_edit_dates = {Path(split[0]): split[1] for split in
+                     [line.split() for line in args.nb_edit_dates.split('\n')]}
+
+    update_version_citation_file(Version(args.new_tag))
+    update_version_notebooks(Version(args.new_tag), nb_edit_dates)
 
 
 if __name__ == "__main__":
