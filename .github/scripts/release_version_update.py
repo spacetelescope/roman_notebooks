@@ -1,150 +1,276 @@
-"""
-Ensure that references to roman_notebooks version numbers in notebooks
-(kernelspec metadata and Markdown kernel selection instructions) and
-CITATION.cff are in line with a given tag. If not, edit them in place.
-Also edits release-date key in citation file.
-"""
+"""Prepare Roman release metadata using the version selected by CI.
 
-import datetime
-import itertools
-import nbformat
+Run from the repository root before committing or creating release tags.
+--check is read-only and exits nonzero if files require changes.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
 import re
-from argparse import ArgumentParser
-from packaging.version import Version
+import subprocess
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import yaml
 
-def update_version_citation_file(new_version):
-    """
-    Scan CITATION.cff and replace the version and release-date keys if the
-    former is different than before. If so, save the result.
+RELEASE_ZONE = ZoneInfo("America/New_York")
 
-    Reads file as string instead of with yaml.safe_load() to avoid losing
-    design choices (skipped lines, quotation marks, comments) in original file.
-
-    Parameters
-    ----------
-
-    new_version : packaging.version.Version
-        The new version of the roman_notebooks repository.
-    """
-    citation_file_path = Path('CITATION.cff')
-    time_zone = ZoneInfo('America/New_York')
-    date_str = datetime.datetime.now(time_zone).strftime('%Y-%m-%d')
-
-    # get text of citation file
-    cite_text = citation_file_path.read_text(encoding='utf-8')
-
-    version_pattern = r'(?<![\w-])version:[ \t]+\d+(\.\d+)+'
-    current_version = re.search(version_pattern, cite_text)
-
-    if current_version is None:
-        raise ValueError('version key missing from CITATION.cff')
-
-    # substitute version and released keys while avoiding accidental edits of
-    # other keys that may end with their names (e.g., cff-version and version)
-    if Version(current_version.group().split()[-1]) != new_version:
-        cite_text = re.sub(version_pattern,
-                           rf"version: {new_version}", cite_text)
-        cite_text = re.sub(r'(?<![\w-])date-released:[ \t]+\d{4}-\d{1,2}-\d{1,2}',
-                           rf"date-released: {date_str}", cite_text)
-
-        # save edited citation file if changes were made
-        print(f"{citation_file_path} updated")
-        citation_file_path.write_text(cite_text, encoding='utf-8')
+CALVER_RE = re.compile(r"20\d{2}\.[1-9]\d*\.(?:0|[1-9]\d*)")
+KERNEL_RE = re.compile(
+    r"(?:RomanNexus-|Roman Research Nexus[ \t]+)20\d{2}\.\d+(?:\.\d+)?",
+    re.IGNORECASE,
+)
+REFERENCE_RE = re.compile(
+    r"(?:RomanNexus-|Roman Research Nexus[ \t]+)"
+    r"(\{VERSION\}|20\d{2}\.\d+(?:\.\d+)?)(?!\d|\.\d)",
+    re.IGNORECASE,
+)
+UPDATED_RE = re.compile(
+    r"^([ \t]*(?:\*\*)?Updated On:(?:\*\*)?[ \t]*)"
+    r"([^\r\n]*?)([ \t]*(?:<br\s*/?>[ \t]*)?)(?=\r?$)",
+    re.MULTILINE | re.IGNORECASE,
+)
+JSON_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
+TEMPLATE = Path("contributing/notebook_template/notebook_template.ipynb")
 
 
-def update_version_notebooks(new_version, edit_dates):
-    """
-    Scan every notebook that uses a RomanNexus-kernel and, if the major.minor
-    version number has changed, update the kernelspec metadata and Markdown user
-    instructions with the new number. If the notebook was edited since the
-    previous release, update its "Updated On" Markdown entry.
+def git(root: Path, *args: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(root), *args],
+        check=True, capture_output=True, text=True,
+    ).stdout
 
-    If either operation caused a change, save the modified notebook.
 
-    Parameters
-    ----------
+def validate_calver(value: str) -> str:
+    if not CALVER_RE.fullmatch(value):
+        raise ValueError(f"Invalid Roman CalVer: {value!r}")
+    return value
 
-    new_version : packaging.version.Version
-        The new version of the roman_notebooks repository.
-    edit_dates : dict
-        Keys are the paths of notebooks edited since the last release;
-        values are the dates (YYYY-MM-DD) those edits took place.
-    """
-    # get paths of all notebooks
-    notebook_paths = Path('notebooks').glob('*/*.ipynb')
-    notebook_paths = itertools.chain(
-        [Path('contributing/notebook_template/notebook_template.ipynb')],
-        notebook_paths
+
+def replace_cff_field(text: str, key: str, value: str) -> str:
+    """Replace a single root YAML field without rewriting the document."""
+    pattern = re.compile(
+        rf"^({re.escape(key)}:[ \t]*)"
+        r'''("[^"\r\n]*"|'[^'\r\n]*'|[^#\r\n]*?)'''
+        r"([ \t]*(?:#[^\r\n]*)?)(?=\r?$)",
+        re.MULTILINE,
     )
 
-    for nb_path in notebook_paths:
-        nb_file = nbformat.read(nb_path, as_version=4)
-        display_prefix = 'RomanNexus-'  # formerly "Roman Research Nexus "
-        kernel_version = f"{new_version.major}.{new_version.minor}"
+    def replacement(match: re.Match) -> str:
+        old = match.group(2)
+        quote = old[0] if old and old[0] in ("'", '"') else ""
+        return f"{match.group(1)}{quote}{value}{quote}{match.group(3)}"
 
-        # edit kernelspec metadata with major.minor version instead of full
-        new_kernel_display_name = f"{display_prefix}{kernel_version}"
-        new_kernel_name = f"{display_prefix.lower()}{kernel_version}"
+    result, count = pattern.subn(replacement, text)
+    if count != 1:
+        raise ValueError(f"CITATION.cff must have exactly one root {key!r} field")
+    return result
 
-        # check whether change occurred from previous. assign new if so
-        changed = (
-            nb_file.metadata.kernelspec.display_name != new_kernel_display_name
-            or nb_file.metadata.kernelspec.name != new_kernel_name
+
+def update_citation(text: str, calver: str, release_date: str) -> str:
+    before = yaml.safe_load(text)
+    if not isinstance(before, dict):
+        raise ValueError("CITATION.cff must contain a YAML mapping")
+    result = replace_cff_field(text, "version", calver)
+    result = replace_cff_field(result, "date-released", release_date)
+    after = yaml.safe_load(result)
+
+    if str(after.get("version")) != calver:
+        raise ValueError("Citation version validation failed")
+    if str(after.get("date-released")) != release_date:
+        raise ValueError("Citation release date validation failed")
+
+    ignored = {"version", "date-released"}
+    if {k: v for k, v in before.items() if k not in ignored} != {
+        k: v for k, v in after.items() if k not in ignored
+    }:
+        raise ValueError("Unrelated citation metadata changed")
+    return result
+
+
+def strings(value):
+    """Yield JSON keys and string values in their original traversal order."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield key
+            yield from strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, str):
+        yield value
+
+
+def replace_json_strings(raw: str, before, after) -> str:
+    """Edit only changed JSON string tokens; keep other bytes untouched.
+
+    The updater must not add/remove/reorder keys or list items. A structural
+    change or unsupported duplicate key fails closed instead of reformatting.
+    """
+    old = list(strings(before))
+    new = list(strings(after))
+    matches = list(JSON_STRING.finditer(raw))
+    if not len(old) == len(new) == len(matches):
+        raise ValueError("Notebook JSON string structure changed or has duplicate keys")
+    chunks = []
+    pos = 0
+    for match, original, updated in zip(matches, old, new):
+        token = match.group()
+        if json.loads(token) != original:
+            raise ValueError("Notebook JSON token order is inconsistent")
+        if original != updated:
+            chunks.append(raw[pos:match.start()])
+            # Retain the token's existing Unicode representation where possible.
+            escaped = bool(re.search(r"\\u[0-9a-fA-F]{4}", token)) and token.isascii()
+            chunks.append(json.dumps(updated, ensure_ascii=escaped))
+            pos = match.end()
+    chunks.append(raw[pos:])
+    result = "".join(chunks)
+    if json.loads(result) != after:
+        raise ValueError("Notebook metadata update did not round-trip")
+    return result
+
+
+def update_notebook(raw: str, calver: str, edited_on: str | None = None) -> str:
+    before = json.loads(raw)
+    after = copy.deepcopy(before)
+    kernel = after.get("metadata", {}).get("kernelspec", {})
+    name = kernel.get("name", "")
+    display_name = kernel.get("display_name", "")
+
+    # Don't overwrite custom or local Python kernels.
+    if not any(
+        isinstance(value, str) and KERNEL_RE.fullmatch(value)
+        for value in (name, display_name)
+    ):
+        return raw
+    if not all(isinstance(value, str) for value in (name, display_name)):
+        raise ValueError("Roman kernelspec name and display_name must be strings")
+    if not {"name", "display_name"} <= kernel.keys():
+        raise ValueError("Roman kernelspec is missing name or display_name")
+
+    year, major, _ = calver.split(".")
+    display = f"RomanNexus-{year}.{major}"
+    kernel["display_name"] = display
+    kernel["name"] = display.lower()
+
+    def update_markdown(source: str) -> str:
+        source = REFERENCE_RE.sub(
+            lambda m: "RomanNexus-{VERSION}" if m.group(1).upper() == "{VERSION}"
+            else display,
+            source,
         )
-        if changed:
-            nb_file.metadata.kernelspec.display_name = new_kernel_display_name
-            nb_file.metadata.kernelspec.name = new_kernel_name
+        if edited_on:
+            source = UPDATED_RE.sub(
+                lambda m: f"{m.group(1)}{edited_on}{m.group(3)}", source,
+            )
+        return source
 
-        for cell in nb_file.cells:
-            if cell.cell_type == "markdown":
-                # update markdown instructions for selecting the proper kernel
-                og_source = cell.source
-                cell.source = re.sub(
-                    r'(Roman Research Nexus[ \t]+|RomanNexus-)\d+(\.\d+)+',
-                    rf"{new_kernel_display_name}", cell.source
-                )
-                cell.source = re.sub(
-                    r'(Roman Research Nexus[ \t]+|RomanNexus-)\{VERSION\}',
-                    rf"{display_prefix}{{VERSION}}", cell.source
-                )
-                # if notebook changed since last release, edit "Updated On" date
-                if nb_path in edit_dates.keys():
-                    cell.source = re.sub(
-                        r'\*{0,2}Updated On:\*{0,2}.+',
-                        rf"**Updated On:** {edit_dates[nb_path]}", cell.source
-                    )
-                # record whether cell changed
-                changed |= (og_source != cell.source)
+    for cell in after["cells"]:
+        if cell.get("cell_type") != "markdown":
+            continue
+        source = cell.get("source", "")
+        if isinstance(source, list):
+            cell["source"] = [update_markdown(line) for line in source]
+        elif isinstance(source, str):
+            cell["source"] = update_markdown(source)
+        else:
+            raise ValueError("Invalid Markdown source")
 
-        # save edited notebook if changes were made
-        if changed:
-            print(f"{nb_path} updated")
-            nbformat.write(nb_file, nb_path, version=4)
+    if before == after:
+        return raw
+    return replace_json_strings(raw, before, after)
 
 
-def main():
-    parser = ArgumentParser()
-    parser.add_argument('--new_tag',
-                        help=('The proposed tag to compare to release versions '
-                              'mentioned in citation file and notebook kernels'),
-                        type=str)
-    parser.add_argument('--nb_edit_dates',
-                        help=('Last edited dates for notebooks modified since '
-                              'last release. Per line: `path/to/nb YYYY-MM-DD`'),
-                        type=str)
+def previous_commit(root: Path, previous_calver: str) -> str | None:
+    if not previous_calver:
+        return None
+    validate_calver(previous_calver)
+    ref = f"refs/tags/{previous_calver}"
+    commit = git(root, "rev-parse", "--verify", f"{ref}^{{commit}}").strip()
+    # Refuse to silently use a release from another history.
+    git(root, "merge-base", "--is-ancestor", commit, "HEAD")
+    return commit
+
+
+def last_edit_date(root: Path, baseline: str | None, path: Path) -> str | None:
+    if not baseline or path == TEMPLATE:
+        return None
+    history = git(
+        root, "log", "--format=%cI%x00%an%x00%ae%x00%cn%x00%ce",
+        f"{baseline}..HEAD", "--", path.as_posix(),
+    )
+    for entry in history.splitlines():
+        timestamp, *identities = entry.split("\0")
+        # GitHub bots use a [bot] suffix. Keep normal GitHub web commits.
+        if any(value.partition("@")[0].lower().endswith("[bot]") for value in identities):
+            continue
+        return datetime.fromisoformat(timestamp).astimezone(RELEASE_ZONE).date().isoformat()
+    return None
+
+
+def tracked_notebooks(root: Path) -> list[Path]:
+    paths = [
+        Path(path) for path in git(root, "ls-files", "-z", "--", "notebooks", str(TEMPLATE)).split("\0")
+        if path.endswith(".ipynb")
+    ]
+    if TEMPLATE not in paths:
+        raise ValueError(f"Missing tracked notebook template: {TEMPLATE}")
+    if not any(path.parts[0] == "notebooks" for path in paths):
+        raise ValueError("No tracked notebooks found")
+    return sorted(set(paths))
+
+
+def read_text(path: Path) -> str:
+    # Preserve CRLF and any other existing newline formatting.
+    return path.read_bytes().decode("utf-8")
+
+
+def plan_updates(
+    root: Path, calver: str, previous_calver: str, release_date: str,
+) -> dict[Path, str]:
+    validate_calver(calver)
+    if date.fromisoformat(release_date).isoformat() != release_date:
+        raise ValueError("Release date must use YYYY-MM-DD")
+    baseline = previous_commit(root, previous_calver)
+    citation = root / "CITATION.cff"
+    original = read_text(citation)
+    updated = update_citation(original, calver, release_date)
+    changes = {citation: updated} if original != updated else {}
+
+    for path in tracked_notebooks(root):
+        absolute = root / path
+        original = read_text(absolute)
+        try:
+            updated = update_notebook(original, calver, last_edit_date(root, baseline, path))
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ValueError(f"{path}: {exc}") from exc
+        if original != updated:
+            changes[absolute] = updated
+    return changes
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--calver", required=True)
+    parser.add_argument("--previous-calver", default="")
+    parser.add_argument("--release-date", required=True)
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd())
+    parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
-    # turn string argument into dict with relevant notebook paths as keys and
-    # last-updated dates as values
-    nb_edit_dates = {Path(split[0]): split[1] for split in
-                     [line.split() for line in args.nb_edit_dates.split('\n')]}
-
-    update_version_citation_file(Version(args.new_tag))
-    update_version_notebooks(Version(args.new_tag), nb_edit_dates)
+    root = args.repo_root.resolve()
+    changes = plan_updates(root, args.calver, args.previous_calver, args.release_date)
+    for path, content in changes.items():
+        print(f"{'Would update' if args.check else 'Updated'}: {path.relative_to(root)}")
+        if not args.check:
+            path.write_bytes(content.encode("utf-8"))
+    print(f"{len(changes)} release metadata file(s) require changes.")
+    return int(args.check and bool(changes))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
