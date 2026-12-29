@@ -49,6 +49,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Require main branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != 'refs/heads/main' ]; then
+            echo '::error::Cut release must run from main.'
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v7
         with:
@@ -77,7 +86,11 @@ jobs:
           esac
 
           # Ensure all remote tags are available before calculating versions.
-          git fetch origin --force --tags
+          git fetch origin --force --tags refs/heads/main:refs/remotes/origin/main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo '::error::Main has advanced since dispatch; rerun from the latest main.'
+            exit 1
+          fi
 
           echo ""
           echo "Existing SemVer tags:"
@@ -132,7 +145,18 @@ jobs:
           # The first release of a new year is always YEAR.1.0.
           # ------------------------------------------------------------
 
-          year="$(date -u +%Y)"
+          release_date="$(TZ=America/New_York date +%F)"
+          year="${release_date%%-*}"
+
+          # Previous product release across all calendar years. The metadata
+          # updater verifies that this tag is an ancestor of the release commit.
+          previous_calver="$(
+            git tag --list '20*.*.*' \
+              | grep -E '^20[0-9]{2}\.[1-9][0-9]*\.(0|[1-9][0-9]*)$' \
+              | sort -V \
+              | tail -n1 \
+              || true
+          )"
 
           latest_calver="$(
             git tag --list "${year}.*.*" \
@@ -219,6 +243,8 @@ jobs:
 
           echo "semver=$semver" >> "$GITHUB_OUTPUT"
           echo "calver=$calver" >> "$GITHUB_OUTPUT"
+          echo "previous_calver=$previous_calver" >> "$GITHUB_OUTPUT"
+          echo "release_date=$release_date" >> "$GITHUB_OUTPUT"
 
           echo ""
           echo "Release calculation:"
@@ -264,6 +290,30 @@ jobs:
             notebooks \
             || true
 
+      - name: Test release metadata updater
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install "PyYAML>=6.0.2,<7"
+          python -m unittest discover -s .github/scripts/tests -p 'test_release_version_update.py' -v
+
+      - name: Update and validate Roman release metadata
+        shell: bash
+        env:
+          CALVER: ${{ steps.ver.outputs.calver }}
+          PREVIOUS_CALVER: ${{ steps.ver.outputs.previous_calver }}
+          RELEASE_DATE: ${{ steps.ver.outputs.release_date }}
+        run: |
+          set -euo pipefail
+          args=(
+            --calver "$CALVER"
+            --previous-calver "$PREVIOUS_CALVER"
+            --release-date "$RELEASE_DATE"
+          )
+          python .github/scripts/release_version_update.py "${args[@]}"
+          python .github/scripts/release_version_update.py "${args[@]}" --check
+          git diff --check
+
       - name: Commit version bump
         shell: bash
         env:
@@ -275,7 +325,8 @@ jobs:
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add pyproject.toml notebooks
+          git add pyproject.toml notebooks CITATION.cff \
+            contributing/notebook_template/notebook_template.ipynb
 
           if git diff --cached --quiet; then
             current_version="$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -n1)"
@@ -287,13 +338,7 @@ jobs:
           fi
 
           git commit \
-            -m "Bump roman-dataref-test to ${CALVER}"
-
-      - name: Push version commit
-        shell: bash
-        run: |
-          set -euo pipefail
-          git push origin HEAD:main
+            -m "Prepare Roman Notebooks release ${CALVER}"
 
       - name: Build package
         shell: bash
@@ -318,7 +363,7 @@ jobs:
           set -euo pipefail
           echo "PyPI publish is temporarily disabled in this workflow."
 
-      - name: Create and push tags
+      - name: Push release commit and both tags
         shell: bash
         env:
           SEMVER: ${{ steps.ver.outputs.semver }}
@@ -333,7 +378,8 @@ jobs:
           git tag "$SEMVER"
           git tag "$CALVER"
 
-          git push origin \
+          git push --atomic origin \
+            HEAD:refs/heads/main \
             "refs/tags/$SEMVER" \
             "refs/tags/$CALVER"
 
